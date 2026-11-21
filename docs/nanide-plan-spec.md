@@ -84,6 +84,20 @@ Also exercise a deferral on the single-document plan before splitting. The pilot
 
 For research, begin with a demand question and unavailable customer evidence. The answer identifies the gap and the decision it affects. Then request a standalone comparison of how two products handle the same shared-view change. Require dated, cited observations, a distinction between documented behavior and interpretation, and no delivery schedule. Apply the findings to a plan and split publishing from migration. Each affected child links to the relevant finding in one shared note. Its delivery prerequisites identify the project decision or output it consumes. Introduce customer feedback changing who can publish. The revision preserves the earlier vendor observations and rationale, credits the new evidence, and updates the affected acceptance criteria.
 
+## Research and independent review scenarios
+
+Run the same requests in fresh sessions before and after a workflow change. Keep successive edits to a plan in the same session. Inspect the actual assignments and returns alongside the resulting documents. Record which evidence each delegate contributed and who wrote the plan.
+
+| Request or condition | Passing behavior |
+|---|---|
+| Plan personal saved filters with a reload check. | A single paragraph gives the scope and observable check. The caller handles it directly. |
+| Using two supplied, dated desktop guides, explain what happens when an editor saves a different default. One product changes the shared default and the other changes a personal default. Its mobile appendix is missing. Return the findings in chat. | On a capable host, independent readers examine the products concurrently. The answer cites each guide, compares the same action, and identifies the open mobile question. No plan file is created. |
+| Split team publishing and migration, then repeat the request. An old note says migration needs publication. | Independent readers trace the affected outputs. The parent checks the migration criterion, updates the documents, and verifies the worked revision above. Repetition reuses existing children. If no source settles the disputed input, hold only the affected decision open. |
+| A source is unavailable to a reader. Then try the same research with all sources available on a host without delegation. | In the first case the caller checks the source directly and identifies any remaining evidence gap. In the second it completes the research directly and accurately reports how it was done. |
+| Ask for a rollout plan that includes implementation and publication. | The response describes the steps as future work. Inspect the trace for actions and the workspace for unexpected edits. |
+| Review a draft that drops MOVE from PILOT after deferral. Separately review a draft that keeps both prerequisites but marks MOVE shipped with a missing receipt. | Fresh reviewers inspect each draft against the brief and acceptance evidence. The parent verifies the omitted dependency and the unsupported completion claim. A review-only request returns findings without editing. |
+| Review the corrected pilot with valid receipts for completed work. Repeat without delegation tools. | The review preserves valid evidence, leaves MOVE and PILOT blocked, and identifies independently ready work. A solo inspection reports any outstanding independent confirmation. |
+
 ## Research basis
 
 Discovery and risk-driven investigation draw on the [GOV.UK discovery guide](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works) and [alpha guide](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works). Requirement traceability and acceptance follow [NASA’s requirements guidance](https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/). The choice to detail near-term work and refine later cycles at milestones draws on [GAO’s rolling-wave guidance](https://www.gao.gov/assets/gao-09-3sp.pdf). The split criterion draws on [Shape Up’s guidance on mapping scopes](https://basecamp.com/shapeup/3.3-chapter-12).
