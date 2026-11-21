@@ -15,6 +15,8 @@ import sys
 import tempfile
 import zipfile
 
+import skills
+
 ROOT = Path(__file__).resolve().parent.parent
 DIRECTORIES = frozenset(("skills", "providers", "prompts", "docs", "scripts", "tests", "assets"))
 FILES = frozenset((
@@ -25,7 +27,7 @@ FILES = frozenset((
 ))
 FORBIDDEN = frozenset((
     "config.local.json", "codex-config.local.json", "node_modules", ".venv",
-    ".git", ".nanide-skills", ".audit", "dist", "__pycache__", ".pytest_cache",
+    ".git", ".audit", "dist", "__pycache__", ".pytest_cache",
     ".mypy_cache", ".ruff_cache", ".cache",
 ))
 
@@ -49,7 +51,7 @@ class Package:
 
 
 def forbidden(path: PurePosixPath) -> bool:
-    if "/.nanide/plans/" in f"/{path.as_posix()}/":
+    if skills.is_private_workspace_path(path):
         return True
     return any(part in FORBIDDEN or part.startswith(".env") for part in path.parts) or path.suffix in {".pyc", ".pyo"}
 
@@ -213,8 +215,6 @@ def write_package(package: Package, destination: Path) -> Path:
 
 
 def validate_collection(package: Package) -> None:
-    import skills
-
     with tempfile.TemporaryDirectory(prefix="nanide-package-") as directory:
         root = Path(directory)
         for file in package.files:

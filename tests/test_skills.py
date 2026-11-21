@@ -671,7 +671,7 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(note.read_bytes(), b"\xff")
 
     def test_private_workspace_state_is_outside_skill_and_document_validation(self):
-        for folder in (".nanide-skills/plans/demo", "skills/.nanide-skills/plans/demo", ".nanide/plans/legacy"):
+        for folder in (".nanide-skills/product-planning/demo", "skills/.nanide-skills/product-planning/demo", ".nanide/plans/legacy"):
             private = self.root / folder
             private.mkdir(parents=True)
             (private / "SKILL.md").write_text("Codex draft [source](missing.md)\nUse $poteto-mode.")

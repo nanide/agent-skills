@@ -8,7 +8,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePath
 import re
 import sys
 from typing import Literal
@@ -16,7 +16,6 @@ from urllib.parse import unquote, urlsplit
 import uuid
 
 ROOT = Path(__file__).resolve().parent.parent
-WORKSPACE_STATE_DIR = ".nanide-skills"
 BUNDLE = "agent-skills"
 PROVIDERS = ("codex", "cursor", "claude")
 LEGACY = ("pstack", "poteto-pr-description", "prepare-goal", "research-to-goal")
@@ -109,11 +108,13 @@ def config(path: Path):
     return data
 
 
+def is_private_workspace_path(path: PurePath) -> bool:
+    return ".nanide-skills" in path.parts or "/.nanide/plans/" in f"/{path.as_posix()}/"
+
+
 def source_paths(directory: Path, pattern: str):
     for path in directory.glob(pattern):
-        relative = path.relative_to(directory)
-        legacy_plan = "/.nanide/plans/" in f"/{relative.as_posix()}/"
-        if WORKSPACE_STATE_DIR not in relative.parts and not legacy_plan:
+        if not is_private_workspace_path(path.relative_to(directory)):
             yield path
 
 

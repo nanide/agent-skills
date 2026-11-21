@@ -1,5 +1,4 @@
 import hashlib
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -12,10 +11,8 @@ import unittest
 import zipfile
 
 SOURCE = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("package_plugin", SOURCE / "scripts/package_plugin.py")
-package_cli = importlib.util.module_from_spec(SPEC)
-sys.modules[SPEC.name] = package_cli
-SPEC.loader.exec_module(package_cli)
+sys.path.insert(0, str(SOURCE / "scripts"))
+import package_plugin as package_cli
 
 
 class PackageTests(unittest.TestCase):
@@ -134,7 +131,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(original, third.read_bytes())
 
     def test_tracked_private_content_is_rejected_even_outside_selected_roots(self):
-        for name in ("providers/codex/config.local.json", "codex-config.local.json", "docs/.env.example", "outside/.env", "docs/node_modules/file", ".nanide-skills/plans/demo/plan.md", "docs/.nanide-skills/state", ".nanide/plans/legacy/plan.md", "dist/old.zip", ".audit/state", "scripts/__pycache__/file.pyc", ".venv/file", "docs/.cache/file"):
+        for name in ("providers/codex/config.local.json", "codex-config.local.json", "docs/.env.example", "outside/.env", "docs/node_modules/file", ".nanide-skills/product-planning/demo/plan.md", "docs/.nanide-skills/state", ".nanide/plans/legacy/plan.md", "dist/old.zip", ".audit/state", "scripts/__pycache__/file.pyc", ".venv/file", "docs/.cache/file"):
             with self.subTest(path=name):
                 self.write(name, "private\n")
                 self.git("add", "-f", name)
