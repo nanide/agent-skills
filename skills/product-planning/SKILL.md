@@ -20,6 +20,9 @@ Read the matching reference before performing that part of the task. Use the com
 | When the request involves | Read |
 |---|---|
 | An uncertain problem, user need, first release, or substantially changed scope | [Scope](references/scope.md) |
+| Deciding whether an idea is worth pursuing or choosing among product approaches | [Discovery](references/discovery.md) |
+| Choosing an outcome measure, interpreting usage, or deciding whether to widen, change, or stop a pilot | [Measurement](references/measurement.md) |
+| Refining a draft, finding material gaps, or reconciling conflicting plan decisions | [Refinement](references/refinement.md) |
 | Comparing products, applying their findings, or revisiting a decision informed by a comparison | [Product research](references/product-research.md) |
 | Expanding across cycles, sizing work, prioritizing outcomes, or revisiting delivery order | [Cycles](references/cycles.md) |
 | Splitting subplans, changing inputs, deferring work, or tracing blocked consumers | [Dependencies](references/dependencies.md) |

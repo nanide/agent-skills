@@ -10,6 +10,8 @@ Write a plan when work has independently verifiable phases or PRs. Stop at the p
 
 Use the following Markdown for each change. Keep the field labels so the checker can find them. Use normal prose for the content. Include the plan title and summary before the first section. Additional reading and risks may follow in appendix sections.
 
+When handing off a product plan, trace each material requirement to the change and example that prove it, or to its deferral. Check that each change serves a requirement or constraint. For a dependency shared across phases, compare the actual output with what its consumer expects, including units or failure behavior where they matter. Resolve any mismatch before calling the consumer ready.
+
 ```markdown
 ## LIST. Show the names of installed skills
 
