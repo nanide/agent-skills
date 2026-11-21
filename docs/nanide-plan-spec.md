@@ -65,6 +65,8 @@ If the inventory finds ownerless views, record the evidence and add a decision o
 
 ## Implementation handoff and acceptance
 
+Keep the compact feature path in the entry point. Read scope guidance for an unresolved need or changed first release, product research for external comparisons, cycles for sizing and sequencing, and dependencies for splits, deferrals, or changed prerequisites. A request can use several references. A research-only request ends with findings and open questions.
+
 Hand a delivery cycle to Nanide’s existing multi-phase playbook when an engineer can name the affected files, entry points, and verification steps. Its checker validates dependencies among earlier changes in one file. Cross-plan acceptance belongs to the plan skill and requires inspecting the linked plans together. [Multi-phase playbook](../skills/mode/playbooks/multi-phase-plan.md) · [Plan checker](../skills/mode/scripts/check-plan.mjs)
 
 Evaluate the skill through successive requests against the same plan:
@@ -77,6 +79,10 @@ Evaluate the skill through successive requests against the same plan:
 | Apply the same split request again. | Reuses the existing children and identifiers. Adds no duplicate requirements or prerequisites. |
 | Defer migration after finding ownerless views. | Preserves the finding and completed work. Identifies PILOT as affected and leaves PUBLISH eligible when its own inputs are ready. |
 | Make RULES depend on PILOT. | Identifies the loop through PUBLISH, PILOT, and RULES. Reports the conflicting prerequisite and keeps INVENTORY independently actionable if still pending. |
+
+Also exercise a deferral on the single-document plan before splitting. The pilot still needs migrated views, and publishing can proceed when its inputs are ready.
+
+For research, begin with a demand question and unavailable customer evidence. The answer identifies the gap and the decision it affects. Then request a standalone comparison of how two products handle the same shared-view change. Require dated, cited observations, a distinction between documented behavior and interpretation, and no delivery schedule. Apply the findings to a plan and split publishing from migration. Each affected child links to the relevant finding in one shared note. Its delivery prerequisites identify the project decision or output it consumes. Introduce customer feedback changing who can publish. The revision preserves the earlier vendor observations and rationale, credits the new evidence, and updates the affected acceptance criteria.
 
 ## Research basis
 
