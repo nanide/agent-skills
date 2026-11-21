@@ -416,7 +416,9 @@ class InstallerTests(unittest.TestCase):
 
     def test_migration_preserves_runtime_config_and_unrelated_siblings(self):
         self.populate_legacy()
-        runtime = self.legacy / "pstack/.pstack/history"
+        bundle = self.legacy / "pstack"
+        history = Path(f".{bundle.name}") / "history"
+        runtime = bundle / history
         runtime.parent.mkdir()
         runtime.write_text("personal state")
         dependency = self.legacy / "pstack/node_modules/dependency.js"
@@ -429,7 +431,7 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual((self.root / "providers/codex/config.local.json").read_bytes(), original_config)
         backups = list((cli.state_dir(self.target) / "backups").glob("*/pstack"))
         self.assertEqual(len(backups), 1)
-        self.assertEqual((backups[0] / ".pstack/history").read_text(), "personal state")
+        self.assertEqual((backups[0] / history).read_text(), "personal state")
         self.assertEqual((backups[0] / "node_modules/dependency.js").read_text(), "dependency")
         self.assertTrue((self.legacy / "unrelated/SKILL.md").is_file())
         self.command("uninstall", "--target-dir", str(self.target))
@@ -649,6 +651,21 @@ class InstallerTests(unittest.TestCase):
         receipt.parent.mkdir(parents=True)
         receipt.write_text("[Runtime evidence](gone.txt)\n")
         self.command("validate")
+
+    def test_private_workspace_state_is_outside_skill_and_document_validation(self):
+        for folder in (".nanide-skills/plans/demo", "skills/.nanide-skills/plans/demo", ".nanide/plans/legacy"):
+            private = self.root / folder
+            private.mkdir(parents=True)
+            (private / "SKILL.md").write_text("Codex draft [source](missing.md)\nUse $poteto-mode.")
+        metadata = self.root / "skills/.nanide-skills/agents/openai.yaml"
+        metadata.parent.mkdir()
+        metadata.write_text("private: [")
+        adapter_draft = self.root / "providers/prefixed-skills/.nanide-skills/draft.md"
+        adapter_draft.parent.mkdir()
+        adapter_draft.write_text("private")
+        self.command("generate-source-adapters")
+        self.command("validate")
+        self.assertEqual(adapter_draft.read_text(), "private")
 
     def test_validator_checks_anchors_and_optional_invocation_policy(self):
         path = self.root / "skills/mode/SKILL.md"

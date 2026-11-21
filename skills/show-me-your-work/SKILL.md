@@ -44,9 +44,9 @@ A run is one agent conversation, including its later turns and any summary of it
 
 ## Where it lives
 
-By default the log is a working artifact, not committed. Keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git.
+Keep a private `decisions.tsv` beside the task checkpoint. For a standalone trail, use a task folder under the private workspace root in [Execution state](../mode/references/execution-state.md#plans-and-checkpoints). Continue an existing trail at its recorded path.
 
-Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result.
+When a reviewer needs a committed trail, use the project’s shared documentation location for that trail.
 
 ## Rules
 

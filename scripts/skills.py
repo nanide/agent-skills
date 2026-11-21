@@ -16,6 +16,7 @@ from urllib.parse import unquote, urlsplit
 import uuid
 
 ROOT = Path(__file__).resolve().parent.parent
+WORKSPACE_STATE_DIR = ".nanide-skills"
 BUNDLE = "agent-skills"
 PROVIDERS = ("codex", "cursor", "claude")
 LEGACY = ("pstack", "poteto-pr-description", "prepare-goal", "research-to-goal")
@@ -108,11 +109,19 @@ def config(path: Path):
     return data
 
 
+def source_paths(directory: Path, pattern: str):
+    for path in directory.glob(pattern):
+        relative = path.relative_to(directory)
+        legacy_plan = "/.nanide/plans/" in f"/{relative.as_posix()}/"
+        if WORKSPACE_STATE_DIR not in relative.parts and not legacy_plan:
+            yield path
+
+
 def load_collection(root: Path) -> Collection:
     root = root.resolve()
     skills = []
     names = set()
-    for path in sorted((root / "skills").rglob("SKILL.md")):
+    for path in sorted(source_paths(root / "skills", "**/SKILL.md")):
         data = frontmatter(path)
         if data["name"] != path.parent.name or data["name"] in names:
             raise Invalid(f"{path}: duplicate name or name differs from directory")
@@ -150,7 +159,7 @@ def source_adapter_files(collection: Collection) -> dict[Path, bytes]:
         files[Path(name) / "SKILL.md"] = f"---\n{header}\n---\n\n{body}".encode()
         agents = skill.source / "agents"
         if agents.is_dir():
-            for item in sorted(agents.rglob("*")):
+            for item in sorted(source_paths(agents, "**/*")):
                 if item.is_file():
                     files[Path(name) / "agents" / item.relative_to(agents)] = item.read_bytes()
     return files
@@ -161,7 +170,7 @@ def generate_source_adapters(collection: Collection, *, check: bool = False) -> 
     if directory.is_symlink():
         raise Invalid(f"Source adapter directory must not be a symlink: {directory}")
     expected = source_adapter_files(collection)
-    actual = {path.relative_to(directory): path for path in directory.rglob("*") if path.is_file() or path.is_symlink()} if directory.exists() else {}
+    actual = {path.relative_to(directory): path for path in source_paths(directory, "**/*") if path.is_file() or path.is_symlink()} if directory.exists() else {}
     stale = set(actual) != set(expected) or any(path.is_symlink() or path.read_bytes() != expected[name] for name, path in actual.items() if name in expected)
     if check:
         if stale:
@@ -177,7 +186,7 @@ def generate_source_adapters(collection: Collection, *, check: bool = False) -> 
             path.unlink()
         path.write_bytes(contents)
     if directory.exists():
-        for path in sorted(directory.rglob("*"), key=lambda item: len(item.parts), reverse=True):
+        for path in sorted(source_paths(directory, "**/*"), key=lambda item: len(item.parts), reverse=True):
             if path.is_dir() and not any(path.iterdir()):
                 path.rmdir()
 
@@ -218,9 +227,9 @@ def validate_skill_names(collection: Collection):
     parser = MarkdownIt()
     documents = [collection.root / "README.md"]
     for folder in ("skills", "docs", "prompts"):
-        documents.extend((collection.root / folder).rglob("*"))
+        documents.extend(source_paths(collection.root / folder, "**/*"))
     for path in documents:
-        if not path.is_file() or path.suffix not in {".md", ".yaml", ".sh", ".ts", ".mjs"} or any(part in {"node_modules", ".git", ".pstack"} for part in path.relative_to(collection.root).parts):
+        if not path.is_file() or path.suffix not in {".md", ".yaml", ".sh", ".ts", ".mjs"} or any(part in {"node_modules", ".git"} for part in path.relative_to(collection.root).parts):
             continue
         text = path.read_text()
         selectable = text if path.suffix == ".yaml" else ""
@@ -238,9 +247,9 @@ def markdown_links(root: Path):
         raise Invalid("Install the declared dependencies with python3 -m pip install -r requirements.txt") from error
     parser = MarkdownIt()
     documents = [
-        path for path in root.rglob("*.md")
+        path for path in source_paths(root, "**/*.md")
         if not path.is_relative_to(root / ".audit")
-        and not any(part in {"node_modules", ".git", ".venv", ".pstack"} for part in path.relative_to(root).parts)
+        and not any(part in {"node_modules", ".git", ".venv"} for part in path.relative_to(root).parts)
     ]
     parsed = {p: parser.parse(p.read_text()) for p in documents}
     errors = []
@@ -278,10 +287,10 @@ def provider_boundaries(root: Path):
     errors = []
     provider_terms = re.compile(r"\b(?:codex|claude|openai|anthropic)\b|\.cursor\b", re.IGNORECASE)
     for directory in ("skills", "prompts"):
-        for path in (root / directory).rglob("*"):
+        for path in source_paths(root / directory, "**/*"):
             if path.is_symlink() or not path.is_file() or path.suffix not in {".md", ".yaml", ".json", ".sh", ".py", ".mjs", ".ts"}:
                 continue
-            if any(part in {"node_modules", ".pstack"} for part in path.relative_to(root).parts):
+            if "node_modules" in path.relative_to(root).parts:
                 continue
             text = re.sub(r"https?://[^\s)>]+", "", path.read_text())
             # Adapter links identify their destination without prescribing provider behavior.
@@ -295,9 +304,7 @@ def validate(collection: Collection):
     import yaml
     root = collection.root
     errors = markdown_links(root) + provider_boundaries(root)
-    for path in (root / "skills").rglob("SKILL.md"):
-        frontmatter(path)
-    for path in (root / "skills").glob("*/agents/openai.yaml"):
+    for path in source_paths(root / "skills", "*/agents/openai.yaml"):
         try:
             data = yaml.safe_load(path.read_text())
         except yaml.YAMLError as error:
@@ -375,7 +382,9 @@ def verify_legacy(collection: Collection, source: Path, name: str):
         path = source.joinpath(*parts[1:])
         if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise Invalid(f"Legacy source differs from import receipt: {path}. Preserve and review the change before migration.")
-    excluded = {"node_modules", "__pycache__", ".cache", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".DS_Store", "dist", ".pstack", ".git"}
+    excluded = {"node_modules", "__pycache__", ".cache", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".DS_Store", "dist", WORKSPACE_STATE_DIR, ".git"}
+    if name == "pstack":
+        excluded.add(f".{name}")  # The upstream bundle kept its runtime history under its own name.
     for folder, directories, files in os.walk(source):
         directories[:] = [d for d in directories if d not in excluded]
         for entry in directories + files:
