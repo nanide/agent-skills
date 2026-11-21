@@ -246,11 +246,15 @@ def markdown_links(root: Path):
     except ImportError as error:
         raise Invalid("Install the declared dependencies with python3 -m pip install -r requirements.txt") from error
     parser = MarkdownIt()
-    documents = [
-        path for path in source_paths(root, "**/*.md")
-        if not path.is_relative_to(root / ".audit")
-        and not any(part in {"node_modules", ".git", ".venv"} for part in path.relative_to(root).parts)
-    ]
+    documents = list(root.glob("*.md"))
+    for directory in root.iterdir():
+        if directory.name.startswith(".") or directory.name == "node_modules" or directory.is_symlink():
+            continue
+        if directory.is_dir():
+            documents.extend(
+                path for path in source_paths(directory, "**/*.md")
+                if {"node_modules", ".git", ".venv"}.isdisjoint(path.relative_to(directory).parts)
+            )
     parsed = {p: parser.parse(p.read_text()) for p in documents}
     errors = []
     for path, tokens in parsed.items():
@@ -383,8 +387,6 @@ def verify_legacy(collection: Collection, source: Path, name: str):
         if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise Invalid(f"Legacy source differs from import receipt: {path}. Preserve and review the change before migration.")
     excluded = {"node_modules", "__pycache__", ".cache", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".DS_Store", "dist", WORKSPACE_STATE_DIR, ".git"}
-    if name == "pstack":
-        excluded.add(f".{name}")  # The upstream bundle kept its runtime history under its own name.
     for folder, directories, files in os.walk(source):
         directories[:] = [d for d in directories if d not in excluded]
         for entry in directories + files:

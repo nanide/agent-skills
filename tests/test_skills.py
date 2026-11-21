@@ -416,11 +416,6 @@ class InstallerTests(unittest.TestCase):
 
     def test_migration_preserves_runtime_config_and_unrelated_siblings(self):
         self.populate_legacy()
-        bundle = self.legacy / "pstack"
-        history = Path(f".{bundle.name}") / "history"
-        runtime = bundle / history
-        runtime.parent.mkdir()
-        runtime.write_text("personal state")
         dependency = self.legacy / "pstack/node_modules/dependency.js"
         dependency.parent.mkdir()
         dependency.write_text("dependency")
@@ -431,7 +426,6 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual((self.root / "providers/codex/config.local.json").read_bytes(), original_config)
         backups = list((cli.state_dir(self.target) / "backups").glob("*/pstack"))
         self.assertEqual(len(backups), 1)
-        self.assertEqual((backups[0] / history).read_text(), "personal state")
         self.assertEqual((backups[0] / "node_modules/dependency.js").read_text(), "dependency")
         self.assertTrue((self.legacy / "unrelated/SKILL.md").is_file())
         self.command("uninstall", "--target-dir", str(self.target))
@@ -651,6 +645,15 @@ class InstallerTests(unittest.TestCase):
         receipt.parent.mkdir(parents=True)
         receipt.write_text("[Runtime evidence](gone.txt)\n")
         self.command("validate")
+
+    def test_provider_install_leaves_independent_workspace_untouched(self):
+        workspace = self.root / ".another-tool"
+        workspace.mkdir()
+        note = workspace / "SKILL.md"
+        note.write_bytes(b"\xff")
+        self.command("install", "--provider", "codex")
+        self.assertEqual(list(workspace.iterdir()), [note])
+        self.assertEqual(note.read_bytes(), b"\xff")
 
     def test_private_workspace_state_is_outside_skill_and_document_validation(self):
         for folder in (".nanide-skills/plans/demo", "skills/.nanide-skills/plans/demo", ".nanide/plans/legacy"):
