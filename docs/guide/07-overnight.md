@@ -59,7 +59,7 @@ One change, one check, one log row, every iteration. Changes that didn't help ge
 
 ## The morning audit
 
-[`show-me-your-work`](../../skills/show-me-your-work/SKILL.md) is what makes the run reviewable. Each row records the time, phase, decision, reason, an evidence pointer, and the result, in `decisions.tsv` beside the task checkpoint. It stays local by default. Use the project’s shared documentation location when reviewers need a committed trail.
+Start with the [decision trail](../../skills/show-me-your-work/SKILL.md). Follow its evidence links to see what the agent verified and which decisions still need your judgment.
 
 When you're back, ask for the run in review form:
 
