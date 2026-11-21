@@ -1,8 +1,8 @@
-# nanide:plan
+# nanide:product-planning
 
-Behavior specification for the [plan skill](../skills/plan/SKILL.md).
+Behavior specification for the [plan skill](../skills/product-planning/SKILL.md).
 
-A product owner or engineer can use `nanide:plan` to write a feature plan, develop it over several cycles, and revise it after delivery begins. Someone opening the plan later should be able to identify the intended outcome, what has shipped, what can start now, and why the remaining work has that order.
+A product owner or engineer can use `nanide:product-planning` to write a feature plan, develop it over several cycles, and revise it after delivery begins. Someone opening the plan later should be able to identify the intended outcome, what has shipped, what can start now, and why the remaining work has that order.
 
 ## Entry point and output
 

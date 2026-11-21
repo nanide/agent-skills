@@ -58,7 +58,7 @@ Start with **mode**. Tell it what you want to learn or change, and it picks the 
 | Skill | Cursor (choose the Nanide match) | Codex | Claude Code |
 | --- | --- | --- | --- |
 | Mode | `/mode` | `$nanide:mode` | `/nanide:mode` |
-| Plan | `/plan` | `$nanide:plan` | `/nanide:plan` |
+| Product planning | `/product-planning` | `$nanide:product-planning` | `/nanide:product-planning` |
 | Goal | `/goal` | `$nanide:goal` | `/nanide:goal` |
 | Audit | `/audit` | `$nanide:audit` | `/nanide:audit` |
 | Help | `/help` | `$nanide:help` | `/nanide:help` |
@@ -126,12 +126,12 @@ The installer checks for conflicting skill names and unmanaged destination paths
 
 The source installer exposes these chat selectors:
 
-| Client | Mode | Plan | Goal | Audit | Help | Setup |
+| Client | Mode | Product planning | Goal | Audit | Help | Setup |
 | --- | --- | --- | --- | --- | --- | --- |
-| Cursor and Claude Code | `/nanide-mode` | `/nanide-plan` | `/nanide-goal` | `/nanide-audit` | `/nanide-help` | `/nanide-setup` |
-| Codex | `$mode` | `$plan` | `$goal` | `$audit` | `$help` | `$setup` |
+| Cursor and Claude Code | `/nanide-mode` | `/nanide-product-planning` | `/nanide-goal` | `/nanide-audit` | `/nanide-help` | `/nanide-setup` |
+| Codex | `$mode` | `$product-planning` | `$goal` | `$audit` | `$help` | `$setup` |
 
-For example, after a Cursor source install, type `/nanide-plan create a plan to make invoice retries safe`. See the [provider entry points](providers/README.md#autocomplete-entry-points) for discovery details.
+For example, after a Cursor source install, type `/nanide-product-planning create a plan to make invoice retries safe`. See the [provider entry points](providers/README.md#autocomplete-entry-points) for discovery details.
 
 ## Configure model roles
 

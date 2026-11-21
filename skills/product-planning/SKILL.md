@@ -1,5 +1,5 @@
 ---
-name: plan
+name: product-planning
 description: "Write, revise, or review a feature or product development plan. Use for small features, product comparisons, research and requirements, multi-cycle delivery, scope changes, and splitting work into linked subplans."
 ---
 
