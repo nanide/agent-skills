@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path, PurePath
 import re
+import subprocess
 import sys
 from typing import Literal
 from urllib.parse import unquote, urlsplit
@@ -247,15 +248,24 @@ def markdown_links(root: Path):
     except ImportError as error:
         raise Invalid("Install the declared dependencies with python3 -m pip install -r requirements.txt") from error
     parser = MarkdownIt()
-    documents = list(root.glob("*.md"))
-    for directory in root.iterdir():
-        if directory.name.startswith(".") or directory.name == "node_modules" or directory.is_symlink():
-            continue
-        if directory.is_dir():
-            documents.extend(
-                path for path in source_paths(directory, "**/*.md")
-                if {"node_modules", ".git", ".venv"}.isdisjoint(path.relative_to(directory).parts)
-            )
+    documents = []
+    for folder, directories, files in os.walk(root):
+        directories[:] = [name for name in directories if not name.startswith(".") and name != "node_modules"]
+        documents.extend(Path(folder) / name for name in files if name.endswith(".md") and not name.startswith("."))
+
+    if any((directory / ".git").exists() for directory in (root, *root.parents)):
+        result = subprocess.run(["git", "ls-files", "-z", "--", "*.md"], cwd=root, capture_output=True)
+        if result.returncode:
+            raise Invalid(f"Cannot list tracked Markdown: {os.fsdecode(result.stderr).strip()}")
+        for entry in result.stdout.split(b"\0"):
+            relative = Path(os.fsdecode(entry))
+            if not any(part.startswith(".") for part in relative.parts):
+                continue
+            if is_private_workspace_path(relative) or {".audit", ".venv", "node_modules"}.intersection(relative.parts):
+                continue
+            path = root / relative
+            if path.is_file():
+                documents.append(path)
     parsed = {p: parser.parse(p.read_text()) for p in documents}
     errors = []
     for path, tokens in parsed.items():

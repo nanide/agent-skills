@@ -661,6 +661,19 @@ class InstallerTests(unittest.TestCase):
         receipt.write_text("[Runtime evidence](gone.txt)\n")
         self.command("validate")
 
+    def test_hidden_markdown_validation_uses_the_git_index(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        folder = self.root / ".github/ISSUE_TEMPLATE"
+        folder.mkdir(parents=True)
+        template = folder / "feature.md"
+        template.write_text("[Feature guide](missing.md)")
+        (folder / "private.md").write_bytes(b"\xff")
+        subprocess.run(["git", "add", "--", str(template)], cwd=self.root, check=True)
+        result = self.command("validate", success=False)
+        self.assertIn(".github/ISSUE_TEMPLATE/feature.md: missing local link missing.md", result.stderr)
+        template.write_text("[Mode](../../skills/mode/SKILL.md)")
+        self.command("validate")
+
     def test_provider_install_leaves_independent_workspace_untouched(self):
         workspace = self.root / ".another-tool"
         workspace.mkdir()
