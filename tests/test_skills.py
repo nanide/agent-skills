@@ -432,6 +432,21 @@ class InstallerTests(unittest.TestCase):
         self.assertTrue(backups[0].exists())
         self.assertTrue((self.root / "providers/codex/config.local.json").exists())
 
+    def test_migration_refuses_unrecognized_directories_before_moving_any_bundle(self):
+        self.populate_legacy()
+        unknown = self.legacy / "pstack/skills/.another-tool"
+        unknown.mkdir()
+        for contents in (None, b"private cache"):
+            if contents is not None:
+                (unknown / "cache.pyc").write_bytes(contents)
+            result = self.install("--migrate-from", str(self.legacy), success=False)
+            self.assertIn(str(unknown), result.stderr)
+            self.assertTrue(unknown.is_dir())
+            self.assertTrue((self.legacy / "poteto-pr-description").is_dir())
+            self.assertFalse((cli.state_dir(self.target) / "backups").exists())
+            if contents is not None:
+                self.assertEqual((unknown / "cache.pyc").read_bytes(), contents)
+
     def test_migration_keeps_standalone_goal_helpers_discoverable(self):
         self.populate_legacy()
         originals = {}

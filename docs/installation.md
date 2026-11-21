@@ -62,7 +62,7 @@ Rerun the same provider install command from the same checkout with the same tar
 
 ## Recover an interrupted migration
 
-Keep the printed `pending.json` path and backup paths. Rerun the same command from the same checkout with the same target and migration directory. The installer verifies sources or saved backups and resumes remaining moves. It refuses conflicting changes or missing sources and backups.
+Keep the printed `pending.json` path and backup paths. Rerun the same command from the same checkout with the same target and migration directory. The installer verifies sources or saved backups and resumes remaining moves. It refuses conflicting changes, unrecognized directories in a source or backup, and missing sources and backups. If a saved backup fails preflight, preserve it and use the manual restoration steps below.
 
 A pending plan that includes a backup action for `prepare-goal` or `research-to-goal` is invalid. Use the manual restoration procedure below for every saved source, including those helpers. Keep the journal as a recovery record outside the active `pending.json` path before retrying.
 

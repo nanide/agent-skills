@@ -379,23 +379,29 @@ def discovery_skills(directory: Path, excluded: set[Path]):
 
 def verify_legacy(collection: Collection, source: Path, name: str):
     receipt = import_receipt(collection.root)["files"]
+    known_directories = set()
     for relative, digest in receipt.items():
         parts = Path(relative).parts
         if parts[0] != name:
             continue
         path = source.joinpath(*parts[1:])
+        known_directories.update(Path(*parts[1:]).parents)
         if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise Invalid(f"Legacy source differs from import receipt: {path}. Preserve and review the change before migration.")
-    excluded = {"node_modules", "__pycache__", ".cache", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".DS_Store", "dist", WORKSPACE_STATE_DIR, ".git"}
+    runtime_dirs = {"node_modules", "__pycache__", ".cache", ".pytest_cache", ".mypy_cache", ".ruff_cache", "dist", ".git"}
     for folder, directories, files in os.walk(source):
-        directories[:] = [d for d in directories if d not in excluded]
-        for entry in directories + files:
+        directories[:] = [entry for entry in directories if entry not in runtime_dirs]
+        for entry in directories:
             path = Path(folder) / entry
-            if entry in excluded or path.suffix in {".pyc", ".tsbuildinfo"}:
+            if path.is_symlink() or path.relative_to(source) not in known_directories:
+                raise Invalid(f"Unrecognized legacy directory: {path}. Preserve and review it before migration.")
+        for entry in files:
+            path = Path(folder) / entry
+            if entry == ".DS_Store" or path.suffix in {".pyc", ".tsbuildinfo"}:
                 continue
             if path.is_symlink():
                 raise Invalid(f"Unimported legacy symlink: {path}")
-            if path.is_file() and str(Path(name) / path.relative_to(source)) not in receipt:
+            if str(Path(name) / path.relative_to(source)) not in receipt:
                 raise Invalid(f"Unimported legacy source: {path}. Preserve and import it before migration.")
 
 
