@@ -1,6 +1,6 @@
 # Set up Nanide skills
 
-Install the collection from its source checkout using the [installation instructions](../../README.md#install-a-source-checkout). Use `--provider all` to install once for all supported providers. Select one provider explicitly when you need a project-specific target. Each provider installation links five entry points into its discovery directory. See [provider adapters](../../providers/README.md) for paths. Use `--target-dir` for a project installation.
+Install the collection from its source checkout using the [installation instructions](../../README.md#install-a-source-checkout). Use `--provider all` to install once for all supported providers. Select one provider explicitly when you need a project-specific target. Each provider installation links six entry points into its discovery directory. See [provider adapters](../../providers/README.md) for paths. Use `--target-dir` for a project installation.
 
 The examples in this guide use Codex source selectors such as `$mode`, `$goal`, and `$setup`. Cursor and Claude Code source installations use `/nanide-mode`, `/nanide-goal`, and `/nanide-setup`. On any of these installs, ask mode to use a helper by name. For plugin selectors, see the [plugin guide](../plugins.md).
 

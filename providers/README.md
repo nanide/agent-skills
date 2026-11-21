@@ -14,7 +14,7 @@ Run `python3 scripts/skills.py install --provider all --dry-run` to preview one 
 
 ## Autocomplete entry points
 
-For source installations, the `entry_points` list in each provider’s `adapter.json` limits local discovery to `mode`, `goal`, `help`, `audit`, and `setup`. The installer validates these names against the canonical collection. Codex links those short names directly. Cursor and Claude set `skill_name_prefix` to `nanide-`, exposing `nanide-mode`, `nanide-goal`, `nanide-help`, `nanide-audit`, and `nanide-setup`. Their generated entry points load the canonical skill before following relative references. An adapter without this optional list installs every skill.
+For source installations, the `entry_points` list in each provider’s `adapter.json` limits local discovery to `mode`, `plan`, `goal`, `help`, `audit`, and `setup`. The installer validates these names against the canonical collection. Codex links those short names directly. Cursor and Claude set `skill_name_prefix` to `nanide-`, exposing `nanide-mode`, `nanide-plan`, `nanide-goal`, `nanide-help`, `nanide-audit`, and `nanide-setup`. Their generated entry points load the canonical skill before following relative references. An adapter without this optional list installs every skill.
 
 Run the provider install command again to remove previously managed helper links. The source files remain in the checkout. Prefixed entry points first read their canonical skill. Main workflows resolve their canonical paths and read sibling helpers directly. Helpers no longer have individual autocomplete entries. To request one, ask Nanide mode to use the named helper.
 
@@ -32,4 +32,4 @@ Every adapter supports the same skill sources, role configuration, durable check
 
 Provider-specific tool names, installation paths, metadata, and review integrations belong under the provider's folder. Discovery files may link back here when the host requires a conventional location. Shared skills express desired behavior and link this index rather than naming a service. New providers extend adapters and installation data, not copies of skills.
 
-The repository also provides portable plugin packaging and provider marketplace catalogs. Preparing these files does not publish a hosted listing. Plugin discovery can expose the complete collection rather than the source installer's five entry points. Run a fresh-host discovery and representative workflow check before claiming a particular application version has been tested live.
+The repository also provides portable plugin packaging and provider marketplace catalogs. Preparing these files does not publish a hosted listing. Plugin discovery can expose the complete collection rather than the source installer's public entry points. Run a fresh-host discovery and representative workflow check before claiming a particular application version has been tested live.

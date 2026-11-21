@@ -1,6 +1,7 @@
 {
   "entry_points": [
     "mode",
+    "plan",
     "goal",
     "help",
     "audit",

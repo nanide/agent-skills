@@ -1,6 +1,6 @@
 # Skill catalog
 
-The examples use Codex source selectors. Source installations expose `mode`, `goal`, `help`, `audit`, and `setup`. In Codex, start with `$mode`. In Cursor or Claude Code, use `/nanide-mode`. Mode reads the other skills from the same checkout.
+The examples use Codex source selectors. Source installations expose `mode`, `plan`, `goal`, `help`, `audit`, and `setup`. In Codex, start with `$mode`. In Cursor or Claude Code, use `/nanide-mode`. Mode reads the other skills from the same checkout.
 
 Plugin installations use namespaced selectors such as `$nanide:mode` in Codex or `/nanide:mode` in Claude Code. See the [plugin guide](plugins.md) for each host and [collection selection](installation.md#choose-a-collection-for-the-task) for repository defaults.
 
@@ -38,6 +38,7 @@ $mode use interrogate to review this pr.
 | [`interrogate`](../skills/interrogate/SKILL.md) | you have a diff and want independent reviewers to try to break it, including a strict code-quality lens. |
 | [`automate-me`](../skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
 | [`make-bot-ui`](../skills/make-bot-ui/SKILL.md) | you want a dashboard for a supported, authorized automation endpoint. |
+| [`$plan`](../skills/plan/SKILL.md) | Write or revise a feature plan, expand it across cycles, or split it into linked subplans. |
 | [`$setup`](../skills/setup/SKILL.md) | you want to pick which models the collection uses per role. checks supported models and updates the ignored local configuration. |
 | [`reflect`](../skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 | [`correct`](../skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |

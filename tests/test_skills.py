@@ -714,7 +714,7 @@ class InstallerTests(unittest.TestCase):
         self.assertIn("poteto-pr-description/SKILL.md", receipt["files"])
         self.assertIn("poteto-pr-description", receipt["sources"])
         self.assertNotIn("poteto-pr-description", mapping)
-        self.assertEqual(set(mapping), historical - {"poteto-pr-description"})
+        self.assertEqual(set(mapping), (historical - {"poteto-pr-description"}) | {"plan"})
         self.assertTrue(all(public == source for source, public in mapping.items() if source not in original_brands))
         self.assertEqual(set(mapping.values()), {skill.name for skill in cli.load_collection(SOURCE).skills})
         for name in cli.RETIRED_SKILLS:
@@ -821,7 +821,7 @@ class InstallerTests(unittest.TestCase):
                     links[name] = str(source)
                 self.write_json(cli.state_dir(self.target) / "provider-install.json", dict(provider="codex", root=str(self.root), target=str(self.target), links=links))
                 self.command("install", "--provider", "codex")
-                self.assertEqual({path.name for path in self.target.iterdir()}, {"mode", "help", "goal", "audit", "setup"})
+                self.assertEqual({path.name for path in self.target.iterdir()}, {"mode", "help", "goal", "audit", "setup", "plan"})
                 self.assertEqual((self.target / "mode/SKILL.md").resolve(), self.root / "skills/mode/SKILL.md")
                 self.command("uninstall", "--provider", "codex")
 
@@ -893,14 +893,14 @@ class InstallerTests(unittest.TestCase):
             self.write_json(path, {key: value for key, value in adapter.items() if key != "skill_name_prefix"})
             self.command("install", "--provider", provider)
             target = self.home / ("." + provider) / "skills"
-            self.assertEqual({entry.name for entry in target.iterdir()}, {"mode", "help", "goal", "audit", "setup"})
+            self.assertEqual({entry.name for entry in target.iterdir()}, {"mode", "help", "goal", "audit", "setup", "plan"})
             self.write_json(path, adapter)
             before = sorted(self.home.rglob("*"))
             self.command("install", "--provider", provider, "--dry-run")
             self.assertEqual(sorted(self.home.rglob("*")), before)
             for _ in range(2):
                 self.command("install", "--provider", provider)
-            self.assertEqual({entry.name for entry in target.iterdir()}, {"nanide-mode", "nanide-help", "nanide-goal", "nanide-audit", "nanide-setup"})
+            self.assertEqual({entry.name for entry in target.iterdir()}, {"nanide-mode", "nanide-help", "nanide-goal", "nanide-audit", "nanide-setup", "nanide-plan"})
             self.command("uninstall", "--provider", provider)
             self.assertEqual(list(target.iterdir()), [])
 
