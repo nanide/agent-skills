@@ -5,7 +5,7 @@ description: "Write, revise, or review a feature or product development plan. Us
 
 # Plan a feature or product
 
-Use the plan the user names or the one established in the conversation. Check the project’s existing plans and documentation conventions. Ask which plan to edit if several match and the choice matters. Honor a requested destination or chat draft. Planning covers research and edits to planning documents. Starting implementation, creating issues, publishing, or activating a Goal requires a separate request.
+Use the plan the user names or the one established in the conversation. Check the project’s existing plans and documentation conventions. Ask which plan to edit if several match and the choice matters. Use [Execution state](../mode/references/execution-state.md#where-to-save-a-plan) to choose between a chat draft, a shared document, and a private plan folder. Planning covers research and edits to planning documents. Starting implementation, creating issues, publishing, or activating a Goal requires a separate request.
 
 ## Start at the scale of the decision
 

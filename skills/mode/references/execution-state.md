@@ -8,6 +8,12 @@ Use a plan tool for a working checklist when available. For long or resumable wo
 
 Record the objective, authorized scope, completion predicate, milestones, verified revisions and artifacts, pending work, decisions, blockers, branch and worktree, owned processes, and next action. Link the [decision trail](../../show-me-your-work/SKILL.md) instead of duplicating it. Update at meaningful milestones and before compaction or handoff. Compaction requires a checkpoint and continuation, not an automatic pause.
 
+### Where to save a plan
+
+Honor a chat-only request. For a shared plan, follow the requested destination or the project’s documentation convention. Revise an established plan in place unless the user changes its destination.
+
+When the user wants an uncommitted plan in the repository, use a dedicated task folder under an existing ignored planning directory. Otherwise create `.nanide/plans/<task>/` and place a `.gitignore` containing `*` inside the new task folder before writing the plan. Reuse that folder on revision and keep child plans and private research beside it. If the proposed folder already contains tracked or unrelated work, choose a fresh task folder. Leave existing ignore files intact. Check that Git ignores the actual plan path with `git check-ignore -- <path>` and that the files are absent from `git status --short --untracked-files=all`. If a tracked plan needs a private revision, save a separate private draft and link its source.
+
 ## Managed execution
 
 Create a native persistent task or Goal only when explicitly requested and supported. Inspect existing state before creating another. Reconcile its objective, status, and limits with the durable checkpoint. Do not infer budgets, invent lifecycle APIs, replace unfinished work, or create a new task to evade limits. Follow the selected adapter's lifecycle rules.
