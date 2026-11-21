@@ -70,7 +70,7 @@ Here are three ways to start. Each example uses one client's spelling. To use it
 
 | Task | Example message |
 | --- | --- |
-| Plan in Cursor | `/mode create a plan to make invoice retries safe. Include a test that retries the same invoice twice.` |
+| Plan in Cursor | `/product-planning create a plan to make invoice retries safe. Include a test that retries the same invoice twice.` |
 | Ask why in Codex | `$nanide:mode why does the invoice worker acknowledge a job before saving its result?` |
 | Investigate in Claude Code | `/nanide:mode investigate why retrying a failed invoice sometimes creates a second charge. Trace one retry and draft a fix plan.` |
 

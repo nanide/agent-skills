@@ -2,7 +2,7 @@
 
 One attempt at a hard design locks in the first shape the model thought of. `architect` settles types and boundaries before implementation. `arena` runs several attempts at the same brief and merges the best parts. `interrogate` has independent reviewers try to break the result. When the job is coverage rather than design synthesis, `swarm` fans out slices or races and aggregates their results.
 
-The two most common design mistakes are taking the agent's first design and polishing a plan that no code has tested. This page fixes both. You plan through code. Prototypes answer the open questions, a README or tutorial sets the target, and the written plan comes last.
+The two most common design mistakes are taking the agent's first design and polishing a plan that no code has tested. This page fixes both. For implementation planning, a prototype can answer an open design question and a README or tutorial can describe what callers should see.
 
 ![Three robots draft competing bridge models at their own tables under architect, arena, and interrogate panels, while a judge robot with a clipboard inspects skeptically.](./images/design.jpg)
 
@@ -98,23 +98,25 @@ $mode write a tutorial for how i would use the new config package first. then te
 
 Writing the tutorial first forces the caller's view. You describe the API to a hypothetical user and work back to the implementation. The doc also becomes a concrete target the agent checks its own work against. Name [`technical-writing`](../../skills/technical-writing/SKILL.md) when the doc itself matters, so a tutorial stays a tutorial instead of drifting into reference and explanation at once.
 
-## Plan after the design settles
+## Plan a feature with product-planning
 
-The Nanide skills collection has no planning skill, on purpose. When you do want a written plan, ask for it once the design is settled:
-
-```text
-$mode turn this design into a plan. small verifiable PRs, each with its own verification steps.
-```
-
-The [Multi-phase plan playbook](../../skills/mode/playbooks/multi-phase-plan.md) settles any remaining open questions by prototype, then writes one section per PR, each ending in proof that the change works. A passing test suite alone doesn't count as that proof. The plan is the deliverable. The playbook doesn't implement it, and it names which execution playbook should run it next.
-
-For a migration, state the bar in the prompt:
+Use `$product-planning` when you need to decide what to deliver, what evidence would justify it, or which work can start. On Cursor and Claude Code source installs, use `/nanide-product-planning`. Start with the user outcome and say where you want the answer.
 
 ```text
-$mode plan the migration of our ui library to the new styling system. small verifiable PRs, each with visual regression checks. the result must match the original exactly, bugs included.
+$product-planning plan personal saved filters. Keep the draft in chat. How would we check that the filters survive a reload?
 ```
 
-"bugs included" keeps the migration from quietly fixing things on the way, which would make the old and new output impossible to compare. For a project that spans many days, you can commit the plan to the repo for a while so other agents see the work in progress. Delete it when the work lands.
+A small feature can fit in one paragraph. For saved filters, the acceptance check is to save two different filters, reload, and restore each by name. When the scope grows, continue with the same plan.
+
+```text
+Personal filters shipped and passed the reload test. Add team defaults and migration of old views. Save this as an uncommitted plan in this repo.
+```
+
+The private draft, its child plans, and supporting research stay together in an ignored task folder. To share a plan, name the project document you want updated. The [storage guidance](../../skills/mode/references/execution-state.md#where-to-save-a-plan) covers both destinations.
+
+In this example, migration needs the visibility rules for old views. It can proceed before the team default is published. A pilot that promises migrated views and a working team default needs both. If migration is deferred, publication can still proceed once its own visibility rules are settled. The pilot stays blocked on migration.
+
+Once a cycle has a settled design, ask for an implementation plan. The [multi-phase playbook](../../skills/mode/playbooks/multi-phase-plan.md) breaks the work into changes with a verification step for each. Ask for implementation separately when you are ready to start.
 
 ## How much design work does a task deserve?
 
