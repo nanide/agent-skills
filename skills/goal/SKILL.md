@@ -35,6 +35,8 @@ Edit the canonical file in place. Do not create a new plan per turn or repeatedl
 
 When a user instruction or authorized handoff changes the work, read the last saved plan and apply outstanding clarifications in arrival order before the next affected action. Use the current objective and checklist as the starting point. Keep the original request verbatim. A status question or detour alone leaves the objective intact.
 
+When new requirements call for a product decision about scope, release order, or dependencies, use [Initiative](../initiative/SKILL.md) to revise the affected work in the current plan.
+
 Trace each change to the affected outcome, steps, dependencies, and completion checks. Edit those rows in place. Insert new steps in execution order using the existing checklist format. Preserve unaffected wording, headings, order, checkbox states, and evidence links. Remove superseded work from the pending queue and briefly record what retired it. Keep completed work with the evidence it earned. Give newly required proof its own unchecked step. Reassess in-flight assignments before using their results or dispatching more work.
 
 For a material change, record its source and effect beside the affected work or in the existing decision trail. Refresh the effective objective, completion check, and next action wherever they have changed. Compare the saved plan with its previous version: every changed requirement must be accounted for, and every removed obligation must follow from the clarification. Correct unrelated rewrites. Repeated steering should leave one set of steps. If the amendment cannot be saved, recover it before continuing dependent work.

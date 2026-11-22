@@ -98,12 +98,12 @@ $mode write a tutorial for how i would use the new config package first. then te
 
 Writing the tutorial first forces the caller's view. You describe the API to a hypothetical user and work back to the implementation. The doc also becomes a concrete target the agent checks its own work against. Name [`technical-writing`](../../skills/technical-writing/SKILL.md) when the doc itself matters, so a tutorial stays a tutorial instead of drifting into reference and explanation at once.
 
-## Plan a feature with product-planning
+## Define a product initiative
 
-Use `$product-planning` when you need to decide what to deliver, what evidence would justify it, or which work can start. On Cursor and Claude Code source installs, use `/nanide-product-planning`. Start with the user outcome and say where you want the answer.
+Use `$initiative` when you need to decide what to deliver, what evidence would justify it, or which work can start. On Cursor and Claude Code source installs, use `/nanide-initiative`. Start with the user outcome and say where you want the answer.
 
 ```text
-$product-planning plan personal saved filters. Keep the draft in chat. How would we check that the filters survive a reload?
+$initiative Define the first release of personal saved filters. Keep the draft in chat. How would we check that the filters survive a reload?
 ```
 
 A small feature can fit in one paragraph. For saved filters, the acceptance check is to save two different filters, reload, and restore each by name. When the scope grows, continue with the same plan.

@@ -58,7 +58,7 @@ Start with **mode**. Tell it what you want to learn or change, and it picks the 
 | Skill | Cursor (choose the Nanide match) | Codex | Claude Code |
 | --- | --- | --- | --- |
 | Mode | `/mode` | `$nanide:mode` | `/nanide:mode` |
-| Product planning | `/product-planning` | `$nanide:product-planning` | `/nanide:product-planning` |
+| Product initiative | `/initiative` | `$nanide:initiative` | `/nanide:initiative` |
 | Goal | `/goal` | `$nanide:goal` | `/nanide:goal` |
 | Audit | `/audit` | `$nanide:audit` | `/nanide:audit` |
 | Help | `/help` | `$nanide:help` | `/nanide:help` |
@@ -70,7 +70,7 @@ Here are three ways to start. Each example uses one client's spelling. To use it
 
 | Task | Example message |
 | --- | --- |
-| Plan in Cursor | `/product-planning create a plan to make invoice retries safe. Include a test that retries the same invoice twice.` |
+| Define a feature in Cursor | `/initiative define safe invoice retries for the billing release. Include a test that retries the same invoice twice.` |
 | Ask why in Codex | `$nanide:mode why does the invoice worker acknowledge a job before saving its result?` |
 | Investigate in Claude Code | `/nanide:mode investigate why retrying a failed invoice sometimes creates a second charge. Trace one retry and draft a fix plan.` |
 
@@ -79,10 +79,10 @@ Once you have a plan, choose how to run it. These examples use Codex.
 - `$nanide:mode implement the plan` works through the agreed change and verifies the result in the current chat.
 - `$nanide:goal implement the plan` starts a longer-running task. Goal saves the plan and checkpoints each verified step. If the conversation context is compacted one or more times, the agent can pick up from the saved checkpoint. Hosts with native Goal tracking also show the task's lifecycle status.
 
-You can change a plan while it runs. In the same chat, ask:
+To add a requirement during an active Goal, ask in the same chat.
 
 ```text
-$nanide:mode update the plan to cover retries after a worker restart. Add that test before changing the worker, then continue.
+Include retries after a worker restart in this release. Add that test before changing the worker, then continue.
 ```
 
 Goal updates the existing plan, keeps the evidence for completed steps, and continues with the revised work.
@@ -126,12 +126,12 @@ The installer checks for conflicting skill names and unmanaged destination paths
 
 The source installer exposes these chat selectors:
 
-| Client | Mode | Product planning | Goal | Audit | Help | Setup |
+| Client | Mode | Product initiative | Goal | Audit | Help | Setup |
 | --- | --- | --- | --- | --- | --- | --- |
-| Cursor and Claude Code | `/nanide-mode` | `/nanide-product-planning` | `/nanide-goal` | `/nanide-audit` | `/nanide-help` | `/nanide-setup` |
-| Codex | `$mode` | `$product-planning` | `$goal` | `$audit` | `$help` | `$setup` |
+| Cursor and Claude Code | `/nanide-mode` | `/nanide-initiative` | `/nanide-goal` | `/nanide-audit` | `/nanide-help` | `/nanide-setup` |
+| Codex | `$mode` | `$initiative` | `$goal` | `$audit` | `$help` | `$setup` |
 
-For example, after a Cursor source install, type `/nanide-product-planning create a plan to make invoice retries safe`. See the [provider entry points](providers/README.md#autocomplete-entry-points) for discovery details.
+For example, after a Cursor source install, type `/nanide-initiative define safe invoice retries for the billing release`. See the [provider entry points](providers/README.md#autocomplete-entry-points) for discovery details.
 
 ## Configure model roles
 

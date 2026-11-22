@@ -42,7 +42,7 @@ You pick from things that run, not from descriptions. The agent answers its own 
 $mode turn this design into a plan. small verifiable PRs, each with its own proof.
 ```
 
-Use this recipe once the design is settled. To decide the scope or order of a feature first, start with [product planning](./04-design.md#plan-a-feature-with-product-planning).
+Use this recipe once the design is settled. To decide the scope or order of a feature first, start with [defining an initiative](./04-design.md#define-a-product-initiative).
 
 ## Get a second opinion on a design
 

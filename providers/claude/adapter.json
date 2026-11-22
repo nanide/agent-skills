@@ -1,7 +1,7 @@
 {
   "entry_points": [
     "mode",
-    "product-planning",
+    "initiative",
     "goal",
     "help",
     "audit",

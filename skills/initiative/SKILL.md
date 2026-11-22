@@ -1,9 +1,9 @@
 ---
-name: product-planning
-description: "Write, revise, or review a feature or product development plan. Use for small features, product comparisons, research and requirements, multi-cycle delivery, scope changes, and splitting work into linked subplans."
+name: initiative
+description: "Define or review a product initiative, from a single feature to a multi-release effort. Use for product research, new requirements, release tradeoffs, and changes to scope or delivery order."
 ---
 
-# Plan a feature or product
+# Define or revise a product initiative
 
 Resolve this skill through symlinks. Give delegates the absolute path to the sibling [Mode skill](../mode/SKILL.md) under its [delegation rules](../mode/references/delegation.md).
 
