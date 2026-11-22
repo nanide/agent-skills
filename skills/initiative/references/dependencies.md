@@ -12,6 +12,6 @@ Keep one document while its sections are easy to read and revise together. Give 
 
 Carry each consequential decision’s rationale and links to research findings with the requirement it informs. Keep shared research in one stable location. Update relative links from each affected child to the finding and verify the heading still supports the decision. List the adopted rule or required output among prerequisites. Put the research citation with its rationale.
 
-Derive acceptance examples from the agreed meaning of the input. A publishing step that consumes a reviewer mapping must show that the resulting reviewers match the mapping. Who may publish is a separate policy decision.
+State how each consumer uses its input. If publishing uses a reviewer mapping, specify that the mapped reviewers receive the published item. Who may publish is a separate policy decision.
 
 For example, splitting team publishing from migration may leave both dependent on the same visibility decision. Publishing consumes permission to change the team default. Migration consumes the mapping from old owners to allowed audiences. A pitch that exercises both still needs both delivered outputs.

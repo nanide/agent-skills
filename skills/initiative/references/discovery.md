@@ -6,4 +6,6 @@ Compare plausible ways to improve the same situation within the available time o
 
 Identify the assumption whose failure would most change the choice. Depending on the decision, examine whether people value the outcome, can use the solution, can be reached, and whether the team can deliver and sustain it. Seek an observation that could overturn the favored option. For interviews or feedback, distinguish the behavior people describe from what they say they would do. Record conflicting accounts and relevant gaps in the sample.
 
-Recommend proceeding, trying a smaller option, gathering evidence, or stopping. Say what would reverse that recommendation and who owns any unresolved choice. Use [Measurement](measurement.md) when the decision needs a limited trial or behavioral signal. For research alone, return the recommendation in chat.
+When interpreting existing usage, name the behavior, observation window, and population covered. Count distinct users for adoption. Report a rate only when the corresponding eligible or exposed population is known and nonempty. An event count alone cannot establish demand.
+
+Recommend an approach when the evidence supports one. Explain the consequential tradeoff, what remains uncertain, and who owns any unresolved product choice. If the findings change the scope, revisit the affected requirements before drafting.

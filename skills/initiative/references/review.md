@@ -4,7 +4,7 @@ Use [Interrogate](../../interrogate/SKILL.md) for a named-file or design review.
 
 - Trace requirements to an owned outcome or a reasoned deferral. Check the acceptance criteria against the agreed pitch scope.
 - Trace each proposed change back to an outcome, necessary prerequisite or project constraint. Flag unsupported additions. Compare the authoritative scope with its consumers for conflicting terms, roles, data states and failure behavior.
-- Try to satisfy the acceptance example with an implementation that violates the requirement. If it can pass, supply contrasting inputs and expected observations that distinguish the two behaviors. For the next ready pitch, identify any product decision an implementer would have to guess after reading the plan and project evidence.
+- Read each pitch on its own. Identify any missing behavior or dependency that forces the reader to reconstruct its outcome from research notes. Flag research tasks, trials, and rollout checks presented as deliverables. For the next ready pitch, identify any product decision an implementer would have to guess after reading the plan and project evidence.
 - For each completion claim, open the cited artifact or receipt. Match its revision and observed result to the claimed outcome. Record missing evidence against that claim.
 - Follow changed inputs through direct consumers to pitch acceptance. Check blocked and ready work, including independent items whose prerequisites still hold.
 

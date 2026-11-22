@@ -100,27 +100,26 @@ Writing the tutorial first forces the caller's view. You describe the API to a h
 
 ## Define a product initiative
 
-Use `$initiative` when you need to decide what to deliver, what evidence would justify it, or which work can start. On Cursor and Claude Code source installs, use `/nanide-initiative`. Start with the user outcome and say where you want the answer.
+Use `$initiative` when you need to decide what to deliver, what evidence would justify it, or which work can start. On Cursor and Claude Code source installs, use `/nanide-initiative`. For a settled brief, ask for the pitch directly.
 
 ```text
-$initiative Write a pitch for personal saved filters. Keep the draft in chat. How would we check that the filters survive a reload?
+$initiative Write a pitch for personal saved filters. People need to restore a named filter after reloading. Keep the draft in chat.
 ```
 
-A single pitch can fit in one paragraph. For saved filters, the acceptance check is to save two different filters, reload, and restore each by name. When the scope grows, continue with the same plan.
+**Save personal filters.** Users who repeatedly apply the same filters can save a filter under a name and restore it by name after reloading.
+
+For a broader request, start with the problem.
 
 ```text
-Personal filters are complete and passed the reload test. Add team defaults and migration of old views. Save this as an uncommitted plan in this repo.
+$initiative Teams keep rebuilding the same filters. Investigate how people set up their views, then write the initiative and its pitches. Save the plan locally.
 ```
 
-The private initiative, its pitches, and supporting research stay together in an ignored task folder. To share a plan, name the project document you want updated. The [storage guidance](../../skills/mode/references/execution-state.md#where-to-save-a-plan) covers both destinations.
+Suppose the first pass finds that individuals reuse their own filters. Following the onboarding workflow reveals a second need. Workspace owners want new members to start with an agreed view. The owner chooses a saved filter, so publishing depends on saving. That gives the initiative a concrete outcome: individuals can reuse their filters and teams can give new members a common starting view.
 
-The initiative now lists three pitches in order:
+1. **Save personal filters.** A member can name a filter and restore it by name after reloading.
+2. **Publish a team default.** A workspace owner can choose a saved filter as the team default. New members see that filter when they first open the team's view. **Open question:** When the owner replaces the default, do existing members keep their current filter?
 
-1. **Save personal filters.** Complete. Two saved filters survived a reload and each restored by name.
-2. **Publish team defaults.** Pending the rules for who can change a team default.
-3. **Migrate existing views.** Pending the mapping from old owners to allowed audiences.
-
-The order shows the intended progression. If the migration mapping arrives first, migration can move ahead of publication. The evidence for the completed pitch stays with it.
+Keep research notes with the private plan. To share the initiative, name the project document you want updated. See the [storage guidance](../../skills/mode/references/execution-state.md#where-to-save-a-plan) for both destinations.
 
 Once a pitch has a settled design, ask for an implementation plan. The [multi-phase playbook](../../skills/mode/playbooks/multi-phase-plan.md) breaks the work into changes with a verification step for each. Ask for implementation separately when you are ready to start.
 

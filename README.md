@@ -70,7 +70,7 @@ Here are three ways to start. Each example uses one client's spelling. To use it
 
 | Task | Example message |
 | --- | --- |
-| Define a pitch in Cursor | `/initiative pitch safe invoice retries for billing. Include a test that retries the same invoice twice.` |
+| Define a pitch in Cursor | `/initiative pitch safe invoice retries for billing. Retrying the same invoice twice must charge the customer only once.` |
 | Ask why in Codex | `$nanide:mode why does the invoice worker acknowledge a job before saving its result?` |
 | Investigate in Claude Code | `/nanide:mode investigate why retrying a failed invoice sometimes creates a second charge. Trace one retry and draft a fix plan.` |
 
