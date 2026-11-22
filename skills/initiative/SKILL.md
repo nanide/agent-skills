@@ -15,6 +15,8 @@ For one clear outcome, write a paragraph naming who benefits, what changes, the 
 
 For a finished-product description, walk the main user journey from entry to outcome, then cover the adjacent flows. Keep release order and migration in the delivery plan. For a roadmap, phase pitch, or unresolved phase decision, follow [Cycles](references/cycles.md). Create only the deliverable the user requested.
 
+For each proposed phase release check, identify the change it exercises or the instruction that requires preserving that workflow. A statement that an existing workflow “still works” supplies background, even when the brief names every entry point. Drop the check if its only source is that statement. Apply this rule to acceptance bullets, pilot checks, and demonstrations before returning the draft.
+
 For a product pitch or wording revision, follow [Technical writing](../technical-writing/SKILL.md). Write for the teammate deciding what ships. Use the product’s names for views and actions. Explain a familiar term only when its meaning changes the decision. Keep a sentence or example when it helps the reader decide, act, or verify an outcome.
 
 ## Choose the reference for the request
