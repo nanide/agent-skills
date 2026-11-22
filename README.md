@@ -70,7 +70,7 @@ Here are three ways to start. Each example uses one client's spelling. To use it
 
 | Task | Example message |
 | --- | --- |
-| Define a feature in Cursor | `/initiative define safe invoice retries for the billing release. Include a test that retries the same invoice twice.` |
+| Define a pitch in Cursor | `/initiative pitch safe invoice retries for billing. Include a test that retries the same invoice twice.` |
 | Ask why in Codex | `$nanide:mode why does the invoice worker acknowledge a job before saving its result?` |
 | Investigate in Claude Code | `/nanide:mode investigate why retrying a failed invoice sometimes creates a second charge. Trace one retry and draft a fix plan.` |
 
@@ -131,7 +131,7 @@ The source installer exposes these chat selectors:
 | Cursor and Claude Code | `/nanide-mode` | `/nanide-initiative` | `/nanide-goal` | `/nanide-audit` | `/nanide-help` | `/nanide-setup` |
 | Codex | `$mode` | `$initiative` | `$goal` | `$audit` | `$help` | `$setup` |
 
-For example, after a Cursor source install, type `/nanide-initiative define safe invoice retries for the billing release`. See the [provider entry points](providers/README.md#autocomplete-entry-points) for discovery details.
+For example, after a Cursor source install, type `/nanide-initiative pitch safe invoice retries for billing`. See the [provider entry points](providers/README.md#autocomplete-entry-points) for discovery details.
 
 ## Configure model roles
 

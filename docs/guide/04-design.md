@@ -103,20 +103,26 @@ Writing the tutorial first forces the caller's view. You describe the API to a h
 Use `$initiative` when you need to decide what to deliver, what evidence would justify it, or which work can start. On Cursor and Claude Code source installs, use `/nanide-initiative`. Start with the user outcome and say where you want the answer.
 
 ```text
-$initiative Define the first release of personal saved filters. Keep the draft in chat. How would we check that the filters survive a reload?
+$initiative Write a pitch for personal saved filters. Keep the draft in chat. How would we check that the filters survive a reload?
 ```
 
-A small feature can fit in one paragraph. For saved filters, the acceptance check is to save two different filters, reload, and restore each by name. When the scope grows, continue with the same plan.
+A single pitch can fit in one paragraph. For saved filters, the acceptance check is to save two different filters, reload, and restore each by name. When the scope grows, continue with the same plan.
 
 ```text
-Personal filters shipped and passed the reload test. Add team defaults and migration of old views. Save this as an uncommitted plan in this repo.
+Personal filters are complete and passed the reload test. Add team defaults and migration of old views. Save this as an uncommitted plan in this repo.
 ```
 
-The private draft, its child plans, and supporting research stay together in an ignored task folder. To share a plan, name the project document you want updated. The [storage guidance](../../skills/mode/references/execution-state.md#where-to-save-a-plan) covers both destinations.
+The private initiative, its pitches, and supporting research stay together in an ignored task folder. To share a plan, name the project document you want updated. The [storage guidance](../../skills/mode/references/execution-state.md#where-to-save-a-plan) covers both destinations.
 
-In this example, migration needs the visibility rules for old views. It can proceed before the team default is published. A pilot that promises migrated views and a working team default needs both. If migration is deferred, publication can still proceed once its own visibility rules are settled. The pilot stays blocked on migration.
+The initiative now lists three pitches in order:
 
-Once a cycle has a settled design, ask for an implementation plan. The [multi-phase playbook](../../skills/mode/playbooks/multi-phase-plan.md) breaks the work into changes with a verification step for each. Ask for implementation separately when you are ready to start.
+1. **Save personal filters.** Complete. Two saved filters survived a reload and each restored by name.
+2. **Publish team defaults.** Pending the rules for who can change a team default.
+3. **Migrate existing views.** Pending the mapping from old owners to allowed audiences.
+
+The order shows the intended progression. If the migration mapping arrives first, migration can move ahead of publication. The evidence for the completed pitch stays with it.
+
+Once a pitch has a settled design, ask for an implementation plan. The [multi-phase playbook](../../skills/mode/playbooks/multi-phase-plan.md) breaks the work into changes with a verification step for each. Ask for implementation separately when you are ready to start.
 
 ## How much design work does a task deserve?
 
