@@ -103,21 +103,22 @@ Writing the tutorial first forces the caller's view. You describe the API to a h
 Use `$initiative` when you need to decide what to deliver, what evidence would justify it, or which work can start. On Cursor and Claude Code source installs, use `/nanide-initiative`. For a settled brief, ask for the pitch directly.
 
 ```text
-$initiative Write a pitch for personal saved filters. People need to restore a named filter after reloading. Keep the draft in chat.
+$initiative Draft one pitch from the brief below. Describe what the person can do when the work is complete. Keep the draft in chat.
+
+[Paste your brief here.]
 ```
 
-**Save personal filters.** Users who repeatedly apply the same filters can save a filter under a name and restore it by name after reloading.
+Include any restriction that changes what counts as success. If the brief leaves a decision open, say which part of the outcome depends on the answer.
 
-For a broader request, start with the problem.
+For a broader request, provide the problem and the evidence you already have.
 
 ```text
-$initiative Teams keep rebuilding the same filters. Investigate how people set up their views, then write the initiative and its pitches. Save the plan locally.
+$initiative Investigate the workaround described below. Use the findings to decide what belongs in the initiative. Write its pitches and save the plan locally.
+
+[Describe the workaround and include any evidence you have.]
 ```
 
-Suppose the first pass finds that individuals reuse their own filters. Following the onboarding workflow reveals a second need. Workspace owners want new members to start with an agreed view. The owner chooses a saved filter, so publishing depends on saving. That gives the initiative a concrete outcome: individuals can reuse their filters and teams can give new members a common starting view.
-
-1. **Save personal filters.** A member can name a filter and restore it by name after reloading.
-2. **Publish a team default.** A workspace owner can choose a saved filter as the team default. New members see that filter when they first open the team's view. **Open question:** When the owner replaces the default, do existing members keep their current filter?
+Check the proposed order by asking what each pitch needs from an earlier one. If you can defer the first pitch and still deliver the second as written, the second does not depend on the first. Order independent pitches by the value they deliver or the work they unlock.
 
 Keep research notes with the private plan. To share the initiative, name the project document you want updated. See the [storage guidance](../../skills/mode/references/execution-state.md#where-to-save-a-plan) for both destinations.
 

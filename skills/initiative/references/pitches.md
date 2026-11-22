@@ -6,7 +6,7 @@ For a workflow change, use the product's name for the main action as a heading w
 
 If people lose an existing way of working, put **Breaking changes** after the goal. For migration, explain what happens to existing items, what triggers the change, when the action completes, and what people see on failure. Put short exceptions beside the relevant action. Use **Edge cases** when distinct exceptions would interrupt the main path. State agreed permissions, eligibility, timing, and limits in product terms.
 
-Describe each requirement as observable behavior. For example, “After reloading, users can restore each saved filter by name.” Give enough detail to distinguish the required result from a plausible wrong one.
+For each requirement, name the action and the result a reviewer can observe. Include any condition from the brief or research that changes what counts as success.
 
 ## Open questions
 

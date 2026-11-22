@@ -1,12 +1,12 @@
 # Refine a product plan
 
-Start with the decision the draft needs to support, such as defining who may export records or deciding which pitch can start. Read the request, the affected plans, prior decisions, and their evidence.
+Start with the decision the draft needs to support, such as which pitch can start. Read the request, the affected plans, prior decisions, and their evidence.
 
 ## Revise wording or layout
 
 For a wording or file-layout revision, preserve the agreed scope and pitch order. If the draft suggests a dependency conflict, identify it for review. Change the sequence when the request or a new decision calls for it.
 
-When a pitch leaves the reason for a change unclear, use one documented instance of the problem to show what the proposal improves. Identify proposed behavior before describing it in the present tense. Replace vague claims such as “reliable” with an outcome the reviewer can observe. Keep agreed eligibility rules and exceptions. For example, “Owners can export records” drops a consequential restriction from “Workspace owners can export only the records they can view.” Preserve that restriction even in a one-sentence pitch.
+When a pitch leaves the reason for a change unclear, use one documented instance of the problem to show what the proposal improves. Identify proposed behavior before describing it in the present tense. Replace vague claims such as “reliable” with an outcome the reviewer can observe. Keep agreed eligibility rules and exceptions. For example, shortening “only the items they can view” to “the items” drops the limit on which items qualify.
 
 ## Resolve a change to the plan
 

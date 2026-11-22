@@ -12,6 +12,6 @@ Keep one document while its sections are easy to read and revise together. Give 
 
 Carry each consequential decision’s rationale and links to research findings with the requirement it informs. Keep shared research in one stable location. Update relative links from each affected child to the finding and verify the heading still supports the decision. List the adopted rule or required output among prerequisites. Put the research citation with its rationale.
 
-State how each consumer uses its input. If publishing uses a reviewer mapping, specify that the mapped reviewers receive the published item. Who may publish is a separate policy decision.
+State how each consumer uses its input. If a requirement identifies who receives an output, check the brief before drawing a conclusion about who may produce it.
 
-For example, splitting team publishing from migration may leave both dependent on the same visibility decision. Publishing consumes permission to change the team default. Migration consumes the mapping from old owners to allowed audiences. A pitch that exercises both still needs both delivered outputs.
+When one pitch splits into two, a later pitch that consumes both outputs still needs both. If it uses only the first output, deferring the second creates no new blocker for that pitch.
