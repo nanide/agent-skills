@@ -29,6 +29,8 @@ After each chunk passes its completion check, mark its existing row `- [x]`, rec
 
 At every goal reevaluation, read the native goal when available and the canonical checkpoint, reconcile actual progress and evidence, then update the same plan document before continuing work. This includes each continuation turn, milestone assessment, scope change, pickup after compaction, and completion or other lifecycle assessment. Refresh the status summary and checkpoint contents defined by Execution state. Record the assessment time even when the plan is unchanged. Preserve useful history and link detailed evidence.
 
+Beside each open delegated assignment, keep its owner, artifact, and remaining check. Close the assignment when the check passes. When advancing a checklist item or picking up after compaction, reconcile those assignments with the latest receipts and live processes. Apply [Delegation's reuse rule](../mode/references/delegation.md#choose-whether-to-resume-a-delegate) before dispatching the next work.
+
 Edit the canonical file in place. Do not create a new plan per turn or repeatedly open duplicate panels. On pickup, reuse and reconcile the existing document, then open it beside the chat if needed. After a native goal lifecycle transition, record the returned status in that same document. Without native tracking, record the local task status and label it as local. If a later save fails, report that the visible plan is stale and retry at the next checkpoint without misrepresenting its freshness.
 
 ## Amend an active plan

@@ -16,10 +16,10 @@ Judge the result against the assignment and required repository checks. Add a di
 
 ## Choose whether to resume a delegate
 
-Guard the delegate's context window as well as the coordinator's. Use the deliverable to decide which history the delegate needs.
+Before sending more work to an existing agent, use its last brief or receipt to name the artifact, the original completion check that remains open or needs correction, and the specific evidence or unfinished work its history supplies. Include that reason in the follow-up. A defect in a completed artifact can reopen its check.
 
-- For a correction, retry, or follow-up on the same deliverable, resume its agent when the prior investigation still helps. Send the correction and the relevant evidence.
-- Queue only independent work. Start a fresh agent for each independent item, even when an idle agent has the same role or both items serve one parent goal.
+- Resume the owner to finish, correct, or retry that check when its history helps. Otherwise, give a fresh agent the brief after confirming any required handoff. For a status inquiry, inspect the agent and its process.
+- Start a fresh agent for a new deliverable, even when it uses the previous result, touches the same subsystem, or fits an idle agent's role. If capacity is full, queue the independent item or perform it directly when authorized. Keep required independent judgments pending until a fresh reviewer is available.
 - For an independent judgment, start a fresh reviewer with the criteria and primary evidence. Withhold earlier verdicts until the reviewer records its assessment.
 
 Start fresh agents without inherited conversation history when the host supports it. If the host includes history or leaves inheritance unclear, report what the host exposes. If an earlier verdict may be visible, keep the independent assessment pending until a reviewer can receive it blind.
