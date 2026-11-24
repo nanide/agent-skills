@@ -4,9 +4,13 @@ Read the selected [provider adapter](../../../providers/README.md) only when nat
 
 ## Plans and checkpoints
 
-Use a plan tool for a working checklist when available. For long or resumable work, save a durable Markdown checkpoint within the task workspace. Reuse an existing task-state location. Keep new private Nanide workspace state under `.nanide-skills/` in a dedicated task folder. Before writing in a Git repository, check the intended path with `git check-ignore -- <path>`. If needed, create a fresh task folder with a local `.gitignore` containing `*`, then verify the path is ignored. Leave existing ignore files and unrelated work intact. On pickup, continue using the recorded checkpoint and its linked artifacts. A temporary directory is only suitable for disposable notes. Report the chosen path.
+Use a plan tool for a working checklist when available. For long or resumable work, save a durable Markdown checkpoint within the task workspace. Reuse an existing task-state location. Keep new private Nanide workspace state under `.nanide-skills/` in a dedicated task folder. Before writing in a Git repository, check the intended path with `git check-ignore -- <path>`. If needed, create a fresh task folder with a local `.gitignore` containing `*`, then verify the path is ignored. Leave existing ignore files and unrelated work intact. A temporary directory is only suitable for disposable notes. Report the chosen path.
 
-Record the objective, authorized scope, completion predicate, milestones, verified revisions and artifacts, pending work, decisions, blockers, branch and worktree, owned processes, and next action. Link the [decision trail](../../show-me-your-work/SKILL.md) instead of duplicating it. Update at meaningful milestones and before compaction or handoff. Compaction requires a checkpoint and continuation, not an automatic pause.
+Keep one current assessment in the checkpoint (`plan.md` by default). Record the effective objective, authorized scope, completion check, binding constraints and approvals, branch and worktree, current step, blockers, and next action. Include open assignments, live processes, and deferred checks. For completed milestones, keep the result, verified revision, and evidence link where available.
+
+Update the assessment in place at milestones and before compaction or handoff. When trimming an existing plan, preserve open obligations and binding decisions. Before removing decision rationale or supporting evidence, link its existing record or save it in the [decision trail](../../show-me-your-work/SKILL.md) or a sibling `history.md` and link the entry.
+
+On pickup, reconcile the checkpoint with newer instructions, available native status, and live work. Consult only the history entry needed to resolve a specific question. Keep missing required proof open and continue authorized work after compaction.
 
 ### Where to save a plan
 

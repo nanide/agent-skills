@@ -9,41 +9,39 @@ Use Nanide skills to own a long-running task in the current chat. A direct reque
 
 ## Start
 
-Read [mode](../mode/SKILL.md) and [Execution state](../mode/references/execution-state.md). These own routing, durable state, Goal lifecycle, and process ownership. Use their procedures rather than defining another framework.
+Follow [mode](../mode/SKILL.md) for playbook selection and [Execution state](../mode/references/execution-state.md) for checkpoints and Goal lifecycle.
 
 Ground the requested outcome and completion check in the user's request and repository evidence. Ask for a task if none is available. Resolve material ambiguity before dependent implementation without inventing acceptance thresholds.
 
-For execution requests, follow Execution state's Goal procedure. Prepare and display the canonical plan below before creating or continuing a Goal. If native Goals are unavailable, use the canonical plan and checkpoint as the goal record. Continue authorized work in the active session without claiming native lifecycle transitions or automatic continuation.
+Prepare and display the plan before creating or continuing a Goal. Keep its path discoverable from the Goal objective or existing checkpoint. On resumption, follow [Session pickup](../mode/playbooks/session-pickup.md).
 
-Let mode select and run the appropriate playbook and supporting skills. Its authorization boundaries and repository guidance apply throughout. Record applicable guidance paths and required checks in the canonical plan, revisit them when scope changes, and include them in mode's delegate briefs. No separate preparation chat or manual chain of invocations is required.
-
-Use Execution state for checkpoint contents and storage. Keep the canonical state paths discoverable from the Goal objective or existing checkpoint. On pickup, follow [Session pickup](../mode/playbooks/session-pickup.md) to reconcile saved context with current artifacts and resume the selected playbook.
+Record applicable guidance paths and required checks in the plan and delegate briefs. Revisit them when scope changes.
 
 ## Keep the plan visible
 
-Save the plan at one canonical path under Execution state's conventions. Reuse an existing plan in place. Near the top, name the current step, blockers, and next action. List the chunks in execution order as Markdown task items (`- [ ]`). Give each an outcome and a completion check. Together they must cover the requested deliverables, constraints, and acceptance checks. Keep the original task text below the checklist.
+Put the current step, blockers, and next action at the top of the checkpoint. List chunks in execution order as Markdown task items (`- [ ]`). Give each an outcome and completion check covering the requested work and constraints. Keep the original request verbatim below the checklist.
 
 Display the saved plan using the active [provider adapter](../../providers/README.md) when available. Confirm success before reporting a panel as open. Immediately before creating the Goal, send one or two sentences in chat saying which Goal is about to start, with a clickable link to the saved plan. With local tracking, introduce the local plan instead. A missing panel does not block execution. If the save fails, report the path and error and resolve the failure before starting the Goal.
 
-After each chunk passes its completion check, mark its existing row `- [x]`, record the evidence beside it, and advance the current step. Leave partial or blocked rows unchecked. Before starting another chunk, even within the same turn, send one or two sentences in chat summarizing what finished and linking the same updated plan. The final report can carry the last chunk's update. Reconcile every required row before completion.
+When a chunk passes its completion check, mark its row `- [x]`, record the milestone result there with its evidence link when available, and advance the current step. Leave partial or blocked rows unchecked. Before starting the next chunk, even in the same turn, summarize what passed in one or two sentences and link the updated plan. The final report can carry the last update. Reconcile every required row before completion.
 
-At every goal reevaluation, read the native goal when available and the canonical checkpoint, reconcile actual progress and evidence, then update the same plan document before continuing work. This includes each continuation turn, milestone assessment, scope change, pickup after compaction, and completion or other lifecycle assessment. Refresh the status summary and checkpoint contents defined by Execution state. Record the assessment time even when the plan is unchanged. Preserve useful history and link detailed evidence.
+At each continuation, milestone, scope change, post-compaction pickup, or lifecycle assessment, read the checkpoint and available native Goal status. Reconcile the evidence and save the timestamped assessment before continuing. If nothing changed, update only the timestamp. Record the returned status after a native transition. Label locally tracked status as local.
 
-Beside each open delegated assignment, keep its owner, artifact, and remaining check. Close the assignment when the check passes. When advancing a checklist item or picking up after compaction, reconcile those assignments with the latest receipts and live processes. Apply [Delegation's reuse rule](../mode/references/delegation.md#choose-whether-to-resume-a-delegate) before dispatching the next work.
+For each open assignment, keep its owner, artifact, and remaining check beside the owning row. On advancement or pickup, check the latest receipts and live processes. When the assignment passes, replace it with a result link. Apply [Delegation's reuse rule](../mode/references/delegation.md#choose-whether-to-resume-a-delegate) before dispatch.
 
-Edit the canonical file in place. Do not create a new plan per turn or repeatedly open duplicate panels. On pickup, reuse and reconcile the existing document, then open it beside the chat if needed. After a native goal lifecycle transition, record the returned status in that same document. Without native tracking, record the local task status and label it as local. If a later save fails, report that the visible plan is stale and retry at the next checkpoint without misrepresenting its freshness.
+On pickup, reopen the plan beside the chat only if needed. If a later save fails, report the visible plan as stale and retry at the next checkpoint.
 
 ## Amend an active plan
 
-When a user instruction or authorized handoff changes the work, read the last saved plan and apply outstanding clarifications in arrival order before the next affected action. Use the current objective and checklist as the starting point. Keep the original request verbatim. A status question or detour alone leaves the objective intact.
+When a user instruction or authorized handoff changes the work, read the last saved plan and apply outstanding clarifications in arrival order before the next affected action. A status question or detour alone leaves the objective intact.
 
 When new requirements call for a product decision about scope, pitch order, or dependencies, use [Initiative](../initiative/SKILL.md) to revise the affected work in the current plan.
 
 Trace each change to the affected outcome, steps, dependencies, and completion checks. Edit those rows in place. Insert new steps in execution order using the existing checklist format. Preserve unaffected wording, headings, order, checkbox states, and evidence links. Remove superseded work from the pending queue and briefly record what retired it. Keep completed work with the evidence it earned. Give newly required proof its own unchecked step. Reassess in-flight assignments before using their results or dispatching more work.
 
-For a material change, record its source and effect beside the affected work or in the existing decision trail. Refresh the effective objective, completion check, and next action wherever they have changed. Compare the saved plan with its previous version: every changed requirement must be accounted for, and every removed obligation must follow from the clarification. Correct unrelated rewrites. Repeated steering should leave one set of steps. If the amendment cannot be saved, recover it before continuing dependent work.
+For a material change, record its source and effect in the linked decision trail or history file. Refresh the effective objective, completion check, and next action wherever they have changed. Compare the saved plan with its previous version: every changed requirement must be accounted for, and every removed obligation must follow from the clarification. Correct unrelated rewrites. Repeated steering should leave one set of steps. If the amendment cannot be saved, recover it before continuing dependent work.
 
-After compaction, reconcile the saved amendments with any newer user instructions and the actual evidence. Resume at the first authorized, actionable step of the amended checklist. If the native objective predates an amendment, record the difference and follow the provider's lifecycle rules. An incompatible replacement requires resolving the native conflict before claiming completion.
+After compaction, resume at the first authorized, actionable step of the amended checklist. If the native objective predates an amendment, record the difference and follow the provider's lifecycle rules. An incompatible replacement requires resolving the native conflict before claiming completion.
 
 ## Return after side work
 
