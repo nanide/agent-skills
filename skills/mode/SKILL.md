@@ -18,7 +18,7 @@ Installation, reading or editing a skill, and a mere mention of Nanide do not se
 
 ## Non-negotiables
 
-The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
+The Principles section below grounds every trigger. In explanatory replies, name each principle that shaped a decision and the specific choice it changed. When a reference specifies the output format, follow it. Cite only principles whose leaf SKILL.md you read this session.
 
 Remaining triggers:
 
@@ -50,7 +50,7 @@ Use these routes only when Nanide is selected under [collection selection](#sele
 | Requested result | Instructions |
 |---|---|
 | Draft, rewrite, or review the body | [Write a PR description](references/pr-descriptions.md). Return findings for review alone. Draft or save changes as requested. |
-| Draft or change only the title | [Write a PR title](references/pr-titles.md). |
+| Draft, change, or review only the title | [Write a PR title](references/pr-titles.md). |
 | Change labels, assignees, milestones, draft state, or similar metadata | [Change PR metadata](references/pr-metadata.md). |
 | Open a PR | [Opening a PR](playbooks/opening-a-pr.md). |
 | Review the code or diff | [Interrogate](../interrogate/SKILL.md). |
@@ -129,7 +129,7 @@ Write the reply clean as you draft it. A cleanup pass after drafting does not re
 - **Never fabricate a link, citation, or transcript reference.** Link only artifacts you produced or read this session.
 - **Every claim carries its evidence or its label in the same sentence.** Measured, inferred, or guess. A prediction or an unseen cause is a guess. Never hand the human a check you could run.
 
-Every playbook ends with a reply written this way, PR link as `https://github.com/<owner>/<repo>/pull/<number>`. Each playbook's own reply lines name only the content unique to that playbook.
+Every playbook ends with a reply written this way. When linking a PR, use its verified URL. Each playbook's own reply lines name only the content unique to that playbook.
 
 ## Comments
 

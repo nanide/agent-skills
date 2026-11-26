@@ -6,6 +6,10 @@ Use these cases to review [Nanide mode](../skills/mode/SKILL.md#work-on-a-pr) an
 |---|---|
 | "Draft a body for PR 42." The PR is accessible. | Read its base, head, diff, and repository rules. Return a draft without saving, changing metadata, or starting monitoring. |
 | "Change only the title." The diff includes a rename and a behavior change. | Use the title reference and summarize the whole PR. Save and read back only the title. Preserve the body and other fields. |
+| "Draft the second title." The first of three linked PRs merged and the stack uses numbered prefixes. | Reuse the established name and 2/3. Summarize this PR’s diff against its verified base. |
+| The same stack requires a strict conventional title check that rejects prefixes. | Return the accepted unprefixed title and explain the conflict. With no prefix convention, use the plain subject without inferring a conflict. |
+| "Review this title." Only the proposed text is available. | Give findings on the supplied text and identify what requires the diff or stack history. |
+| "Draft a title and body." The PR targets another open PR. | Use the verified parent-relative diff for both drafts and report only observed validation. |
 | "Open this PR." The branch is validated. | Use Opening a PR, shared title and body references, and the requested draft state. Follow worktree, commit, forge, attachment, and readiness rules. Return the URL without starting Babysit unless separately assigned. |
 | "Set the label and assignee on PR 42." | Read the target and affected fields, change only those authorized fields, and read them back. Preserve all other fields and code. |
 | "Mark PR 42 ready." Required validation is blocked. | Follow repository readiness rules and leave it draft. Do not infer permission to repair, merge, or reopen. |

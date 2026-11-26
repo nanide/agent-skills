@@ -1,13 +1,19 @@
 # Write a PR title
 
-Use these instructions only when Nanide is selected for the current task under [collection selection](../SKILL.md#select-a-collection-for-the-task). An explicit choice of another collection takes precedence over a repository default. Installation, a generic request, or reading and editing these instructions does not select Nanide.
+Use these instructions when Nanide is selected under [collection selection](../SKILL.md#select-a-collection-for-the-task). Follow the repository’s title rules and applicable title skills. Use [Opening a PR’s forge and tool rules](../playbooks/opening-a-pr.md) for the requested operation.
 
-Read the repository's title rules, applicable title skills, the actual base and head, and the complete diff. Repository conventions and applicable title skills take precedence over these defaults. For a stack, summarize this PR's change against its verified parent. Do not infer topology from branch names or an old body.
+Read the actual base, head, commit list and complete diff against the base. For a stack, describe what this PR adds over its verified parent. Choose the type that describes the primary outcome of the whole PR. Use an established scope from recent accepted titles when it covers that outcome.
 
-Summarize the whole change, including both sides of a rename or retarget when they define the work. Use a short, imperative subject with no trailing period. By default, use Conventional Commits, `type(scope): subject`, with an optional scope. Choose a type such as `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, or `perf`. Use `!` for a public breaking change when the convention calls for it.
+By default, follow [Conventional subjects](../../technical-writing/references/commit-messages.md#conventional-subjects). If the title becomes a squash commit subject, check the repository’s release rules and title lint against the entire proposed title. Explain a public break in the body when a body draft is requested. Apply [Technical Writing](../../technical-writing/SKILL.md) and [Unslop](../../unslop/SKILL.md).
 
-Add a stack name or position prefix only when repository instructions, an applicable title skill, or a verified existing convention requires it. Ground the name and position in the actual stack. Never guess dependencies or require an external title skill to use this reference.
+## Title a stacked PR
 
-Apply [technical writing](../../technical-writing/SKILL.md) and [Unslop](../../unslop/SKILL.md). For a draft, return the title without saving it. For an authorized edit, re-read the current title and head before saving. Reconcile concurrent edits and refresh the summary if the head changed. Save only the title, then read it back. Preserve the body, base, state, code, and other metadata. Do not create a PR, start monitoring, or merge from a title-only request.
+Add a prefix only when repository instructions, an applicable title skill, or a verified existing convention calls for one. Follow the established prefix format and reuse the stack name. Trace parent and child PRs through base and head refs. For numbered prefixes, derive the position and total from the verified stack order. Count merged predecessors in their original positions, including after retargeting. Branch names and old descriptions alone cannot establish the order.
 
-For PR operations, follow [Opening a PR's forge, tool, and attachment rules](../playbooks/opening-a-pr.md). Apply only the requested writing operation.
+If topology is incomplete, return the verified subject and identify the missing evidence. If the required title check rejects the prefix, use the repository’s accepted format and explain the conflict. For a stack-wide request, calculate any new positions together and limit authorized title edits to the affected open PRs.
+
+## Deliver the requested result
+
+For a draft, return the title. For a review, return findings or confirm that the evidence supports the supplied title. If the forge is unavailable, review the supplied text and identify what the missing diff or stack evidence prevents you from verifying. For a draft or update with limited evidence, return a labeled draft and report what could not be verified or saved.
+
+Before an authorized edit, re-read the title and head. Reconcile concurrent edits, save only the title and read it back. A title-only request leaves sibling titles, the body, base, state and code untouched. Opening, monitoring and landing follow their separate routes.
