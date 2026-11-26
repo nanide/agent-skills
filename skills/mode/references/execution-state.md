@@ -12,12 +12,6 @@ Update the assessment in place at milestones and before compaction or handoff. W
 
 On pickup, reconcile the checkpoint with newer instructions, available native status, and live work. Consult only the history entry needed to resolve a specific question. Keep missing required proof open and continue authorized work after compaction.
 
-### Where to save a plan
-
-Honor a chat-only request. For a shared plan, follow the requested destination or the project’s documentation convention. Revise an established plan in place unless the user changes its destination.
-
-For a new uncommitted product plan, use `.nanide-skills/initiative/<task>/`. For an existing initiative, reuse its original folder on revision and keep child plans and private research beside it. If the proposed folder already contains tracked or unrelated work, choose a fresh task folder. Verify that the private files are absent from `git status --short --untracked-files=all`. If a tracked product plan needs a private planning draft, save it separately and link its source. For a Goal handoff, use the [Goal startup rules](../../goal/SKILL.md#start).
-
 ## Managed execution
 
 Create a native persistent task or Goal only when explicitly requested and supported. Inspect existing state before creating another. Reconcile its objective, status, and limits with the durable checkpoint. Do not infer budgets, invent lifecycle APIs, replace unfinished work, or create a new task to evade limits. Follow the selected adapter's lifecycle rules.

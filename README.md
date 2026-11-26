@@ -58,7 +58,6 @@ Start with **mode**. Tell it what you want to learn or change, and it picks the 
 | Skill | Cursor (choose the Nanide match) | Codex | Claude Code |
 | --- | --- | --- | --- |
 | Mode | `/mode` | `$nanide:mode` | `/nanide:mode` |
-| Product initiative | `/initiative` | `$nanide:initiative` | `/nanide:initiative` |
 | Goal | `/goal` | `$nanide:goal` | `/nanide:goal` |
 | Audit | `/audit` | `$nanide:audit` | `/nanide:audit` |
 | Help | `/help` | `$nanide:help` | `/nanide:help` |
@@ -70,7 +69,7 @@ Here are three ways to start. Each example uses one client's spelling. To use it
 
 | Task | Example message |
 | --- | --- |
-| Define a pitch in Cursor | `/initiative draft a pitch from these requirements: [your requirements]` |
+| Plan in Cursor | `/mode create a plan to make invoice retries safe. Include a test that retries the same invoice twice.` |
 | Ask why in Codex | `$nanide:mode why does the invoice worker acknowledge a job before saving its result?` |
 | Investigate in Claude Code | `/nanide:mode investigate why retrying a failed invoice sometimes creates a second charge. Trace one retry and draft a fix plan.` |
 
@@ -79,10 +78,10 @@ Once you have a plan, choose how to run it. These examples use Codex.
 - `$nanide:mode implement the plan` works through the agreed change and verifies the result in the current chat.
 - `$nanide:goal implement the plan` starts a longer-running task. Goal saves the plan and checkpoints each verified step. If the conversation context is compacted one or more times, the agent can pick up from the saved checkpoint. Hosts with native Goal tracking also show the task's lifecycle status.
 
-To add a requirement during an active Goal, ask in the same chat.
+You can change a plan while it runs. In the same chat, ask:
 
 ```text
-Include retries after a worker restart in this release. Add that test before changing the worker, then continue.
+$nanide:mode update the plan to cover retries after a worker restart. Add that test before changing the worker, then continue.
 ```
 
 Goal updates the existing plan, keeps the evidence for completed steps, and continues with the revised work.
@@ -124,14 +123,14 @@ For just one provider, replace `all` with `codex`, `cursor`, or `claude`. Use a 
 
 The installer checks for conflicting skill names and unmanaged destination paths. See [installation and recovery](docs/installation.md) for collision rules, migration, and recovery.
 
-The source installer exposes these chat selectors:
+The source installer exposes five chat selectors:
 
-| Client | Mode | Product initiative | Goal | Audit | Help | Setup |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cursor and Claude Code | `/nanide-mode` | `/nanide-initiative` | `/nanide-goal` | `/nanide-audit` | `/nanide-help` | `/nanide-setup` |
-| Codex | `$mode` | `$initiative` | `$goal` | `$audit` | `$help` | `$setup` |
+| Client | Mode | Goal | Audit | Help | Setup |
+| --- | --- | --- | --- | --- | --- |
+| Cursor and Claude Code | `/nanide-mode` | `/nanide-goal` | `/nanide-audit` | `/nanide-help` | `/nanide-setup` |
+| Codex | `$mode` | `$goal` | `$audit` | `$help` | `$setup` |
 
-For example, after a Cursor source install, type `/nanide-initiative draft a pitch from these requirements: [your requirements]`. See the [provider entry points](providers/README.md#autocomplete-entry-points) for discovery details.
+For example, after a Cursor source install, type `/nanide-mode create a plan to make invoice retries safe`. See the [provider entry points](providers/README.md#autocomplete-entry-points) for discovery details.
 
 ## Configure model roles
 

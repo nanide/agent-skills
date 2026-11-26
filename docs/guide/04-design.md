@@ -2,7 +2,7 @@
 
 One attempt at a hard design locks in the first shape the model thought of. `architect` settles types and boundaries before implementation. `arena` runs several attempts at the same brief and merges the best parts. `interrogate` has independent reviewers try to break the result. When the job is coverage rather than design synthesis, `swarm` fans out slices or races and aggregates their results.
 
-The two most common design mistakes are taking the agent's first design and polishing a plan that no code has tested. This page fixes both. For implementation planning, a prototype can answer an open design question and a README or tutorial can describe what callers should see.
+The two most common design mistakes are taking the agent's first design and polishing a plan that no code has tested. This page fixes both. You plan through code. Prototypes answer the open questions, a README or tutorial sets the target, and the written plan comes last.
 
 ![Three robots draft competing bridge models at their own tables under architect, arena, and interrogate panels, while a judge robot with a clipboard inspects skeptically.](./images/design.jpg)
 
@@ -98,31 +98,23 @@ $mode write a tutorial for how i would use the new config package first. then te
 
 Writing the tutorial first forces the caller's view. You describe the API to a hypothetical user and work back to the implementation. The doc also becomes a concrete target the agent checks its own work against. Name [`technical-writing`](../../skills/technical-writing/SKILL.md) when the doc itself matters, so a tutorial stays a tutorial instead of drifting into reference and explanation at once.
 
-## Define a product initiative
+## Plan after the design settles
 
-Use `$initiative` when you need to decide what to deliver, what evidence would justify it, or which work can start. On Cursor and Claude Code source installs, use `/nanide-initiative`. For a settled brief, ask for the pitch directly.
-
-```text
-$initiative Draft one pitch from the brief below. Describe what the person can do when the work is complete. Keep the draft in chat.
-
-[Paste your brief here.]
-```
-
-Include any restriction that changes what counts as success. If the brief leaves a decision open, say which part of the outcome depends on the answer.
-
-For a broader request, provide the problem and the evidence you already have.
+The Nanide skills collection has no planning skill, on purpose. When you do want a written plan, ask for it once the design is settled:
 
 ```text
-$initiative Investigate the workaround described below. Use the findings to decide what belongs in the initiative. Write its pitches and save the plan locally.
-
-[Describe the workaround and include any evidence you have.]
+$mode turn this design into a plan. small verifiable PRs, each with its own verification steps.
 ```
 
-Check the proposed order by asking what each pitch needs from an earlier one. If you can defer the first pitch and still deliver the second as written, the second does not depend on the first. Order independent pitches by the value they deliver or the work they unlock.
+The [Multi-phase plan playbook](../../skills/mode/playbooks/multi-phase-plan.md) settles any remaining open questions by prototype, then writes one section per PR, each ending in proof that the change works. A passing test suite alone doesn't count as that proof. The plan is the deliverable. The playbook doesn't implement it, and it names which execution playbook should run it next.
 
-Keep research notes with the private plan. To share the initiative, name the project document you want updated. See the [storage guidance](../../skills/mode/references/execution-state.md#where-to-save-a-plan) for both destinations.
+For a migration, state the bar in the prompt:
 
-Once a pitch has a settled design, ask for an implementation plan. The [multi-phase playbook](../../skills/mode/playbooks/multi-phase-plan.md) breaks the work into changes with a verification step for each. Ask for implementation separately when you are ready to start.
+```text
+$mode plan the migration of our ui library to the new styling system. small verifiable PRs, each with visual regression checks. the result must match the original exactly, bugs included.
+```
+
+"bugs included" keeps the migration from quietly fixing things on the way, which would make the old and new output impossible to compare. For a project that spans many days, you can commit the plan to the repo for a while so other agents see the work in progress. Delete it when the work lands.
 
 ## How much design work does a task deserve?
 

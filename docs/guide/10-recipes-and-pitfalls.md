@@ -42,7 +42,7 @@ You pick from things that run, not from descriptions. The agent answers its own 
 $mode turn this design into a plan. small verifiable PRs, each with its own proof.
 ```
 
-Use this recipe once the design is settled. To decide the scope or order of pitches first, start with [defining an initiative](./04-design.md#define-a-product-initiative).
+Ask only after the design settles. The plan is the deliverable, and it names the playbook that will execute it.
 
 ## Get a second opinion on a design
 

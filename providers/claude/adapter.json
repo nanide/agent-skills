@@ -1,7 +1,6 @@
 {
   "entry_points": [
     "mode",
-    "initiative",
     "goal",
     "help",
     "audit",

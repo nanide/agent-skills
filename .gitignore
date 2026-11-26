@@ -13,6 +13,7 @@ dist/
 !.env.example
 providers/*/config.local.json
 .nanide-skills/
+.nanide/plans/
 .venv/
 .preserve-config-*
 codex-config.local.json

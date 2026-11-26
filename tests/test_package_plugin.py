@@ -131,7 +131,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(original, third.read_bytes())
 
     def test_tracked_private_content_is_rejected_even_outside_selected_roots(self):
-        for name in ("providers/codex/config.local.json", "codex-config.local.json", "docs/.env.example", "outside/.env", "docs/node_modules/file", ".nanide-skills/product-planning/demo/plan.md", "docs/.nanide-skills/state", ".nanide/plans/legacy/plan.md", "dist/old.zip", ".audit/state", "scripts/__pycache__/file.pyc", ".venv/file", "docs/.cache/file"):
+        for name in ("providers/codex/config.local.json", "codex-config.local.json", "docs/.env.example", "outside/.env", "docs/node_modules/file", ".nanide-skills/demo/plan.md", "docs/.nanide-skills/state", ".nanide/plans/legacy/plan.md", "dist/old.zip", ".audit/state", "scripts/__pycache__/file.pyc", ".venv/file", "docs/.cache/file"):
             with self.subTest(path=name):
                 self.write(name, "private\n")
                 self.git("add", "-f", name)
