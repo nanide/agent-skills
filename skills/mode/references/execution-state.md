@@ -16,7 +16,7 @@ On pickup, reconcile the checkpoint with newer instructions, available native st
 
 Honor a chat-only request. For a shared plan, follow the requested destination or the project’s documentation convention. Revise an established plan in place unless the user changes its destination.
 
-For a new uncommitted product plan, use `.nanide-skills/initiative/<task>/`. For an existing initiative, reuse its original folder on revision and keep child plans and private research beside it. If the proposed folder already contains tracked or unrelated work, choose a fresh task folder. Verify that the private files are absent from `git status --short --untracked-files=all`. If a tracked plan needs a private revision, save a separate private draft and link its source.
+For a new uncommitted product plan, use `.nanide-skills/initiative/<task>/`. For an existing initiative, reuse its original folder on revision and keep child plans and private research beside it. If the proposed folder already contains tracked or unrelated work, choose a fresh task folder. Verify that the private files are absent from `git status --short --untracked-files=all`. If a tracked product plan needs a private planning draft, save it separately and link its source. For a Goal handoff, use the [Goal startup rules](../../goal/SKILL.md#start).
 
 ## Managed execution
 

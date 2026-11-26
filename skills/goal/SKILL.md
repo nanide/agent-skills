@@ -13,13 +13,15 @@ Follow [mode](../mode/SKILL.md) for playbook selection and [Execution state](../
 
 Ground the requested outcome and completion check in the user's request and repository evidence. Ask for a task if none is available. Resolve material ambiguity before dependent implementation without inventing acceptance thresholds.
 
-Prepare and display the plan before creating or continuing a Goal. Keep its path discoverable from the Goal objective or existing checkpoint. On resumption, follow [Session pickup](../mode/playbooks/session-pickup.md).
+Use one execution plan from startup through completion. When handed a plan you can revise within scope, convert it in place to the checklist below. Replace the old planning sections as you carry forward their outcomes, dependencies, constraints, acceptance checks, and valid evidence. If the handoff must stay untouched, extract those obligations into a self-contained checkpoint and omit the old plan from the checkpoint, Goal objective, and delegate briefs. Resolve evidence links from the new location.
+
+Display the saved checkpoint before starting the Goal. Use its path in the Goal objective and follow [Session pickup](../mode/playbooks/session-pickup.md) from that checkpoint on resumption.
 
 Record applicable guidance paths and required checks in the plan and delegate briefs. Revisit them when scope changes.
 
 ## Keep the plan visible
 
-Put the current step, blockers, and next action at the top of the checkpoint. List chunks in execution order as Markdown task items (`- [ ]`). Give each an outcome and completion check covering the requested work and constraints. Keep the original request verbatim below the checklist.
+Put the current step, blockers, and next action at the top of the checkpoint. List chunks in execution order as Markdown task items (`- [ ]`). Give each an outcome and completion check covering the requested work and constraints.
 
 Display the saved plan using the active [provider adapter](../../providers/README.md) when available. Confirm success before reporting a panel as open. Immediately before creating the Goal, send one or two sentences in chat saying which Goal is about to start, with a clickable link to the saved plan. With local tracking, introduce the local plan instead. A missing panel does not block execution. If the save fails, report the path and error and resolve the failure before starting the Goal.
 
@@ -33,13 +35,13 @@ On pickup, reopen the plan beside the chat only if needed. If a later save fails
 
 ## Amend an active plan
 
-When a user instruction or authorized handoff changes the work, read the last saved plan and apply outstanding clarifications in arrival order before the next affected action. A status question or detour alone leaves the objective intact.
+Update the saved plan before the next affected action when user steering, an authorized handoff, or a verified finding changes the work. Apply user clarifications in arrival order and keep decisions within the current authorization. A status question or detour alone leaves the objective intact.
 
 When new requirements call for a product decision about scope, pitch order, or dependencies, use [Initiative](../initiative/SKILL.md) to revise the affected work in the current plan.
 
-Trace each change to the affected outcome, steps, dependencies, and completion checks. Edit those rows in place. Insert new steps in execution order using the existing checklist format. Preserve unaffected wording, headings, order, checkbox states, and evidence links. Remove superseded work from the pending queue and briefly record what retired it. Keep completed work with the evidence it earned. Give newly required proof its own unchecked step. Reassess in-flight assignments before using their results or dispatching more work.
+Trace each change to the affected outcome, steps, dependencies, and completion checks. Edit those rows in place. Insert, split, or reorder steps when dependencies change. Preserve unaffected wording, headings, order, checkbox states, and evidence links. Remove superseded work from the pending queue and briefly record what retired it. Retain evidence for what it still proves. Reopen affected checks or add an unchecked step for new proof. Reassess in-flight assignments before using their results or dispatching more work.
 
-For a material change, record its source and effect in the linked decision trail or history file. Refresh the effective objective, completion check, and next action wherever they have changed. Compare the saved plan with its previous version: every changed requirement must be accounted for, and every removed obligation must follow from the clarification. Correct unrelated rewrites. Repeated steering should leave one set of steps. If the amendment cannot be saved, recover it before continuing dependent work.
+For a material change, record its source and effect in the linked decision trail or history file. Refresh the effective objective, completion check, and next action wherever they have changed. Compare the saved plan with its previous version: every changed requirement must be accounted for, and every removed obligation must follow from the authorized change. Correct unrelated rewrites. Repeated steering should leave one set of steps. If the amendment cannot be saved, recover it before continuing dependent work.
 
 After compaction, resume at the first authorized, actionable step of the amended checklist. If the native objective predates an amendment, record the difference and follow the provider's lifecycle rules. An incompatible replacement requires resolving the native conflict before claiming completion.
 
