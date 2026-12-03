@@ -10,7 +10,7 @@ Keep one current assessment in the checkpoint (`plan.md` by default). Record the
 
 Update the assessment in place at milestones and before compaction or handoff. When trimming an existing plan, preserve open obligations and binding decisions. Before removing decision rationale or supporting evidence, link its existing record or save it in the [decision trail](../../show-me-your-work/SKILL.md) or a sibling `history.md` and link the entry.
 
-On pickup, reconcile the checkpoint with newer instructions, available native status, and live work. Consult only the history entry needed to resolve a specific question. Keep missing required proof open and continue authorized work after compaction.
+On pickup, including after compaction, start with the current assessment and checklist. Reconcile newer instructions, available native status, and live work. Read the section or finding cited by the first actionable row, using a heading or range read for long files. When several findings share a heading, select the cited finding numbers. Open other sections, history, or past receipts only to answer a specific dependency, conflict, or verification question. For an older checkpoint without section links, locate the relevant headings or findings and add the reference to the row when saving the assessment. Keep missing required proof open and continue authorized work after compaction.
 
 ## Managed execution
 
