@@ -54,6 +54,14 @@
     {
       "commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
       "change": "Ask the rewritten prompt to prototype empirical choices and preserve user-owned preferences."
+    },
+    {
+      "commit": "2dd5c0ccc5b207dc23a69759871a35954082cbf7",
+      "change": "Add Reframe using Nanide public names and provider packaging."
+    },
+    {
+      "commit": "9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc",
+      "change": "Distinguish plausible interpretations of ambiguous descriptions in Reframe."
     }
   ]
 }

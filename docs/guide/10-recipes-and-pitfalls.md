@@ -20,6 +20,14 @@ $mode read this thread. restate the underlying issue in your own words, in plain
 
 A misreading shows up in the restatement, where it costs one message to correct. Keep your own theory to yourself until the agent has stated its own. `in-your-own-words` asks for the restatement alone, with no playbook.
 
+## Find the technical words for a problem
+
+```text
+$mode use reframe. Two workers sometimes do the same job.
+```
+
+If both workers received the same message, look for duplicate delivery. If their work overlapped, look for concurrent ownership. Both can happen in one incident. Give Reframe any logs or code you have so its rewrite reflects what you observed.
+
 ## Sharpen a prompt before you send it
 
 ```text
