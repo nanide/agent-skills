@@ -133,6 +133,14 @@ Run the launcher from a scratch directory with an explicit output directory:
 
 The command writes `report.md`, `chart.mmd` when the chart budget permits, and TLC output. The output directory must be new or empty. Set `TLA2TOOLS` to a TLC 1.7.4 JAR and use Java 11 or later, or let mise install the pinned tools. Follow the [rendering reference](../../skills/statechart/references/render.md) to produce an SVG with Pele.
 
+To inspect a Lean 4 theorem, run the launcher with its file and declaration name in a scratch copy of the project.
+
+```sh
+/path/to/agent-skills/skills/statechart/scripts/statechart Example.lean Example.myTheorem --out proof-output
+```
+
+Use Lean v4.34.1. Open `lemmas.mmd` for dependencies. When a theorem has tactic steps, open `proof.mmd` for the proof tree. The report identifies gaps, native code, and custom axioms. Exit 0 indicates a closed proof using the supported standard axioms. Exit 1 reports a finding. Exit 2 reports an input, toolchain, or compiler error.
+
 This replaces the former `statechart.mjs from-spec` and `from-chart` commands. Chart-to-spec generation, `--fixed`, `--against`, mapping modules, and integrated PNG rendering are no longer supported. Replace mapping modules with view exports named `state`, `step`, `group`, `colors`, and `title`. Read `report.md` instead of `stories.md` and `summary.json`.
 
 Before handing off a model of code, replay each bug path against the real code. Treat a path that does not reproduce as a possible modeling error. A model-checking pass covers only the stated model and bounds.
