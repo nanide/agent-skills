@@ -22,7 +22,7 @@ $mode use interrogate to review this pr.
 | skill | use it when |
 |---|---|
 | [`$mode`](../skills/mode/SKILL.md) | default entry point for any non-trivial task, including PR writing, creation, review, metadata, status, CI, and shipping within the requested scope. |
-| [`$goal`](../skills/goal/SKILL.md) | start or continue a long-running task with a saved plan, completion checks, and native Goal tracking when available. |
+| [`$goal`](../skills/goal/SKILL.md) | start or continue a task of any duration with a saved plan, completion checks, and native Goal tracking when available. |
 | [`$help`](../skills/help/SKILL.md) | you're new to the collection, or unsure which skill, playbook, or principle fits. answers questions about workflows. For an action request, it runs the appropriate skill within the requested scope. |
 | [`in-your-own-words`](../skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. ask mode to use `in-your-own-words`. |
 | [`reframe`](../skills/reframe/SKILL.md) | you want technical terms for a problem and a rewritten description. Reframe uses observable signs to distinguish possible meanings and checks each term against a source. |
