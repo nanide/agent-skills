@@ -168,6 +168,43 @@ test("accepts a measured change and rejects a missing probe, baseline or numeric
 	expect(runDocument(plan.replace("10%", "too much"), 1).stderr).toContain("numerical failure threshold");
 });
 
+const planDefault = "**Plan-wide performance exemption.** The functional checks only compare printed values.";
+const inheritedChange = cliChange.replace(/^- .*\*\*Performance\.\*\*.*\n/m, "");
+
+test("four functional phases inherit one plan-wide performance exemption", () => {
+	const phases = ["LIST", "SHOW", "SAVE", "LOAD"].map(id => inheritedChange.replace("## LIST.", `## ${id}.`));
+	const plan = ["# Skills", planDefault, ...phases].join("\n\n");
+	expect(runDocument(plan, 0).stdout).toContain("4 PR sections, 0 problems");
+	expect(runDocument(plan.replace(planDefault, ""), 1).stderr).toContain("supply Performance");
+	expect(runDocument(plan.replace(planDefault, `\`\`\`md\n${planDefault}\n\`\`\``), 1).stderr).toContain("supply Performance");
+});
+
+test("only visible plan-wide exemptions apply", () => {
+	const plan = ["# Skills", planDefault, inheritedChange].join("\n\n");
+	runDocument(plan.replace(planDefault, "   " + planDefault), 0);
+	expect(runDocument(plan.replace(planDefault, "An example `starts\n" + planDefault + "\nand ends here`."), 1).stderr).toContain("supply Performance");
+	runDocument(plan.replace(planDefault, "Use `<!--` in examples.\n" + planDefault), 0);
+	runDocument(plan.replace("The functional checks", "N/A. The functional checks"), 0);
+	expect(runDocument(plan.replace(planDefault, "<!--\n" + planDefault + "\n-->"), 1).stderr).toContain("supply Performance");
+	expect(runDocument(plan.replace(planDefault, "    " + planDefault), 1).stderr).toContain("supply Performance");
+});
+
+test("a plan-wide exemption needs its own reason", () => {
+	for (const reason of ["", "N/A.", "TBD."]) {
+		const plan = `# Skills\n**Plan-wide performance exemption.** ${reason}\n${inheritedChange}`;
+		expect(runDocument(plan, 1).stderr).toContain("explain why Performance");
+	}
+});
+
+test("a phase can override the default and must supply all measurement details", () => {
+	const second = cliChange.replace("## LIST.", "## SORT.").replace(/\*\*Performance\.\*\*.*/, measured);
+	const plan = ["# Skills", planDefault, inheritedChange, second].join("\n\n");
+	runDocument(plan, 0);
+	expect(runDocument(plan.replace(/  - Probe\..*/, ""), 1).stderr).toContain("performance probe");
+	expect(runDocument(plan.replace(measured, "**Performance.**"), 1).stderr).toContain("supply Performance");
+	expect(runDocument(plan.replace("10%", "too much"), 1).stderr).toContain("numerical failure threshold");
+});
+
 test("requires both an interaction to review and its receipt", () => {
 	const plan = concise.replace(/\*\*Review\.\*\*.*/, interactive);
 	runDocument(plan, 0);

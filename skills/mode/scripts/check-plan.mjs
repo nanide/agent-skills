@@ -121,12 +121,31 @@ function part(field, label) {
 	return field.content.find((line) => line.startsWith(prefix))?.slice(prefix.length).trim() ?? "";
 }
 
+const exemptionLabel = "**Plan-wide performance exemption.**";
+let hasPlanExemption = false;
+if (!legacy) {
+	const preamble = lines.filter(({ n }) => n < (sections[0]?.n ?? Infinity));
+	const visible = preamble.map(({ text }) => text).join("\n")
+		.replace(/(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|\\<|<!--[\s\S]*?(?:-->|$)/g, token =>
+			token.replace(/[^\n]/g, token.startsWith("<!--") ? " " : "x"));
+	for (const [index, line] of visible.split("\n").entries()) {
+		const declaration = line.replace(/^ {0,3}/, "");
+		if (!declaration.startsWith(exemptionLabel)) continue;
+		const reason = declaration.slice(exemptionLabel.length).trim();
+		if (hasPlanExemption) fail(preamble[index].n, "duplicate plan-wide performance exemption");
+		const detail = reason.match(exemption);
+		if (!hasDetail(detail ? detail[1] ?? "" : reason)) fail(preamble[index].n, "explain why Performance does not apply across the plan");
+		hasPlanExemption = true;
+	}
+}
+
 const previousIds = new Set();
 for (const unit of units) {
 	const fields = fieldsOf(unit);
 	const value = (name) => fields.get(name)?.content.join(" ").trim() ?? "";
 	const issue = (name, message) => fail(fields.get(name)?.n ?? unit.n, `${unit.title}: ${message}`);
 	for (const name of fieldNames) {
+		if (name === "Performance" && !fields.has(name) && hasPlanExemption) continue;
 		const text = value(name);
 		if (!text) {
 			issue(name, `supply ${name} with its ${name === "Depends on" ? "dependencies or None" : "plan details"}`);

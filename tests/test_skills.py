@@ -35,6 +35,21 @@ class CatalogTests(unittest.TestCase):
         self.assertCountEqual(entries, [SOURCE / "skills" / name / "SKILL.md" for name in names])
 
 
+class PlanTemplateTests(unittest.TestCase):
+    def test_documented_template_supports_inherited_performance_exemption(self):
+        mode = SOURCE / "skills/mode"
+        template = (mode / "playbooks/multi-phase-plan.md").read_text()
+        example = template.split("```markdown\n", 1)[1].split("```", 1)[0]
+        fields = [line for line in example.splitlines() if "**Performance.**" not in line]
+        with tempfile.TemporaryDirectory() as folder:
+            plan = Path(folder) / "plan.md"
+            for reason, expected in [("Only output order changes.", 0), ("", 1)]:
+                with self.subTest(reason=reason):
+                    plan.write_text(f"# List skills\n**Plan-wide performance exemption.** {reason}\n" + "\n".join(fields))
+                    result = subprocess.run(["node", mode / "scripts/check-plan.mjs", plan], capture_output=True, text=True)
+                    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+
+
 class InstallerTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
