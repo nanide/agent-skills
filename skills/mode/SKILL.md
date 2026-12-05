@@ -18,7 +18,7 @@ Installation, reading or editing a skill, and a mere mention of Nanide do not se
 
 ## Non-negotiables
 
-The Principles section below grounds every trigger. In explanatory replies, name each principle that shaped a decision and the specific choice it changed. When a reference specifies the output format, follow it. Cite only principles whose leaf SKILL.md you read this session.
+Use the Principles section below for familiar decisions. When a principle changes a consequential choice, explain that choice and cite the leaf you used. Follow any output format specified by the selected procedure.
 
 Remaining triggers:
 
@@ -62,7 +62,7 @@ Follow [Opening a PR's forge, tool, and attachment rules](playbooks/opening-a-pr
 
 ## Principles
 
-Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
+Open the leaf in full for a consequential choice, an unfamiliar rule, or a procedure the selected workflow requires. Use the inline rule for a familiar decision. Reuse a leaf already read for the same task unless it changed. Each entry names when it applies. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
 
 **Core**
 
@@ -139,9 +139,9 @@ Comments follow the same rule as the reply. Write them clean as you go. Keep a c
 
 Follow [Execution state](references/execution-state.md) for durable plans and checkpoints. For multi-step work, use a plan tool when available or a concise checklist. Track the applicable playbook gates and task-specific checks without copying the full playbook. Explain skipped required gates. Match the task to a playbook below and open its full steps at `playbooks/<title>.md`, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its file. Read only the matched playbook and references needed for the current phase.
 
-Choose the playbook that covers the requested result. When the user steps away, keep that playbook, record the exit condition in the durable checkpoint, and maintain the decision trail. For a specialist request, match the requested outcome in [Help’s intent index](../help/SKILL.md#choose-by-outcome) and open the linked owner directly. Check the index before designing a bespoke workflow with [figure-it-out](../figure-it-out/SKILL.md). Use that fallback when neither a playbook nor a specialist covers the task, or a cross-cutting task leaves a consequential workflow decision uncovered. A standing project-scale program (multi-day, many stacked PRs, a fleet of subagents under one coordinator) routes to **Orchestrate** instead. figure-it-out designs one bespoke run, orchestrate runs the program.
+Choose the playbook that covers the requested result. When the user steps away, keep that playbook, record the exit condition in the durable checkpoint, and maintain the decision trail. For a named helper or a clear playbook match, go directly to its instructions. When the owner is unclear, consult [Help’s intent index](../help/SKILL.md#choose-by-outcome) before designing a bespoke workflow with [figure-it-out](../figure-it-out/SKILL.md). Use that fallback when neither a playbook nor a specialist covers the task, or a cross-cutting task leaves a consequential workflow decision uncovered. A standing project-scale program (multi-day, many stacked PRs, a fleet of subagents under one coordinator) routes to **Orchestrate** instead. figure-it-out designs one bespoke run, orchestrate runs the program.
 
-- **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y.
+- **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y. For workflow overhead in past tasks, use the [investigation recipe](playbooks/investigation.md#investigate-workflow-overhead).
 - **Bug fix.** A reported defect to reproduce, root-cause, and fix with runtime evidence.
 - **Perf issue.** A measured slowness to trace and improve against a baseline.
 - **Hillclimb.** Sustained, scientific improvement of one metric against a target: loop hypotheses with before/after measurement, a decision log, and one commit per accepted win. Distinct from Perf issue, which is a one-off fix.

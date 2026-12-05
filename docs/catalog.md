@@ -4,6 +4,8 @@ The examples use Codex source selectors. Source installations expose `mode`, `go
 
 Plugin installations use namespaced selectors such as `$nanide:mode` in Codex or `/nanide:mode` in Claude Code. See the [plugin guide](plugins.md) for each host and [collection selection](installation.md#choose-a-collection-for-the-task) for repository defaults.
 
+Choose `mode` to do ordinary work, `goal` to track an explicit objective through acceptance, `help` to choose a workflow, `audit` to check completed changes, and `setup` to configure model roles. You can change direction in the same chat. See [steering examples](guide/02-nanide-mode.md#steer-the-current-task).
+
 ## Skills
 
 [`$mode`](../skills/mode/SKILL.md) runs most of these for you when a step needs them (`how`, `why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). To request a particular helper, name it in your prompt.

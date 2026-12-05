@@ -12,6 +12,8 @@ For help, explain rather than starting the work. For an action request, read the
 
 For ordinary engineering work, select [mode](../mode/SKILL.md) with the desired result. Read the active [provider adapter](../../providers/README.md) before suggesting a selector. For a hidden helper, select mode and describe the outcome or name the helper. Resolve the linked files relative to this skill’s real directory.
 
+Use [Goal](../goal/SKILL.md) when the user explicitly wants durable acceptance tracking, including partway through an existing task. Use [Audit](../audit/SKILL.md) for completed work and [Setup](../setup/SKILL.md) for role configuration. Help explains the choices. A correction, progress question, or explicit pause can go in the current chat.
+
 ## Choose by outcome
 
 Match the user's requested result. Open the linked owner for that result. In a help-only conversation, explain the choice. An index match grants no additional permissions.
@@ -24,6 +26,7 @@ Match the user's requested result. Open the linked owner for that result. In a h
 | Find the technical terms for a problem and rewrite its description | [Reframe](../reframe/SKILL.md) distinguishes plausible interpretations and checks how practitioners use each term. |
 | Show what a change could break downstream or independently challenge a diff | [Blast radius](../blast-radius/SKILL.md) for downstream risk. [Interrogate](../interrogate/SKILL.md) for independent review. For PR operations, use [Mode’s PR routes](../mode/SKILL.md#work-on-a-pr). |
 | Settle a consequential design, compare competing implementations, or divide checks among workers | [Architect](../architect/SKILL.md) for design, [Arena](../arena/SKILL.md) for competing candidates, [Swarm](../swarm/SKILL.md) for partitioned work. |
+| Investigate repeated steps, duplicate records or excessive context in past tasks | [Investigation](../mode/playbooks/investigation.md#investigate-workflow-overhead) traces each finding to the work and the applicable rule. |
 | Establish whether a performance measurement supports a claim | [Benchmark checklist](../benchmark-checklist/SKILL.md). |
 | Create a reusable way to drive the app, or update a stale feature map | [Create an app verifier](../create-verification-skill/SKILL.md) or [maintain the existing verifier](../maintain-verification-skill/SKILL.md). For a request to verify one change, use the existing project checks. |
 | Prove an invariant and create a repeatable formal check, or reconcile a model with changed code | [Create a formal verifier](../create-formal-verification-skill/SKILL.md) or [maintain the formal verifier](../maintain-formal-verification-skill/SKILL.md). For a TLA+ counterexample path or a diagram of a Lean 4 theorem and its trust assumptions, use [Statechart](../statechart/SKILL.md). |

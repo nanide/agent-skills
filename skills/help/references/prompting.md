@@ -48,4 +48,4 @@ A prompt states the intent and the check for done. The playbook supplies the ste
 
 - Restate the goal: "i said the goal is to repro. i did not ask for a fix yet."
 - Name the principle: "apply prove it works. show me the real output, not the build log."
-- A principle name works because the agent already read the rule. Its reply names the decision the rule changed.
+- Name a principle to steer a choice. Mode uses its inline summary for familiar decisions and reads the full rule when the choice warrants it.

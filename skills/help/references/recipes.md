@@ -11,6 +11,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 - `use how to understand <subsystem>. then use why to find out why it broke recently.`
 - `recall my work on <topic> from last week, then read <issue>.`
+- `mode investigate repeated checkpoint steps in my recent <project> chats. Show which steps added evidence and which guidance has already changed.` See [Investigate workflow overhead](../../mode/playbooks/investigation.md#investigate-workflow-overhead).
 - `teach me why you implemented it this way and not <other way>. what did you trade off?`
 - `mode take over this branch. read the decision log, find what's done, and continue. don't redo finished work.`
 

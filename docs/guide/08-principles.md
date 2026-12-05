@@ -1,8 +1,8 @@
 # Steer with principle names
 
-The Nanide skills collection ships 24 principles as individual skills. `$mode` reads their index at the start of every multi-step task, applies the ones the task triggers, and names each applied principle in its reply along with the decision it changed.
+Mode summarizes all 24 principles inline. It uses the summary for familiar decisions and reads the full principle when a choice is consequential, a rule is unfamiliar, or a procedure requires it.
 
-You don't invoke principles. You use their names to steer. Each name points at a complete rule the agent has already read, so one phrase redirects the work more precisely than a paragraph of instructions.
+You can name a principle to steer the current task. When a principle changes a consequential choice, the agent explains that decision and cites the rule.
 
 ## Steering in practice
 

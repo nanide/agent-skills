@@ -92,6 +92,22 @@ keep going until done
 
 Short follow-ups work because the current chat already carries the goal and constraints. If a fresh chat lacks that context, provide a handoff and invoke `$mode` again. [Set up Nanide skills](./01-setup.md#run-your-first-task) describes invocation.
 
+## Steer the current task
+
+The selectors here use Codex source-install names. [Provider adapters](../../providers/README.md#autocomplete-entry-points) and the [plugin guide](../plugins.md) give the corresponding selectors for other installations.
+
+| Say this | What happens |
+|---|---|
+| “Use `how` to trace cancellation.” | Mode opens the named helper. |
+| “Make this a Goal. Finish when both retry cases pass.” | Goal saves the accepted checks and starts tracking the current task. |
+| “Include cancellation during backoff.” | The scope changes. An active Goal updates the affected checks. |
+| “What has passed so far? Keep going.” | You get progress and work continues. |
+| “Pause and save a handoff.” Then “Resume from the checkpoint.” | The agent stops safely and later picks up the next unfinished check. |
+| “Check PR 42.” / “Watch until CI finishes.” | The first gets a single snapshot. The second observes the named condition in the active session. |
+| “Get PR 42 merge-ready.” / “Ship PR 42 when verified.” | The first requests repairs. The second authorizes landing after Shipping's checks pass. |
+
+Choose `$help` for guidance, `$audit` to check a completed change, or `$setup` to change model roles.
+
 ## Switch tasks with "new task"
 
 A long chat accumulates context from the last task. When you change subjects, say so:
