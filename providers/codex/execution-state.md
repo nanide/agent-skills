@@ -6,6 +6,8 @@ Use the current tool schemas as the authority. Discover available tools before c
 
 The shared execution-state reference owns checkpoint contents and storage. A native Goal tracks execution status and budget. It does not replace that checkpoint or the orchestration ledger. `open_in_codex`, when exposed, displays saved artifacts but does not persist them.
 
+For a chat-only source, use the exposed read-chat tool on the identified chat and turn. Follow item cursors or retrieve the full message when needed. Check that the returned text is complete before relying on the reference or saving a copy.
+
 ## Goals
 
 Only call `create_goal` when the user or system/developer instructions explicitly request creating or starting a Goal. A long task, nanide invocation, autonomy grant, or request to keep going is not enough. Do not activate a Goal while merely researching or preparing a handoff.

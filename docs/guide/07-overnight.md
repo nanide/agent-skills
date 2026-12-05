@@ -50,12 +50,12 @@ flowchart TD
     C --> D{Progress?}
     D -->|Yes| E[Commit]
     D -->|No| F[Discard]
-    E --> G[Log one decision row]
-    F --> G
+    E --> G[Update the checkpoint with the result]
     G --> A
+    F --> A
 ```
 
-One change, one check, one log row, every iteration. Changes that didn't help get discarded, not left to ride. A plateau means pivot, not stop, and the finish condition never quietly relaxes to declare victory.
+Verify each change against the finish condition. Save a short result and evidence link when the working state changes. Record consequential choices in the decision trail, including a change of approach after a plateau.
 
 ## The morning audit
 

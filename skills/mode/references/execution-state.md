@@ -1,6 +1,6 @@
 # Execution state
 
-Read the selected [provider adapter](../../../providers/README.md) only when native execution, worktree, scheduling, or process tools are needed. Current tool schemas and host instructions are authoritative. Missing optional tools do not block independent work.
+Read the selected [provider adapter](../../../providers/README.md) when using host-specific chat retrieval, native execution, worktree, scheduling, or process tools. Current tool schemas and host instructions are authoritative. Missing optional tools do not block independent work.
 
 ## Plans and checkpoints
 
@@ -8,15 +8,21 @@ Use a plan tool for a working checklist when available. For long or resumable wo
 
 Keep one current assessment in the checkpoint (`plan.md` by default). Record the effective objective, authorized scope, completion check, binding constraints and approvals, branch and worktree, current step, blockers, and next action. Include open assignments, live processes, and deferred checks. For completed milestones, keep the result, verified revision, and evidence link where available.
 
-Update the assessment in place at milestones and before compaction or handoff. When trimming an existing plan, preserve open obligations and binding decisions. Before removing decision rationale or supporting evidence, link its existing record or save it in the [decision trail](../../show-me-your-work/SKILL.md) or a sibling `history.md` and link the entry.
+When requirements, evidence, blockers, ownership or lifecycle change, update the affected row and the assessment together. Record the current status and next action in that update. Keep one short result and receipt link on the row. Keep detailed observations in the receipt and consequential choices in the decision trail. An unchanged poll needs only any host-required bookkeeping, such as a consecutive blocked-turn count. At handoff or compaction, check that the assessment is current. When trimming an existing plan, preserve approvals, open obligations and binding decisions. Before removing decision rationale or supporting evidence, link its existing record or save it in the [decision trail](../../show-me-your-work/SKILL.md) or a sibling `history.md` and link the entry.
 
 On pickup, including after compaction, start with the current assessment and checklist. Reconcile newer instructions, available native status, and live work. Read the section or finding cited by the first actionable row, using a heading or range read for long files. When several findings share a heading, select the cited finding numbers. Open other sections, history, or past receipts only to answer a specific dependency, conflict, or verification question. For an older checkpoint without section links, locate the relevant headings or findings and add the reference to the row when saving the assessment. Keep missing required proof open and continue authorized work after compaction.
+
+## Sources and review evidence
+
+Link an existing durable proposal, plan or report in place. For chat-only material, use a supported reader for the identified message. Keep its exact reference if you can retrieve the complete accepted text and evidence links through that reference on pickup. Otherwise save the full selected text once and verify the saved copy. A listing, summary or truncated preview leaves the source check open. If retrieval fails, recover the missing material from another authorized record or ask for it. Link later amendments separately.
+
+For review of committed work, record the base and reviewed commit IDs and verify both Git objects are accessible. Compare the reviewed revision with the next one to identify changes that need review. If revisions may expire or the only reproducible record is uncommitted, preserve the necessary snapshot, including relevant new files, and link it from the receipt. Verify the saved inputs reproduce the reviewed change.
 
 ## Managed execution
 
 Create a native persistent task or Goal only when explicitly requested and supported. Inspect existing state before creating another. Reconcile its objective, status, and limits with the durable checkpoint. Do not infer budgets, invent lifecycle APIs, replace unfinished work, or create a new task to evade limits. Follow the selected adapter's lifecycle rules.
 
-Completion means the predicate is satisfied and no required work remains. Pausing requires an explicit pause request. Record blockers and continue independent authorized work. If the host has no persistent execution facility, use the checkpoint and explain that continuation needs an active session. Do not claim a native task exists.
+Completion means the predicate is satisfied and no required work remains. After the host returns a completed status, record it in the checkpoint, clear any stale next action, and link the verified result. For local tracking, label completion local. On pickup of completed work, return the verified result unless a newer instruction changes the task. Pausing requires an explicit pause request. Record blockers and continue independent authorized work. If the host has no persistent execution facility, use the checkpoint and explain that continuation needs an active session. Do not claim a native task exists.
 
 Future runs, reminders, and recurring monitoring require an explicit scheduling request and an available scheduler. A plan, running shell, or autonomy grant does not create a schedule. Keep unchanged monitoring quiet and preserve the requested notification behavior.
 
