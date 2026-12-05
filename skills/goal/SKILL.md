@@ -29,13 +29,15 @@ If a checkpoint save fails, report the path, error, and which changes are missin
 
 ## Work from the checkpoint
 
-After startup, pickup, amendment, or return from a detour, execute the first actionable unfinished row in the same turn. If a row is blocked or already assigned, continue independent work whose dependencies are satisfied.
+The main chat owns the checkpoint, user steering, and Goal lifecycle. After startup, pickup, amendment, or return from a detour, advance the first actionable unfinished row in the same turn. For each new implementation row, start a fresh subagent without inherited conversation history when the host supports it. Give the owner the row's outcome and checks, governing source sections and corrections, dependency results, writable scope, and applicable guidance and permissions. Use [Delegation](../mode/references/delegation.md) for the brief, host limits, and fallback when delegation is unavailable. Advance independent ready rows while an owner works or a dependency is blocked.
+
+The row owner carries the work through implementation, failed checks, fixes, and verification. It may start its own subagents for scoped work or independent checks. If the host prevents nesting, the main chat can dispatch a helper on the owner's behalf. Forward amended requirements to the active owner before further affected work. Keep the same owner for an unfinished check. If a transfer is necessary, confirm the handoff under Delegation's ownership rules.
 
 Follow the shared checkpoint update rules. Mark a row `- [x]` when its check passes. If verification is partial or independent review is pending, leave the row open or keep a separate open review row. Name the outstanding check in the assessment. Share a brief update with the checkpoint link at meaningful milestones, changes of direction, or blockers. The final report can carry the last update.
 
 On pickup, follow [Execution state’s checkpoint procedure](../mode/references/execution-state.md#plans-and-checkpoints). Use a heading or range for the initial assessment and checklist read, locating the headings first if needed. Reopen the checkpoint beside the chat only when useful. For an older combined plan, preserve its pickup path and put the assessment and checklist at the top on the next update. Record status changes and required blocker counts under the shared execution-state rules.
 
-For each open assignment, keep its owner, artifact, and remaining check beside the owning row. On advancement or pickup, check the latest receipts and live processes. When the assignment passes, replace it with a result link. Apply [Delegation's reuse rule](../mode/references/delegation.md#choose-whether-to-resume-a-delegate) before dispatch.
+Record the assigned owner, artifact, and remaining check beside the row. On pickup, inspect that owner and its live processes before dispatching. The owner returns the artifact and revision, check results with evidence links, and any remaining blocker. The main chat checks that evidence against the current row, opens detailed output when needed to resolve a gap, and replaces the assignment with its result link when the check passes.
 
 ## Amend an active plan
 
