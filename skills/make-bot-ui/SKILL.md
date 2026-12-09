@@ -1,5 +1,6 @@
 ---
 name: make-bot-ui
+user-invocable: false
 description: Build a custom UI for an explicitly configured bot service, or assess whether host scheduling can meet a requested bot workflow.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: principle-model-the-domain
+user-invocable: false
 description: "Apply when writing stateful logic, choosing module ownership or dependency direction, or reviewing scattered branches and repeated shape assumptions."
 ---
 

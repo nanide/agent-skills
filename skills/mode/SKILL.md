@@ -1,6 +1,6 @@
 ---
 name: mode
-description: Engineering workflow for concise, detailed responses, deliberate subagents, clear prose, simple code, and verified work. Use for nanide, mode, or requests to work in this style.
+description: "Investigate, implement, review, and verify engineering work. Use only when the user explicitly selects Nanide, the current task already uses Nanide, or an applicable repository default selects it without a conflicting user choice."
 ---
 
 

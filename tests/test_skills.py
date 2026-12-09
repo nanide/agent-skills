@@ -15,6 +15,22 @@ SPEC.loader.exec_module(cli)
 
 
 class CatalogTests(unittest.TestCase):
+    def test_cursor_launchers_delegate_to_canonical_skills(self):
+        skills = SOURCE / "skills"
+        names = {"mode", "goal", "audit", "help", "setup"}
+        commands = SOURCE / "providers/cursor/commands"
+        self.assertEqual({p.stem for p in commands.glob("*.md")}, {"nanide-" + name for name in names})
+        canonical = cli.load_collection(SOURCE).skill_names
+        self.assertEqual({path.name for path in skills.iterdir() if path.is_dir() and not path.name.startswith(".")}, canonical)
+        for name in names:
+            path = commands / f"nanide-{name}.md"
+            metadata = cli.frontmatter(path)
+            self.assertEqual(metadata["name"], f"nanide-{name}")
+            self.assertEqual(metadata["description"], cli.frontmatter(skills / name / "SKILL.md")["description"])
+            self.assertIn(f"](../../../skills/{name}/SKILL.md)", path.read_text())
+            self.assertIn(f"`${{CURSOR_PLUGIN_ROOT}}/skills/{name}/SKILL.md`", path.read_text())
+            self.assertNotIn(metadata["name"], canonical)
+
     def test_provider_links_and_anchors_resolve(self):
         self.assertEqual(cli.markdown_links(SOURCE / "providers"), [])
 
@@ -117,10 +133,13 @@ class ValidationTests(unittest.TestCase):
             target = self.root / "scripts" / name
             target.parent.mkdir(exist_ok=True)
             shutil.copy2(SOURCE / "scripts" / name, target)
-        for name in ("agent-config.json", "plugin.json", "upstream.json", "skill-names.json"):
+        for name in ("agent-config.json", "upstream.json", "skill-names.json", ".codex-plugin/plugin.json",
+                     ".cursor-plugin/plugin.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
+            (self.root / name).parent.mkdir(exist_ok=True)
             shutil.copy2(SOURCE / name, self.root / name)
         for name in json.loads((self.root / "skill-names.json").read_text()).values():
             self.skill(self.root / "skills" / name, name)
+        cli.generate_launchers(self.root)
         mode = self.root / "skills/mode"
         (mode / "scripts").mkdir()
         (mode / "scripts/check-plan.mjs").write_text("export {};\n")
@@ -142,7 +161,60 @@ class ValidationTests(unittest.TestCase):
 
     def skill(self, directory, name):
         directory.mkdir(parents=True, exist_ok=True)
-        (directory / "SKILL.md").write_text(f"---\nname: {name}\ndescription: A test skill.\n---\n\n# Example\n")
+        policy = "" if name in cli.ENTRY_POINTS else "user-invocable: false\n"
+        (directory / "SKILL.md").write_text(f"---\nname: {name}\ndescription: A test skill.\n{policy}---\n\n# Example\n")
+
+    def test_launcher_regeneration_repairs_drift_and_missing_files(self):
+        path = self.root / "providers/cursor/commands/nanide-mode.md"
+        original = path.read_text()
+        path.write_text(original.replace("skills/mode/", "skills/help/"))
+        self.assertIn("stale launcher", self.validate(success=False).stderr)
+        path.unlink()
+        self.assertIn("missing", self.validate(success=False).stderr)
+        subprocess.run([sys.executable, self.root / "scripts/skills.py", "generate-launchers"], check=True)
+        self.assertEqual(path.read_text(), original)
+        self.validate()
+
+    def test_helper_cannot_be_accidentally_exposed(self):
+        path = self.root / "skills/how/SKILL.md"
+        path.write_text(path.read_text().replace("user-invocable: false", ""))
+        self.assertIn("user-invocable", self.validate(success=False).stderr)
+
+    def test_registered_helper_must_remain_a_canonical_sibling(self):
+        path = self.root / "skills/how"
+        (self.root / "skills/nested").mkdir()
+        path.rename(self.root / "skills/nested/how")
+        self.assertIn("skills/how/SKILL.md", self.validate(success=False).stderr)
+
+    def test_claude_plugin_cannot_override_marketplace_discovery(self):
+        path = self.root / ".claude-plugin/plugin.json"
+        manifest = json.loads(path.read_text())
+        for key in ("skills", "commands"):
+            with self.subTest(key=key):
+                self.write_json(path, {**manifest, key: ["./providers/cursor/commands"]})
+                self.assertIn(".claude-plugin/plugin.json", self.validate(success=False).stderr)
+
+    def test_cursor_must_explicitly_disable_skill_discovery(self):
+        path = self.root / ".cursor-plugin/plugin.json"
+        manifest = json.loads(path.read_text())
+        manifest.pop("skills")
+        self.write_json(path, manifest)
+        self.assertIn("cursor", self.validate(success=False).stderr)
+
+    def test_native_discovery_rejects_duplicate_paths_and_portable_override(self):
+        for provider in ("codex", "cursor", "claude"):
+            with self.subTest(provider=provider):
+                path = self.root / f".{provider}-plugin" / ("marketplace.json" if provider == "claude" else "plugin.json")
+                original = path.read_text()
+                manifest = json.loads(original)
+                entry = manifest["plugins"][0] if provider == "claude" else manifest
+                paths = entry["commands" if provider == "cursor" else "skills"]
+                paths[0] = paths[1]
+                self.write_json(path, manifest)
+                self.assertIn(provider, self.validate(success=False).stderr)
+                path.write_text(original)
+        self.write_json(self.root / "plugin.json", {})
+        self.assertIn("portable", self.validate(success=False).stderr)
 
     def test_validator_cli_rejects_retired_link_commands(self):
         for command in ("install", "uninstall", "migrate-config", "generate-source-adapters"):
@@ -167,7 +239,7 @@ class ValidationTests(unittest.TestCase):
                     path.write_text(original + f"Use `{term}`.\n")
                     self.assertIn("provider-specific instructions", self.validate(success=False).stderr)
             adapter = self.root / "providers" / provider / "runtime.md"
-            adapter.parent.mkdir(parents=True)
+            adapter.parent.mkdir(parents=True, exist_ok=True)
             adapter.write_text("Use " + ", ".join(terms) + ".\n")
         path.write_text(original + "Read the [adapter](../../providers/codex/runtime.md).\n")
         self.validate()
@@ -186,7 +258,7 @@ class ValidationTests(unittest.TestCase):
         self.validate(success=False)
 
     def test_manifest_schema_rejects_invalid_fields_and_allows_new_versions(self):
-        path = self.root / "plugin.json"
+        path = self.root / ".codex-plugin/plugin.json"
         manifest = json.loads(path.read_text())
         manifest["description"] = 123
         self.write_json(path, manifest)
@@ -252,16 +324,15 @@ class ValidationTests(unittest.TestCase):
         adapter_draft.write_text("[Draft](missing.md)\n")
         self.validate()
 
-    def test_validator_checks_anchors_and_optional_invocation_policy(self):
+    def test_provider_metadata_must_stay_outside_skills(self):
+        metadata = self.root / "skills/mode/agents/openai.yaml"
+        metadata.parent.mkdir()
+        metadata.write_text("policy:\n  allow_implicit_invocation: false\n")
+        self.assertIn("agents/openai.yaml", self.validate(success=False).stderr)
+
+    def test_validator_checks_anchors(self):
         path = self.root / "skills/mode/SKILL.md"
         path.write_text(path.read_text() + "\n[valid](#example)\n")
-        metadata = path.parent / "agents/openai.yaml"
-        metadata.parent.mkdir()
-        metadata.write_text("interface:\n  display_name: Example\n")
-        self.validate()
-        metadata.write_text("policy:\n  allow_implicit_invocation: 'false'\n")
-        self.validate(success=False)
-        metadata.write_text("policy:\n  allow_implicit_invocation: false\n")
         self.validate()
         path.write_text(path.read_text() + "\n[invalid](#absent)\n")
         self.validate(success=False)
@@ -327,7 +398,7 @@ class ValidationTests(unittest.TestCase):
     def test_obsolete_selectors_and_paths_fail_but_shell_variables_do_not(self):
         path = self.root / "skills/mode/SKILL.md"
         original = path.read_text()
-        for reference in ("Use $poteto-pr-description.", "Read ../poteto-pr-description/SKILL.md.", "Read skills/poteto-pr-description/references/descriptions.md.", "Use $nanide-pr.", "Read ../nanide-pr/SKILL.md.", "Read ../nanide-pr/references/titles.md.", "Use $nanide-pr-description.", "Read ../nanide-pr-description/SKILL.md.", "Use $poteto-mode.", "Read ../poteto-mode/SKILL.md.", "Use $setup-pstack.", "Read ../setup-pstack/SKILL.md.", "Read ../nanide-how/SKILL.md.", "Read skills/nanide-audit/."):
+        for reference in ("Use $poteto-pr-description.", "Read ../poteto-pr-description/SKILL.md.", "Read skills/poteto-pr-description/references/descriptions.md.", "Use $nanide-pr.", "Read ../nanide-pr/SKILL.md.", "Read ../nanide-pr/references/titles.md.", "Use $nanide-pr-description.", "Read ../nanide-pr-description/SKILL.md.", "Use $poteto-mode.", "Read ../poteto-mode/SKILL.md.", "Use $setup-pstack.", "Read ../setup-pstack/SKILL.md.", "Read ../nanide-how/SKILL.md.", "Use $nanide-audit.", "Read skills/nanide-audit/."):
             with self.subTest(reference=reference):
                 path.write_text(original + reference + "\n")
                 self.assertIn("obsolete local skill", self.validate(success=False).stderr)

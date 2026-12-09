@@ -1,0 +1,43 @@
+{
+  "name": "nanide",
+  "version": "0.3.1",
+  "description": "Shared skills for investigating, implementing, reviewing, and verifying engineering work.",
+  "repository": "https://github.com/nanide/agent-skills",
+  "license": "MIT",
+  "author": {
+    "name": "Borys"
+  },
+  "homepage": "https://github.com/nanide/agent-skills",
+  "keywords": [
+    "nanide",
+    "engineering",
+    "review",
+    "verification"
+  ],
+  "skills": [
+    "./skills/mode",
+    "./skills/goal",
+    "./skills/audit",
+    "./skills/help",
+    "./skills/setup"
+  ],
+  "interface": {
+    "displayName": "Nanide",
+    "shortDescription": "Engineering workflows with verified results.",
+    "longDescription": "Investigate, implement, review, and verify engineering work with Nanide skills. Start with mode for a task or help for guidance.",
+    "developerName": "Borys",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/nanide/agent-skills",
+    "defaultPrompt": [
+      "Use Nanide to explain this project.",
+      "Use Nanide to investigate and fix this bug."
+    ],
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/nanide.svg",
+    "logo": "./assets/nanide.svg"
+  }
+}

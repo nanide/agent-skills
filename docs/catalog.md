@@ -1,6 +1,6 @@
 # Skill catalog
 
-The examples use Codex plugin selectors such as `$nanide:mode`. In Cursor, type `/` and choose the named skill from Nanide in the picker. In Claude Code, use `/nanide:` in place of `$nanide:`. See the [selector table](../README.md#use-the-skills) and [collection selection](../skills/mode/SKILL.md#select-a-collection-for-the-task) for repository defaults.
+The examples use Codex plugin selectors such as `$nanide:mode`. In Cursor, replace `$nanide:` with `/nanide-`. In Claude Code, use `/nanide:` in place of `$nanide:`. See the [selector table](../README.md#use-the-skills) and [collection selection](../skills/mode/SKILL.md#select-a-collection-for-the-task) for repository defaults.
 
 Choose `mode` to do ordinary work, `goal` to track an explicit objective through acceptance, `help` to choose a workflow, `audit` to check completed changes, and `setup` to configure model roles. You can change direction in the same chat. See [steering examples](guide/02-nanide-mode.md#steer-the-current-task).
 

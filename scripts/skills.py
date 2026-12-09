@@ -14,6 +14,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 PROVIDERS = ("codex", "cursor", "claude")
+ENTRY_POINTS = ("mode", "goal", "audit", "help", "setup")
 RETIRED_SKILLS = ("poteto-pr-description", "nanide-pr-description", "nanide-pr")
 
 
@@ -96,13 +97,46 @@ def source_paths(directory: Path, pattern: str):
             yield path
 
 
+def cursor_command(name: str) -> str:
+    return f"providers/cursor/commands/nanide-{name}.md"
+
+
+def launchers(root: Path):
+    for name in ENTRY_POINTS:
+        canonical = root / "skills" / name / "SKILL.md"
+        description = frontmatter(canonical)["description"]
+        yield root / cursor_command(name), (
+            f"---\nname: nanide-{name}\ndescription: {json.dumps(description, ensure_ascii=False)}\n"
+            "---\n\n"
+            f"Open `${{CURSOR_PLUGIN_ROOT}}/skills/{name}/SKILL.md` and follow "
+            f"[Nanide {name.title()}](../../../skills/{name}/SKILL.md) for the original request. "
+            "Resolve relative paths from that file and pass its absolute path to delegates. "
+            "If it cannot be opened, report the attempted path and error.\n"
+        )
+
+
+def generate_launchers(root: Path):
+    for path, content in launchers(root):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content)
+
+
 def load_collection(root: Path) -> Collection:
     root = root.resolve()
+    for path, content in launchers(root):
+        if not path.is_file() or path.read_text() != content:
+            raise Invalid(f"{path}: missing or stale launcher. Run python3 scripts/skills.py generate-launchers")
     names = set()
     for path in sorted(source_paths(root / "skills", "**/SKILL.md")):
         data = frontmatter(path)
-        if data["name"] != path.parent.name or data["name"] in names:
-            raise Invalid(f"{path}: duplicate name or name differs from directory")
+        expected = Path("skills") / data["name"] / "SKILL.md"
+        if path != root / expected:
+            raise Invalid(f"{path}: canonical skill must be at {expected}")
+        if data["name"] in ENTRY_POINTS:
+            if data.get("user-invocable", True) is not True:
+                raise Invalid(f"{path}: entry points must be user-invocable")
+        elif data.get("user-invocable") is not False:
+            raise Invalid(f"{path}: helpers require user-invocable: false")
         names.add(data["name"])
     if not names:
         raise Invalid(f"{root}: no skills found")
@@ -130,7 +164,8 @@ def validate_skill_names(collection: Collection):
     names = collection.skill_names
     if len(set(mapping.values())) != len(mapping) or set(mapping.values()) != names:
         raise Invalid("skill-names.json: public IDs must be unique and exactly cover discovered skill names")
-    obsolete = (set(mapping) - names) | set(RETIRED_SKILLS) | {"setup-nanide-skills" if name == "setup" else "nanide-" + name for name in names}
+    obsolete = (set(mapping) - names) | set(RETIRED_SKILLS) | {"setup-nanide-skills"}
+    obsolete.update("nanide-" + name for name in names)
     identifiers = "|".join(re.escape(name) for name in sorted(obsolete, key=len, reverse=True))
     selector = re.compile(rf"\$(?:{identifiers})(?![\w-])")
     local_path = re.compile(rf"(?:(?:\.\./)+|(?<![\w/])skills/)(?:{identifiers})/|/(?:{identifiers})/(?:SKILL\.md|(?:references|scripts|agents)/)")
@@ -222,7 +257,8 @@ def provider_boundaries(root: Path):
             relative = path.relative_to(root)
             if "node_modules" in relative.parts:
                 continue
-            if directory == "skills" and relative.parts[2:] == ("agents", "openai.yaml"):
+            if directory == "skills" and relative.parts[-2:] == ("agents", "openai.yaml"):
+                errors.append(f"{relative}: provider metadata belongs in providers/")
                 continue
             text = re.sub(r"https?://[^\s)>]+", "", path.read_text())
             # Adapter links identify their destination without prescribing provider behavior.
@@ -232,26 +268,48 @@ def provider_boundaries(root: Path):
     return errors
 
 
+def validate_entry_points(provider: str, native: dict, entry: dict | None = None) -> list[str]:
+    if provider == "claude" and isinstance(native, dict) and {"skills", "commands"}.intersection(native):
+        raise Invalid(".claude-plugin/plugin.json: declare only marketplace skills for discovery")
+    if provider != "cursor" and isinstance(entry, dict) and "commands" in entry:
+        raise Invalid(f"{provider}: unexpected marketplace commands")
+    manifest = entry if provider == "claude" else native
+    if provider == "cursor":
+        commands = ["./" + cursor_command(name) for name in ENTRY_POINTS]
+        if not isinstance(native, dict) or native.get("skills") != [] or native.get("commands") != commands:
+            raise Invalid(f"cursor: expected empty skills and commands {commands}")
+        return commands
+    expected = [f"./skills/{name}" for name in ENTRY_POINTS]
+    if not isinstance(manifest, dict) or manifest.get("skills") != expected:
+        raise Invalid(f"{provider}: expected skills {expected}")
+    return expected
+
+
 def validate(collection: Collection):
-    import yaml
     root = collection.root
     errors = markdown_links(root) + provider_boundaries(root)
-    for path in source_paths(root / "skills", "*/agents/openai.yaml"):
-        try:
-            data = yaml.safe_load(path.read_text())
-        except yaml.YAMLError as error:
-            raise Invalid(f"{path}: invalid YAML: {error}") from error
-        if not isinstance(data, dict) or ("policy" in data and (not isinstance(data["policy"], dict) or ("allow_implicit_invocation" in data["policy"] and type(data["policy"]["allow_implicit_invocation"]) is not bool))):
-            errors.append(f"{path}: policy.allow_implicit_invocation must be boolean")
-    manifest = read_json(root / "plugin.json")
+    if (root / "plugin.json").exists():
+        raise Invalid("Remove portable plugin.json to enable native discovery")
     try:
         from jsonschema import Draft202012Validator
     except ImportError as error:
         raise Invalid("Install the declared dependencies with python3 -m pip install -r requirements.txt") from error
     schema = read_json(root / "scripts/plugin.schema.json")
-    errors.extend(f"plugin.json: {error.message}" for error in Draft202012Validator(schema).iter_errors(manifest))
-    if isinstance(manifest, dict) and (manifest.get("name") != "nanide" or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", str(manifest.get("version", "")))):
-        errors.append("plugin.json: expected nanide identity and semantic version")
+    validator = Draft202012Validator(schema)
+    for provider in PROVIDERS:
+        path = root / f".{provider}-plugin/plugin.json"
+        manifest = read_json(path)
+        errors.extend(f"{path}: {error.message}" for error in validator.iter_errors(manifest))
+        if not isinstance(manifest, dict) or manifest.get("name") != "nanide" or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", str(manifest.get("version", ""))):
+            errors.append(f"{path}: expected nanide identity and semantic version")
+        entry = None
+        if provider == "claude":
+            marketplace = read_json(path.with_name("marketplace.json"))
+            entries = marketplace.get("plugins") if isinstance(marketplace, dict) else None
+            if not isinstance(entries, list) or len(entries) != 1:
+                raise Invalid("claude: expected one marketplace entry")
+            entry = entries[0]
+        validate_entry_points(provider, manifest, entry)
     provenance = read_json(root / "upstream.json")
     if not isinstance(provenance, dict) or not isinstance(provenance.get("source"), str) or not provenance["source"].startswith("https://") or not re.fullmatch(r"[a-f0-9]{40}", provenance.get("commit", "")):
         errors.append("upstream.json: source URL and pinned upstream commit are required")
@@ -266,9 +324,12 @@ def validate(collection: Collection):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("validate",))
-    parser.parse_args(argv)
+    parser.add_argument("command", choices=("validate", "generate-launchers"))
+    args = parser.parse_args(argv)
     try:
+        if args.command == "generate-launchers":
+            generate_launchers(ROOT)
+            return 0
         collection = load_collection(ROOT)
         validate(collection)
     except (Invalid, OSError, KeyError, TypeError) as error:

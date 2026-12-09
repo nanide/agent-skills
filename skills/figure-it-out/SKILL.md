@@ -1,5 +1,6 @@
 ---
 name: figure-it-out
+user-invocable: false
 description: "Design an auditable playbook when existing playbooks leave a consequential workflow decision uncovered, such as how to sequence a cross-system migration. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for figure-it-out or 'figure it out'."
 ---
 

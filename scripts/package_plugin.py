@@ -19,9 +19,10 @@ import skills
 
 ROOT = Path(__file__).resolve().parent.parent
 DIRECTORIES = frozenset(("skills", "providers", "prompts", "docs", "scripts", "tests", "assets"))
+CODEX_MANIFEST = ".codex-plugin/plugin.json"
 FILES = frozenset((
     "README.md", "LICENSE", "agent-config.json", "skill-names.json",
-    "upstream.json", "requirements.txt", "plugin.json",
+    "upstream.json", "requirements.txt", CODEX_MANIFEST, ".cursor-plugin/plugin.json",
     ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
     ".agents/plugins/marketplace.json", ".cursor-plugin/marketplace.json",
 ))
@@ -120,6 +121,8 @@ def manifest(files: dict[str, PackageFile], path: str) -> dict:
 
 def collect_package(root: Path) -> Package:
     root = root.resolve(strict=True)
+    if (root / "plugin.json").exists():
+        raise Invalid("Remove root plugin.json because it overrides native Codex discovery")
     members = {path: mode for path, mode in tracked_files(root).items() if selected(path)}
     files = []
     for path in sorted(members):
@@ -128,7 +131,7 @@ def collect_package(root: Path) -> Package:
         source = source_file(root, path, members)
         executable = members[PurePosixPath(source.relative_to(root).as_posix())] == "100755"
         files.append(PackageFile(path, source.read_bytes(), executable))
-    canonical = manifest({str(file.path): file for file in files}, "plugin.json")
+    canonical = manifest({str(file.path): file for file in files}, CODEX_MANIFEST)
     package = Package(canonical.get("name"), canonical.get("version"), tuple(files))
     validate_package(package)
     return package
@@ -141,50 +144,59 @@ def validate_package(package: Package) -> None:
     for file in package.files:
         if file.path.is_absolute() or ".." in file.path.parts or forbidden(file.path) or not selected(file.path):
             raise Invalid(f"Unsafe package member: {file.path}")
-    canonical = manifest(files, "plugin.json")
     if package.name != "nanide" or not isinstance(package.version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", package.version):
-        raise Invalid("plugin.json: expected nanide identity and semantic version")
-    if (canonical.get("name"), canonical.get("version")) != (package.name, package.version):
-        raise Invalid("Package identity differs from plugin.json")
-    claude = manifest(files, ".claude-plugin/plugin.json")
-    if (claude.get("name"), claude.get("version")) != (package.name, package.version):
-        raise Invalid("Claude plugin identity and version must match plugin.json")
-    for path in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", ".cursor-plugin/marketplace.json"):
+        raise Invalid(f"{CODEX_MANIFEST}: expected nanide identity and semantic version")
+    for provider in skills.PROVIDERS:
+        path = f".{provider}-plugin/plugin.json"
+        native = manifest(files, path)
+        if (native.get("name"), native.get("version")) != (package.name, package.version):
+            raise Invalid(f"{path}: identity and version must match {CODEX_MANIFEST}")
+        path = ".agents/plugins/marketplace.json" if provider == "codex" else f".{provider}-plugin/marketplace.json"
         catalog = manifest(files, path)
         entries = catalog.get("plugins")
         if catalog.get("name") != "nanide" or not isinstance(entries, list) or len(entries) != 1 or not isinstance(entries[0], dict):
             raise Invalid(f"{path}: expected the nanide marketplace with one plugin")
         entry = entries[0]
-        source = {"source": "local", "path": "./"} if path.startswith(".agents/") else "./"
+        source = {"source": "local", "path": "./"} if provider == "codex" else "./"
         if entry.get("name") != package.name or entry.get("source") != source:
             raise Invalid(f"{path}: expected nanide@nanide with local source ./")
         if "version" in entry and entry["version"] != package.version:
-            raise Invalid(f"{path}: version must match plugin.json")
-        if path.startswith(".agents/"):
+            raise Invalid(f"{path}: version must match {CODEX_MANIFEST}")
+        if provider == "codex":
+            validate_codex_assets(native, files)
             if entry.get("policy") != {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}:
                 raise Invalid(f"{path}: expected AVAILABLE installation and ON_INSTALL authentication policy")
         else:
             owner = catalog.get("owner")
             if not isinstance(owner, dict) or not isinstance(owner.get("name"), str) or not owner["name"].strip():
                 raise Invalid(f"{path}: marketplace owner.name is required")
-    extensions = canonical.get("extensions", {})
-    openai = extensions.get("com.openai", {}) if isinstance(extensions, dict) else None
-    if not isinstance(openai, dict):
-        raise Invalid("plugin.json: extensions.com.openai must be an object")
+        try:
+            paths = skills.validate_entry_points(provider, native, entry)
+        except skills.Invalid as error:
+            raise Invalid(str(error)) from error
+        for target in paths:
+            member = PurePosixPath(target)
+            if provider != "cursor":
+                member /= "SKILL.md"
+            if str(member) not in files:
+                raise Invalid(f"{provider}: missing entry point {member}")
+
+
+def validate_codex_assets(openai: dict, files: dict[str, PackageFile]) -> None:
     interface = openai.get("interface")
     if not isinstance(interface, dict):
-        raise Invalid("plugin.json: extensions.com.openai.interface is required")
+        raise Invalid(f"{CODEX_MANIFEST}: interface is required")
     paths = {key: interface.get(key) for key in ("logo", "composerIcon")}
     if "onboardingSkill" in openai:
         paths["onboardingSkill"] = openai["onboardingSkill"]
     for key, value in paths.items():
         if not isinstance(value, str) or not value.startswith("./"):
-            raise Invalid(f"plugin.json: {key} must be a local file path starting with ./")
+            raise Invalid(f"{CODEX_MANIFEST}: {key} must be a local file path starting with ./")
         path = PurePosixPath(value)
         if path.is_absolute() or ".." in path.parts:
-            raise Invalid(f"plugin.json: unsafe {key} path {value}")
+            raise Invalid(f"{CODEX_MANIFEST}: unsafe {key} path {value}")
         if str(path) not in files:
-            raise Invalid(f"plugin.json: missing {key} path {value}")
+            raise Invalid(f"{CODEX_MANIFEST}: missing {key} path {value}")
 
 
 def write_package(package: Package, destination: Path) -> Path:

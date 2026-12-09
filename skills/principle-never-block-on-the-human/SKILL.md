@@ -1,5 +1,6 @@
 ---
 name: principle-never-block-on-the-human
+user-invocable: false
 description: "Apply when tempted to ask 'should I do X?' on reversible work."
 ---
 

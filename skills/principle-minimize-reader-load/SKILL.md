@@ -1,5 +1,6 @@
 ---
 name: principle-minimize-reader-load
+user-invocable: false
 description: "Apply when reviewing naming, references, or code that's hard to trace. Reduce ambiguous names, indirection, and hidden state."
 ---
 

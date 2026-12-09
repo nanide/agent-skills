@@ -18,21 +18,21 @@ To use a specific build, [install Nanide from a standalone ZIP](docs/installatio
 
 Start a fresh chat in your project. Select **mode** and ask how the project starts and where its tests live. Look for an answer that points to files in your project. To request a workflow, enter its selector followed by a space and your request.
 
-| Skill | Cursor (choose the Nanide match) | Codex | Claude Code |
+| Skill | Cursor | Codex | Claude Code |
 | --- | --- | --- | --- |
-| Mode | `/mode` | `$nanide:mode` | `/nanide:mode` |
-| Goal | `/goal` | `$nanide:goal` | `/nanide:goal` |
-| Audit | `/audit` | `$nanide:audit` | `/nanide:audit` |
-| Help | `/help` | `$nanide:help` | `/nanide:help` |
-| Setup | `/setup` | `$nanide:setup` | `/nanide:setup` |
+| Mode | `/nanide-mode` | `$nanide:mode` | `/nanide:mode` |
+| Goal | `/nanide-goal` | `$nanide:goal` | `/nanide:goal` |
+| Audit | `/nanide-audit` | `$nanide:audit` | `/nanide:audit` |
+| Help | `/nanide-help` | `$nanide:help` | `/nanide:help` |
+| Setup | `/nanide-setup` | `$nanide:setup` | `/nanide:setup` |
 
-In Cursor, typing `/` opens the skill picker. Search for the name and select the Nanide skill if another command has the same name. [Cursor skill invocation](https://cursor.com/docs/skills)
+In Cursor, type `/nanide-` to see all five commands. To use a helper in any client, ask Mode by name. For example, enter `/nanide-mode use how to trace a failed invoice retry` in Cursor.
 
 Here are three ways to start. Each example uses one client's spelling. To use it in another client, change only the selector.
 
 | Task | Example message |
 | --- | --- |
-| Plan in Cursor | `/mode create a plan to make invoice retries safe. Include a test that retries the same invoice twice.` |
+| Plan in Cursor | `/nanide-mode create a plan to make invoice retries safe. Include a test that retries the same invoice twice.` |
 | Ask why in Codex | `$nanide:mode why does the invoice worker acknowledge a job before saving its result?` |
 | Investigate in Claude Code | `/nanide:mode investigate why retrying a failed invoice sometimes creates a second charge. Trace one retry and draft a fix plan.` |
 

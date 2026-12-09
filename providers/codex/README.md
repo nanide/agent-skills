@@ -1,6 +1,6 @@
 # Codex adapter
 
-Codex reads `agents/openai.yaml` in each skill directory for UI and invocation metadata. Preserve that metadata when editing instructions.
+Codex discovers the five skills listed in `.codex-plugin/plugin.json`. Shared skills no longer include `agents/openai.yaml`. The [collection selection rules](../../skills/mode/SKILL.md#select-a-collection-for-the-task) guide when to use Nanide. Codex may suggest a skill automatically because the plugin no longer disables implicit invocation through per-skill metadata.
 
 ## Tools
 

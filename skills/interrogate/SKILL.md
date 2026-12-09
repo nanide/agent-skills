@@ -1,5 +1,6 @@
 ---
 name: interrogate
+user-invocable: false
 description: "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Independent reviewers prove behavioral defects and ground structural findings in the actual source."
 ---
 

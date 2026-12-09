@@ -13,7 +13,6 @@ from urllib.parse import urlsplit
 import zipfile
 
 from markdown_it import MarkdownIt
-import yaml
 
 SOURCE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOURCE / "scripts"))
@@ -24,19 +23,20 @@ class StandalonePackageTests(unittest.TestCase):
     @unittest.skipUnless((SOURCE / ".git").exists(), "Building the release requires a Git checkout")
     def test_relocated_marketplace_sources_reach_their_workflows_and_adapter(self):
         providers = (
-            ("codex", "Codex", ".agents/plugins/marketplace.json", "plugin.json"),
-            ("cursor", "Cursor", ".cursor-plugin/marketplace.json", "plugin.json"),
+            ("codex", "Codex", ".agents/plugins/marketplace.json", ".codex-plugin/plugin.json"),
+            ("cursor", "Cursor", ".cursor-plugin/marketplace.json", ".cursor-plugin/plugin.json"),
             ("claude", "Claude Code", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json"),
         )
         with tempfile.TemporaryDirectory() as directory:
             workspace = Path(directory).resolve()
             archive = package_cli.write_package(package_cli.collect_package(SOURCE), workspace / "release")
             with zipfile.ZipFile(archive) as release:
-                for metadata in (SOURCE / "skills").glob("*/agents/openai.yaml"):
-                    member = metadata.relative_to(SOURCE).as_posix()
-                    with self.subTest(metadata=member):
-                        self.assertFalse(metadata.is_symlink())
-                        self.assertEqual(release.read(member), metadata.read_bytes())
+                manifests = [name for name in release.namelist() if Path(name).name == "plugin.json"]
+                self.assertCountEqual(manifests, [provider[3] for provider in providers])
+                for name in json.loads((SOURCE / "skill-names.json").read_text()).values():
+                    member = f"skills/{name}/SKILL.md"
+                    self.assertEqual(release.read(member), (SOURCE / member).read_bytes())
+                self.assertFalse(any(name.endswith("/agents/openai.yaml") for name in release.namelist()))
                 for provider, _, _, _ in providers:
                     release.extractall(workspace / provider)
             shutil.rmtree(archive.parent)
@@ -53,6 +53,21 @@ class StandalonePackageTests(unittest.TestCase):
                     self.assertEqual(plugin, relocated)
                     manifest = json.loads((plugin / manifest_path).read_text())
                     self.assertEqual(f"{manifest['name']}@{catalog['name']}", "nanide@nanide")
+
+                    public = ("mode", "goal", "audit", "help", "setup")
+                    if provider == "cursor":
+                        self.assertEqual(manifest["skills"], [])
+                        self.assertFalse((plugin / "skills/cursor").exists())
+                        commands = [f"./providers/cursor/commands/nanide-{name}.md" for name in public]
+                        self.assertEqual(manifest["commands"], commands)
+                        for name, command in zip(public, commands):
+                            text = (plugin / command).read_text().replace("${CURSOR_PLUGIN_ROOT}", str(plugin))
+                            self.assertIn(str(plugin / "skills" / name / "SKILL.md"), text)
+                    else:
+                        paths = entry["skills"] if provider == "claude" else manifest["skills"]
+                        self.assertCountEqual(paths, [f"./skills/{name}" for name in public])
+                        for path in paths:
+                            self.assertTrue((plugin / path / "SKILL.md").is_file())
 
                     index = plugin / "providers/README.md"
                     for skill in ("mode", "setup", "goal"):
@@ -73,8 +88,6 @@ class StandalonePackageTests(unittest.TestCase):
                     self.assertEqual(package_cli.skills.config(defaults), {
                         "default_model": "inherit-parent", "roles": {}, "panel_size": 2,
                     })
-                    metadata = yaml.safe_load((plugin / "skills/mode/agents/openai.yaml").read_text())
-                    self.assertIs(metadata["policy"]["allow_implicit_invocation"], False)
 
                     result = subprocess.run(
                         [sys.executable, plugin / "scripts/skills.py", "validate"],
@@ -101,12 +114,17 @@ class PackageTests(unittest.TestCase):
         self.root = self.base / "checkout"
         self.root.mkdir()
         self.git("init", "--quiet")
-        self.write_json("plugin.json", {
-            "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-            "name": "nanide", "version": "0.2.0", "license": "MIT",
-            "extensions": {"com.openai": {"interface": {"logo": "./assets/icon.svg", "composerIcon": "./assets/icon.svg"}}},
+        identity = {"name": "nanide", "version": "0.2.0"}
+        public = [f"./skills/{name}" for name in package_cli.skills.ENTRY_POINTS]
+        self.write_json(".codex-plugin/plugin.json", {
+            **identity, "skills": public,
+            "interface": {"logo": "./assets/icon.svg", "composerIcon": "./assets/icon.svg"},
         })
-        self.write_json(".claude-plugin/plugin.json", {"name": "nanide", "version": "0.2.0"})
+        self.write_json(".cursor-plugin/plugin.json", {
+            **identity, "skills": [],
+            "commands": [f"./providers/cursor/commands/nanide-{name}.md" for name in package_cli.skills.ENTRY_POINTS],
+        })
+        self.write_json(".claude-plugin/plugin.json", identity)
         for path in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", ".cursor-plugin/marketplace.json"):
             source = {"source": "local", "path": "./"} if path.startswith(".agents/") else "./"
             catalog = {"name": "nanide", "plugins": [{"name": "nanide", "source": source}]}
@@ -114,6 +132,8 @@ class PackageTests(unittest.TestCase):
                 catalog["plugins"][0]["policy"] = {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}
             else:
                 catalog["owner"] = {"name": "Maintainer"}
+            if path.startswith(".claude-plugin/"):
+                catalog["plugins"][0]["skills"] = public
             self.write_json(path, catalog)
         self.write("assets/icon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32"/></svg>\n')
         self.write("skills/mode/SKILL.md", "---\nname: mode\ndescription: Test skill.\n---\n\n[Helper](references/pr-titles.md)\n")
@@ -126,7 +146,11 @@ class PackageTests(unittest.TestCase):
         self.write("docs/example.md", "[Prompt](../prompts/example.md)\n")
         self.write("requirements.txt", (SOURCE / "requirements.txt").read_text())
         self.write_json("agent-config.json", {"default_model": "inherit-parent", "roles": {}, "panel_size": 2})
-        self.write_json("skill-names.json", {"poteto-mode": "mode"})
+        for name in package_cli.skills.ENTRY_POINTS:
+            if name != "mode":
+                self.write(f"skills/{name}/SKILL.md", f"---\nname: {name}\ndescription: Test skill.\n---\n")
+        self.write_json("skill-names.json", {f"poteto-{name}": name for name in package_cli.skills.ENTRY_POINTS})
+        package_cli.skills.generate_launchers(self.root)
         self.write_json("upstream.json", {"source": "https://example.com/upstream", "commit": "b" * 40})
         for name in ("package_plugin.py", "skills.py", "plugin.schema.json"):
             self.write(f"scripts/{name}", (SOURCE / "scripts" / name).read_text())
@@ -166,7 +190,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(archive.name, "nanide-0.2.0.zip")
         with zipfile.ZipFile(archive) as release:
             names = set(release.namelist())
-            self.assertIn("plugin.json", names)
+            self.assertNotIn("plugin.json", names)
             self.assertIn("prompts/example.md", names)
             self.assertIn(".agents/plugins/marketplace.json", names)
             self.assertNotIn("docs/untracked.md", names)
@@ -260,6 +284,36 @@ class PackageTests(unittest.TestCase):
         with self.assertRaisesRegex(package_cli.Invalid, "Missing"):
             package_cli.collect_package(self.root)
 
+    def test_portable_override_is_rejected_even_when_untracked(self):
+        self.write_json("plugin.json", {"name": "nanide"})
+        with self.assertRaisesRegex(package_cli.Invalid, "root plugin.json"):
+            package_cli.collect_package(self.root)
+
+    def test_claude_native_skills_cannot_override_marketplace(self):
+        path = ".claude-plugin/plugin.json"
+        native = json.loads((self.root / path).read_text())
+        native["skills"] = ["./skills/how"]
+        self.write_json(path, native)
+        with self.assertRaisesRegex(package_cli.Invalid, "claude"):
+            package_cli.collect_package(self.root)
+
+    def test_public_commands_must_be_tracked(self):
+        self.git("rm", "--cached", "providers/cursor/commands/nanide-help.md")
+        with self.assertRaisesRegex(package_cli.Invalid, "nanide-help"):
+            package_cli.collect_package(self.root)
+
+    def test_extra_helper_cannot_be_exposed_by_any_provider(self):
+        for path in (".codex-plugin/plugin.json", ".cursor-plugin/plugin.json", ".claude-plugin/marketplace.json"):
+            with self.subTest(path=path):
+                original = (self.root / path).read_text()
+                data = json.loads(original)
+                entry = data["plugins"][0] if "plugins" in data else data
+                entry["skills"].append("./skills/how")
+                self.write_json(path, data)
+                with self.assertRaises(package_cli.Invalid):
+                    package_cli.collect_package(self.root)
+                self.write(path, original)
+
     def test_manifest_drift_and_missing_assets_are_rejected(self):
         mutations = (
             (".claude-plugin/plugin.json", {"name": "nanide", "version": "9.0.0"}),
@@ -281,36 +335,36 @@ class PackageTests(unittest.TestCase):
             package_cli.collect_package(self.root)
 
     def test_openai_interface_requires_both_existing_local_icon_files(self):
-        original = (self.root / "plugin.json").read_text()
+        original = (self.root / ".codex-plugin/plugin.json").read_text()
         for key in ("logo", "composerIcon"):
             for value in (None, "", "assets/icon.svg", "https://example.com/icon.svg", "./assets/missing.svg", "./assets/../../outside.svg", "./assets"):
                 with self.subTest(key=key, value=value):
                     data = json.loads(original)
-                    interface = data["extensions"]["com.openai"]["interface"]
+                    interface = data["interface"]
                     if value is None:
                         del interface[key]
                     else:
                         interface[key] = value
-                    self.write_json("plugin.json", data)
+                    self.write_json(".codex-plugin/plugin.json", data)
                     with self.assertRaisesRegex(package_cli.Invalid, key):
                         package_cli.collect_package(self.root)
         data = json.loads(original)
-        data["extensions"]["com.openai"] = {"logo": "./assets/icon.svg", "composerIcon": "./assets/icon.svg"}
-        self.write_json("plugin.json", data)
+        del data["interface"]
+        self.write_json(".codex-plugin/plugin.json", data)
         with self.assertRaisesRegex(package_cli.Invalid, "interface"):
             package_cli.collect_package(self.root)
 
     def test_optional_onboarding_requires_a_local_existing_file(self):
-        original = (self.root / "plugin.json").read_text()
-        for value in (None, "skills/mode/SKILL.md", "./skills/nanide-mode", "./skills/missing/SKILL.md", "./../outside.md"):
+        original = (self.root / ".codex-plugin/plugin.json").read_text()
+        for value in (None, "skills/mode/SKILL.md", "./skills/mode", "./skills/missing/SKILL.md", "./../outside.md"):
             with self.subTest(value=value):
                 data = json.loads(original)
-                data["extensions"]["com.openai"]["onboardingSkill"] = value
-                self.write_json("plugin.json", data)
+                data["onboardingSkill"] = value
+                self.write_json(".codex-plugin/plugin.json", data)
                 with self.assertRaisesRegex(package_cli.Invalid, "onboardingSkill"):
                     package_cli.collect_package(self.root)
-        data["extensions"]["com.openai"]["onboardingSkill"] = "./skills/mode/SKILL.md"
-        self.write_json("plugin.json", data)
+        data["onboardingSkill"] = "./skills/mode/SKILL.md"
+        self.write_json(".codex-plugin/plugin.json", data)
         package_cli.collect_package(self.root)
 
     def test_marketplace_owner_and_installation_policy_are_required(self):
@@ -340,10 +394,10 @@ class PackageTests(unittest.TestCase):
         shutil.rmtree(self.root)
         result = subprocess.run([sys.executable, str(relocated / "scripts/skills.py"), "validate"], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("Validated 1 skills", result.stdout)
+        self.assertIn("Validated 5 skills", result.stdout)
         native = relocated / "skills/mode/SKILL.md"
         self.assertIn("name: mode\n", native.read_text())
-        self.assertFalse((relocated / "skills/nanide-mode").exists())
+        self.assertTrue((relocated / "providers/cursor/commands/nanide-mode.md").is_file())
         self.assertIn("[Helper](references/pr-titles.md)", native.read_text())
         self.assertTrue((native.parent / "references/pr-titles.md").is_file())
 

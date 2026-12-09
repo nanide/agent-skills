@@ -1,5 +1,6 @@
 ---
 name: reframe
+user-invocable: false
 description: Teach the domain vocabulary for a problem and rewrite the description using terms from verified sources. Use for reframe.
 ---
 

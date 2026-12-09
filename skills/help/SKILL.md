@@ -1,6 +1,6 @@
 ---
 name: help
-description: "Explain the installed Nanide skills and help choose a workflow."
+description: "Explain Nanide skills and help choose a workflow. Use only for an explicit request for Nanide help or a workflow question in a task that already uses Nanide."
 ---
 
 

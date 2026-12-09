@@ -19,7 +19,8 @@ codex plugin add nanide@nanide
 
 1. Open **Customize** in Cursor and choose **From GitHub Repository**.
 2. Paste `https://github.com/nanide/agent-skills` and import the repository.
-3. Select **Nanide → Install** and choose **User** to make the skills available across your projects.
+3. Select **Nanide → Install** and choose **User** to make the commands available across your projects.
+4. In a new chat, type `/nanide-` to see the five commands.
 
 To register the marketplace through the Cursor CLI, run the following command. Then open **Customize** and install **Nanide** with **User** scope.
 
@@ -40,7 +41,7 @@ A team administrator can import this repository once for the team.
 3. Enter `https://github.com/nanide/agent-skills` and grant repository access when prompted.
 4. Select **Add to Marketplace** and review Nanide. Under **Marketplace Settings**, set **Marketplace Access** and save. To give teammates access through Cursor when they lack GitHub repository access, enable **Serve marketplace from Cursor** and wait for the initial sync.
 
-Teammates open **Customize**, find the plugin, and select **Install**. Cursor accepts the portable root `plugin.json`. Team marketplaces require a supported Teams or Enterprise plan. See [Cursor plugin installation](https://cursor.com/docs/plugins).
+Teammates open **Customize**, find the plugin, and select **Install**. Cursor reads `.cursor-plugin/plugin.json`. Team marketplaces require a supported Teams or Enterprise plan. See [Cursor plugin installation](https://cursor.com/docs/plugins).
 
 For public discovery, the maintainer must submit the repository through [Cursor's publishing portal](https://cursor.com/marketplace/publish). A catalog in Git does not create that listing.
 
@@ -63,4 +64,4 @@ For marketplace installations, use the provider's plugin manager to update or re
 
 ## Report a problem
 
-Include the provider and application version, the installed plugin version from `plugin.json`, your prompt, and the error. For a missing helper, include the path the agent tried to read. Report issues through the repository's GitHub issue tracker.
+Include the provider and application version, the version from your provider's plugin manifest, your prompt, and the error. For a missing helper, include the path the agent tried to read. Report issues through the repository's GitHub issue tracker.

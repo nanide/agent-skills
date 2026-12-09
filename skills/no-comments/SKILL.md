@@ -1,5 +1,6 @@
 ---
 name: no-comments
+user-invocable: false
 description: "Review comments in the requested diff using repository conventions and preserve durable constraints."
 ---
 

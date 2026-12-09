@@ -1,5 +1,6 @@
 ---
 name: principle-redesign-from-first-principles
+user-invocable: false
 description: "Apply when integrating a new requirement into an existing design."
 ---
 

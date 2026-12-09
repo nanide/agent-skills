@@ -1,0 +1,25 @@
+{
+  "name": "nanide",
+  "version": "0.3.1",
+  "description": "Shared skills for investigating, implementing, reviewing, and verifying engineering work.",
+  "repository": "https://github.com/nanide/agent-skills",
+  "license": "MIT",
+  "author": {
+    "name": "Borys"
+  },
+  "homepage": "https://github.com/nanide/agent-skills",
+  "keywords": [
+    "nanide",
+    "engineering",
+    "review",
+    "verification"
+  ],
+  "skills": [],
+  "commands": [
+    "./providers/cursor/commands/nanide-mode.md",
+    "./providers/cursor/commands/nanide-goal.md",
+    "./providers/cursor/commands/nanide-audit.md",
+    "./providers/cursor/commands/nanide-help.md",
+    "./providers/cursor/commands/nanide-setup.md"
+  ]
+}

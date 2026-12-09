@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Configure Nanide skills model roles when explicitly requested."
+description: "Inspect or change Nanide model roles only on explicit request. Use when the user asks for Nanide setup or requests role configuration in a task that already uses Nanide."
 ---
 
 

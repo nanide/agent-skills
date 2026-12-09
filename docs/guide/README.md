@@ -2,7 +2,7 @@
 
 The Nanide skills collection works best when you stop micromanaging the agent. You describe what you want and how you'll know it's done. `$nanide:mode` picks the playbook, runs the other skills as the steps need them, and shows you the evidence. This guide teaches that habit with realistic prompts.
 
-The prompts use Codex plugin selectors. In Cursor, type `/` and choose the named skill from Nanide in the picker. In Claude Code, use `/nanide:` in place of `$nanide:`. See the [selector table](../../README.md#use-the-skills) for examples across clients.
+The prompts use Codex plugin selectors. In Cursor, replace `$nanide:` with `/nanide-`. In Claude Code, use `/nanide:` in place of `$nanide:`. See the [selector table](../../README.md#use-the-skills) for examples across clients.
 
 Here's what you'll learn:
 

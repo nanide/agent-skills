@@ -1,5 +1,6 @@
 ---
 name: why
+user-invocable: false
 description: "Use for 'why does X work this way', design rationale, regressions, postmortems, or data-backed thresholds. Trace the decision through commits and PR discussions and cite the evidence. Use how for runtime behavior."
 ---
 

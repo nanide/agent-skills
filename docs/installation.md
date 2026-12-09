@@ -4,7 +4,7 @@ Download `nanide-<version>.zip` if your chosen version includes a plugin asset. 
 
 For a specific build, open its successful **Validate collection** run and download the **nanide-plugin** artifact. Extract the artifact to get the plugin ZIP. [GitHub Actions workflow runs](https://github.com/nanide/agent-skills/actions/workflows/validate.yml)
 
-Extract the plugin ZIP into a new directory. Find the root directory that contains `plugin.json`, `skills/`, and the marketplace catalogs. Keep the entire directory together.
+Extract the plugin ZIP into a new directory. Keep the full package together, including `skills/`, `providers/`, and the hidden directories `.agents/`, `.codex-plugin/`, `.cursor-plugin/`, and `.claude-plugin/`. The commands below use `/path/to/nanide` for the directory that contains them.
 
 If you customized model roles, follow the [configuration backup and restore steps](../providers/README.md#configuration).
 
@@ -31,8 +31,8 @@ See the [Codex marketplace commands](https://developers.openai.com/plugins/build
 
 1. In **Customize**, remove any marketplace installation of Nanide.
 2. If `~/.cursor/plugins/local/nanide/` already exists, move it outside the local plugin directory.
-3. Copy the extracted files into `~/.cursor/plugins/local/nanide/`. Check that `plugin.json` is directly inside `nanide/`.
-4. Run **Developer: Reload Window**. Open **Customize** and confirm that the Nanide skills appear.
+3. Copy the extracted files into `~/.cursor/plugins/local/nanide/`. Include hidden directories. Check for `~/.cursor/plugins/local/nanide/.cursor-plugin/plugin.json`.
+4. Run **Developer: Reload Window**. In a new chat, type `/nanide-` and check for the [five Nanide commands](../README.md#use-the-skills).
 
 Your administrator may need to enable local plugin imports. See [Cursor local plugin testing](https://cursor.com/docs/plugins#test-plugins-locally).
 
@@ -51,7 +51,7 @@ See the [Claude Code plugin guide](https://code.claude.com/docs/en/plugins/insta
 
 ## Try the installed plugin
 
-Start a fresh session and invoke Mode. [Client selectors](../README.md#use-the-skills)
+Start a fresh session. Check for the [five Nanide commands](../README.md#use-the-skills). Ask Mode to use How to explain where your project starts.
 
 ## Choose a collection for the task
 

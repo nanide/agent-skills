@@ -1,5 +1,6 @@
 ---
 name: principle-separate-before-serializing-shared-state
+user-invocable: false
 description: "Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant."
 ---
 

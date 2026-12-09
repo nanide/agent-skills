@@ -24,10 +24,14 @@ Use Nanide [Setup](../skills/setup/SKILL.md) to save model choices in `providers
 
 ## Capability contract
 
-Every adapter uses the same skill sources, role configuration, durable checkpoints, verification requirements, and authorization boundaries. Native delegation, persistent tasks, history, scheduling, and managed worktrees depend on the current host. Codex invocation metadata lives under each skill's `agents/` directory. Check how the active host handles discovery and invocation. If a required capability is absent, report the missing proof and continue independent work. Independent review requires a separate reviewer.
+Every adapter uses the same skill sources, role configuration, durable checkpoints, verification requirements, and authorization boundaries. Native delegation, persistent tasks, history, scheduling, and managed worktrees depend on the current host. Check how the active host handles discovery and invocation. If a required capability is absent, report the missing proof and continue independent work. Independent review requires a separate reviewer.
 
 When a step needs a native feature, check the current agent's tools and mode. Inspect the relevant schema for supported inputs, permissions, and results. A user command requires the user to invoke it. Use an optional integration only when connected and authorized. If no tool fits, follow the adapter's fallback. Report only what the result confirms.
 
 Provider-specific tool names and review integrations belong under the provider's folder. Keep discovery metadata where the host expects it. Shared skills define the workflow and link here when they need host tools. Add new providers through adapters and plugin metadata.
 
-The repository includes portable plugin packaging and provider marketplace catalogs. Public listings require publication through the provider. Test skill discovery in a fresh session and run a representative workflow before claiming live support for an application version.
+Each provider has a native plugin manifest and a marketplace catalog. Codex and Claude Code list the five canonical commands. Cursor loads slash commands from `providers/cursor/commands/`. Its manifest sets `skills` to `[]` so the picker lists only the prefixed commands. Mode reads helpers by relative path.
+
+Claude Code uses the marketplace skill list for marketplace installations. Direct loads also scan `skills/`, so each canonical helper needs `user-invocable: false`.
+
+Public listings require publication through the provider. Test skill discovery in a fresh session and run a representative workflow before claiming live support for an application version.

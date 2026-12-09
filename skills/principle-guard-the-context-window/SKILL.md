@@ -1,5 +1,6 @@
 ---
 name: principle-guard-the-context-window
+user-invocable: false
 description: "Use when handling large outputs, planning fan-out, or choosing delegate history. Delegate bulk reading, keep summaries in the main thread, and limit delegate history to the assignment."
 ---
 

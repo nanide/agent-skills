@@ -1,5 +1,6 @@
 ---
 name: lookup
+user-invocable: false
 description: "Resolve one bounded read-only question for a caller who needs a cited answer to make a decision."
 ---
 
