@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import stat
 import subprocess
@@ -13,6 +14,48 @@ import zipfile
 SOURCE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOURCE / "scripts"))
 import package_plugin as package_cli
+
+
+class AdapterResolutionTests(unittest.TestCase):
+    @unittest.skipUnless((SOURCE / ".git").exists(), "Building the release requires a Git checkout")
+    def test_installed_and_relocated_workflows_reach_the_host_adapter(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory).resolve()
+            result = subprocess.run(
+                [sys.executable, SOURCE / "scripts/skills.py", "install", "--provider", "all"],
+                env={**os.environ, "HOME": str(home), "CODEX_HOME": str(home / ".codex")},
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            archive = package_cli.write_package(package_cli.collect_package(SOURCE), home / "release")
+            plugin = home / "relocated"
+            with zipfile.ZipFile(archive) as release:
+                release.extractall(plugin)
+
+            for provider, discovery, prefix, label in (
+                ("codex", ".agents/skills", "", "Codex"),
+                ("cursor", ".cursor/skills", "nanide-", "Cursor"),
+                ("claude", ".claude/skills", "nanide-", "Claude Code"),
+            ):
+                for skill in ("mode", "setup", "goal"):
+                    with self.subTest(provider=provider, skill=skill, install="source"):
+                        entry = (home / discovery / (prefix + skill) / "SKILL.md").resolve(strict=True)
+                        if prefix:
+                            target, = re.findall(r"\S+/skills/[a-z-]+/SKILL\.md", entry.read_text())
+                            entry = (entry.parent / target).resolve(strict=True)
+                        self.check_adapter(SOURCE, entry, skill, provider, label)
+                    with self.subTest(provider=provider, skill=skill, install="plugin"):
+                        self.check_adapter(plugin, plugin / "skills" / skill / "SKILL.md", skill, provider, label)
+
+    def check_adapter(self, root, entry, skill, provider, label):
+        self.assertEqual(entry, root / "skills" / skill / "SKILL.md")
+        link, = re.findall(r"\]\(([^)#]*providers/README\.md)(?:#[^)]+)?\)", entry.read_text())
+        index = (entry.parent / link).resolve(strict=True)
+        self.assertEqual(index, root / "providers/README.md")
+        target, = re.findall(rf"^\| {label} \| \[[^]]+\]\(([^)]+)\)", index.read_text(), re.MULTILINE)
+        adapter = (index.parent / target).resolve(strict=True)
+        self.assertEqual(adapter, root / "providers" / provider / "README.md")
+        self.assertEqual(adapter.read_bytes(), (SOURCE / "providers" / provider / "README.md").read_bytes())
 
 
 class PackageTests(unittest.TestCase):

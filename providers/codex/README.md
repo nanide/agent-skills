@@ -10,6 +10,10 @@ See [autocomplete entry points](../README.md#autocomplete-entry-points) for the 
 
 ## Tools
 
+For a decision that allows a typed answer, prefer `request_user_input_async` when exposed. Include suggestions only when useful. Use `request_user_input` only in Plan mode when its choices fit. If neither fits, ask in chat. Reserve `send_message_to_user_async` for important updates.
+
+To show a saved plan, link the verified file and use the desktop panel when available. Follow [Plans and checkpoints](execution-state.md#plans-and-checkpoints) for display status. For a review, keep the findings and evidence in chat if the review panel is unavailable. Neither opening a panel nor suggesting the user's `/review` command proves independent review.
+
 Use the exposed collaboration tools for spawning, messaging, inspection, and waiting. Check the current schema for model overrides and inheritance restrictions. Omit model and effort overrides for inherited roles. Shared agent prompt files are brief templates, not registered agent types.
 
 For a fresh delegate, set `fork_turns="none"` on `spawn_agent` when available. In schemas that default to `"all"`, omission copies the parent conversation. Use `followup_task` for another turn with the same agent and `list_agents` for a status check. If the schema lacks history controls, report its documented behavior or mark inheritance unknown.

@@ -15,10 +15,7 @@ Follow [Delegation](../mode/references/delegation.md) for the active provider’
 
 ### 0. Check for an existing skill
 
-Look for a matching mode in the active host’s configured personal skill directory and any explicitly supplied repository skill directory. Use the [provider adapter](../../providers/README.md) to locate these. Include existing category directories. If one exists, confirm intent with the available user-input tool or chat (unless they already said "update my skill" or similar):
-
-- Update the existing skill (default for repeat runs)
-- Start fresh (rare, ask why before doing it)
+Look for a matching mode in the active host’s configured personal skill directory and any explicitly supplied repository skill directory. Use the [provider adapter](../../providers/README.md) to locate these. Include existing category directories. If a matching skill exists and the request leaves the intent unclear, follow [Ask once](../mode/SKILL.md#ask-once). Recommend updating the existing skill and offer to start fresh. If the user wants a fresh start, ask why unless they already explained. Wait for the choice before replacing any content.
 
 Update mode changes the rest of the flow:
 - Step 1 uses history since the last edit when that date is known. Use Git history only for tracked skills; otherwise report the available time boundary.
@@ -42,11 +39,7 @@ Cross-check across slices before elevating a signal. Patterns seen in 2+ slices 
 
 ### 2. Ask the user directly
 
-Mining misses intent that hasn't come up yet. Use an available user-input tool when it fits the question, or ask concisely in chat.
-
-Ask one or two focused questions using the tool's actual schema and mode restrictions. Use plain chat when no input tool is available. Do not invent multi-select fields. Skip questions already answered by the request or reliable evidence.
-
-Don't dump 20 questions.
+For preferences the request and evidence leave open, follow [Ask once](../mode/SKILL.md#ask-once). Ask one or two focused questions.
 
 ### 3. Cluster findings
 

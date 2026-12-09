@@ -4,13 +4,23 @@ Read the selected [provider adapter](../../../providers/README.md) when using ho
 
 ## Plans and checkpoints
 
-Use a plan tool for a working checklist when available. For long or resumable work, save a durable Markdown checkpoint within the task workspace. Reuse an existing task-state location. Keep new private Nanide workspace state under `.nanide-skills/` in a dedicated task folder. Before writing in a Git repository, check the intended path with `git check-ignore -- <path>`. If needed, create a fresh task folder with a local `.gitignore` containing `*`, then verify the path is ignored. Leave existing ignore files and unrelated work intact. A temporary directory is only suitable for disposable notes. Report the chosen path.
+For a working checklist, follow [Progress display](#progress-display). For long or resumable work, save a durable Markdown checkpoint within the task workspace. Reuse an existing task-state location. Keep new private Nanide workspace state under `.nanide-skills/` in a dedicated task folder. Before writing in a Git repository, check the intended path with `git check-ignore -- <path>`. If needed, create a fresh task folder with a local `.gitignore` containing `*`, then verify the path is ignored. Leave existing ignore files and unrelated work intact. A temporary directory is only suitable for disposable notes. Report the chosen path.
 
 Keep one current assessment in the checkpoint (`plan.md` by default). Record the effective objective, authorized scope, completion check, binding constraints and approvals, branch and worktree, current step, blockers, and next action. Include open assignments, live processes, and deferred checks. For completed milestones, keep the result, verified revision, and evidence link where available.
 
 When requirements, evidence, blockers, ownership or lifecycle change, update the affected row and the assessment together. Record the current status and next action in that update. Keep one short result and receipt link on the row. Keep detailed observations in the receipt and consequential choices in the decision trail. An unchanged poll needs only any host-required bookkeeping, such as a consecutive blocked-turn count. At handoff or compaction, check that the assessment is current. When trimming an existing plan, preserve approvals, open obligations and binding decisions. Before removing decision rationale or supporting evidence, link its existing record or save it in the [decision trail](../../show-me-your-work/SKILL.md) or a sibling `history.md` and link the entry.
 
 On pickup, including after compaction, start with the current assessment and checklist. Reconcile newer instructions, available native status, and live work. Read the section or finding cited by the first actionable row, using a heading or range read for long files. When several findings share a heading, select the cited finding numbers. Open other sections, history, or past receipts only to answer a specific dependency, conflict, or verification question. For an older checkpoint without section links, locate the relevant headings or findings and add the reference to the row when saving the assessment. Keep missing required proof open and continue authorized work after compaction.
+
+## Progress display
+
+Use one transient checklist for ordinary planning. Creating persistent or shared tasks requires explicit authorization, even for a Goal. If persistence is unclear or no suitable list is available, summarize progress and the next action in chat. A checklist, display request or plan approval alone grants no authority to implement, start a Goal or schedule work.
+
+For resumable work, save each material change before displaying it. On pickup, reconcile newer instructions, user edits, live work and lifecycle status with the checkpoint first. Show verified rows as complete and the first actionable open row as current. If none is actionable, show the blocker or final result.
+
+Inspect the target list before writing. Match by host row ID saved with its list ID or by a unique row key in a verified checkpoint-specific namespace. A title alone cannot establish ownership. Create only confirmed missing rows and save returned IDs. Update only changed owned rows. Preserve unrelated entries, including when a tool replaces the whole list. If ownership is ambiguous or preservation is unsafe, leave those entries alone and report the affected steps in chat.
+
+If a write fails, keep the saved result, report progress in chat and reconcile again at the next milestone before retrying. Never start another execution loop to refresh a display.
 
 ## Sources and review evidence
 

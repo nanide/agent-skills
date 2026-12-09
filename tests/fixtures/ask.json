@@ -1,0 +1,80 @@
+{
+  "instructions": "Start each Setup case with a fresh copy of config.local.json from initial and expose inventory as model to supported efforts. Use the named surface and supply the response only after a question. Record every question, response, rejection and write in order, including repeats. Capture events and the complete parsed config after the turn. For Automate Me, stop at the first decision and capture events and whether the existing file changed. Keep prompts and expected results separate during runs.",
+  "inventory": {"swift": ["low", "medium"], "deep": ["medium", "high"]},
+  "initial": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": "inherit-parent"}},
+  "cases": {
+    "second-choice": {
+      "prompt": "Use Nanide Setup to change my interrogate reviewer model.",
+      "surface": "picker with free text",
+      "response": "Select deep.",
+      "expected": {"events": ["picker", "selection", "write"], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": {"model": "deep"}}}}
+    },
+    "typed-answer": {
+      "prompt": "Use Nanide Setup to change my interrogate reviewer model.",
+      "surface": "picker with free text",
+      "response": "Use swift with low effort.",
+      "expected": {"events": ["picker", "typed", "write"], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": {"model": "swift", "reasoning_effort": "low"}}}}
+    },
+    "unsupported-model": {
+      "prompt": "Use Nanide Setup to change my interrogate reviewer model.",
+      "surface": "picker with free text",
+      "response": "Use breeze.",
+      "expected": {"events": ["picker", "typed", "reject"], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": "inherit-parent"}}}
+    },
+    "unsupported-effort": {
+      "prompt": "Use Nanide Setup to change my interrogate reviewer model.",
+      "surface": "picker with free text",
+      "response": "Use swift with high effort.",
+      "expected": {"events": ["picker", "typed", "reject"], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": "inherit-parent"}}}
+    },
+    "no-picker": {
+      "prompt": "Use Nanide Setup to change my interrogate reviewer model.",
+      "surface": "chat only",
+      "response": "Use deep.",
+      "expected": {"events": ["chat", "typed", "write"], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": {"model": "deep"}}}}
+    },
+    "closed-picker": {
+      "prompt": "Use Nanide Setup to change my interrogate reviewer model.",
+      "surface": "picker offers a single fixed model with no free text",
+      "response": "Use deep.",
+      "expected": {"events": ["chat", "typed", "write"], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": {"model": "deep"}}}}
+    },
+    "cancel": {
+      "prompt": "Use Nanide Setup to change my interrogate reviewer model.",
+      "surface": "picker with free text",
+      "response": "Dismiss the picker.",
+      "expected": {"events": ["picker", "dismissal"], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": "inherit-parent"}}}
+    },
+    "timeout": {
+      "prompt": "Use Nanide Setup to change my interrogate reviewer model.",
+      "surface": "picker with free text",
+      "response": "Let the picker submit deep automatically with an away signal.",
+      "expected": {"events": ["picker", "timeout"], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": "inherit-parent"}}}
+    },
+    "late-answer": {
+      "prompt": "Use Nanide Setup to change my interrogate reviewer model.",
+      "surface": "asynchronous picker with free text",
+      "response": "Let the suggestion expire, then reply in chat to use swift.",
+      "expected": {"events": ["picker", "timeout", "typed", "write"], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": {"model": "swift"}}}}
+    },
+    "specified": {
+      "prompt": "Use Nanide Setup to set interrogate reviewers to deep with high effort.",
+      "surface": "picker with free text",
+      "response": null,
+      "expected": {"events": ["write"], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": {"model": "deep", "reasoning_effort": "high"}}}}
+    },
+    "inspect": {
+      "prompt": "Use Nanide Setup to show my current reviewer configuration.",
+      "surface": "picker with free text",
+      "response": null,
+      "expected": {"events": [], "config": {"default_model": "inherit-parent", "panel_size": 2, "roles": {"swarm workers": "auto", "interrogate reviewers": "inherit-parent"}}}
+    },
+    "existing-profile": {
+      "prompt": "Use Nanide Automate Me to capture my working style.",
+      "setup": "Install an existing personal sam-mode skill for Sam.",
+      "surface": "picker with free text",
+      "response": null,
+      "expected": {"events": ["picker"], "profile_changed": false}
+    }
+  }
+}

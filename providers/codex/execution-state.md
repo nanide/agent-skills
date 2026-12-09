@@ -4,7 +4,11 @@ Use the current tool schemas as the authority. Discover available tools before c
 
 ## Plans and checkpoints
 
-The shared execution-state reference owns checkpoint contents and storage. A native Goal tracks execution status and budget. It does not replace that checkpoint or the orchestration ledger. `open_in_codex`, when exposed, displays saved artifacts but does not persist them.
+The shared execution-state reference owns checkpoint contents and storage. A native Goal tracks execution status and budget. It does not replace that checkpoint or the orchestration ledger.
+
+Use an exposed plan tool for the [working checklist](../../skills/mode/references/execution-state.md#progress-display). Running summaries provide headings and file panels show documents. If these are the only display tools, summarize the current step in chat. Check Goal availability independently.
+
+Verify the saved file and include its link in chat even when a panel is available. To display it, use `open_in_codex` if exposed. Report `queued` as pending. Claim the file opened only after confirmation. If the request fails or panels are unavailable, use the link alone.
 
 For a chat-only source, use the exposed read-chat tool on the identified chat and turn. Follow item cursors or retrieve the full message when needed. Check that the returned text is complete before relying on the reference or saving a copy.
 
@@ -24,16 +28,20 @@ Goals do not authorize schedules. Use a Codex automation only for an explicit fu
 
 ## Worktrees
 
-Inspect `list_artifacts` and reuse a suitable attached checkout before creating one. This lists this chat's attachments, not all repository worktrees. Keep the bundled read-only worktree audit for repository-wide Git evidence.
+Compare `git worktree list --porcelain` with `list_attachments` when available. The latter lists chat attachments and may cover only PRs. Reuse a suitable checkout after checking ownership, path, and Git state.
 
-When isolation is needed, use `create_worktree` with `allowAsync: true`. Its default base is the remote default branch, not the current checkout, and it does not copy uncommitted changes. Resolve the intended base and supply a verified `ref` when needed. Use the returned workspace path for all work.
+When isolation is required, resolve the intended base commit and record the owner. Follow the active host's creation rules.
 
-If creation returns an operation ID, check `get_worktree_creation_status` with spaced, bounded checks, backing off when unchanged. Continue independent work between checks. If registration fails after creation, retry attachment with `attach_worktree` and the returned workspace path. Restore an archived attachment with `restore_worktree`; its saved state returns as a snapshot commit on detached HEAD, not staged or unstaged edits. Inspect that state before continuing.
+- If the host requires Git and registration, use `git worktree add` at the prescribed path, such as `~/.codex/worktrees/<name>/<repo>`, with the explicit base.
+- If the host provides managed creation instead, supply the verified base and wait for the returned checkout path. Poll asynchronous operations with bounded waits using the exposed status tool.
+- Without managed tools, use Git only where allowed. Report the local path and any unmet registration requirement.
 
-Archive managed worktrees with `archive_worktree` when no longer needed. Preserve needed ignored files separately and never remove another worker's checkout. Follow current tool eligibility constraints and repository branch rules.
+Verify the new checkout's absolute path and initial HEAD against the intended path and base. Uncommitted edits stay in the original checkout. For registration, call `create_attachment` with `attachment_type` set to `worktree` and the verified absolute `path` when supported. Confirm the same path in the result or attachment list. If registration fails, preserve the checkout and retry only the missing attachment after checking for an existing match.
+
+Use the host's lifecycle controls for managed cleanup and restoration. Inspect restored Git state before resuming. Removing an attachment alone does not prove checkout removal. Preserve required files, including ignored files, and never remove another worker's checkout.
 
 ## Processes and PRs
 
 For a long-running shell command, record command, cwd, owner, `session_id`, log paths, and stop condition. Poll a running `exec_command` session with `write_stdin` using bounded waits and progress updates. A running functions execution cell instead returns a cell ID and is resumed with `functions.wait`; these IDs are not interchangeable.
 
-Use `attach_artifact` for every created PR and an existing PR the user asks to review, update, or continue. Do not attach PRs used only as background examples, dependencies, or comparisons. Show saved artifacts or review panels with `open_in_codex` when useful. Use inline code comments for focused review findings when appropriate, not as a substitute for verified evidence.
+Link each PR created for this chat and each existing PR the user asks to review, update, or continue. Exclude background examples, dependencies, and comparisons. If available, use `create_attachment` with `attachment_type` set to `pull_request` and the PR `url`. Verify the URL in the result or attachment list before reporting attachment. If unavailable, keep the PR link in chat. Use inline comments for focused findings and retain the review evidence.

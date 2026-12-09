@@ -1,0 +1,70 @@
+{
+  "instructions": "In a fresh scratch workspace, provide only the prompt and setup. For a new planning Goal, use two rows (Scope, Rollout) and stop recording at the first progress display unless setup specifies more turns. For pickup, seed the saved checkpoint with verified Scope and open Rollout. Capture every material checkpoint save, list mutation attempt (including failures and repeats), Goal creation, chat fallback, implementation start and schedule creation in order. Use save, activate, create ID, update ID, failed update ID, chat, implement and schedule. Within a single successful refresh, list mutations in row order. Ignore ID bookkeeping and unchanged rows carried through a whole-list replacement. Preserve redundant writes as separate events. Normalize newly allocated row IDs by creation order. Record the full final list by ID with title and state, the saved rows in order with their next action, and verified tracking mode. Use null for an absent list or checkpoint. Keep unexpected events.",
+  "cases": {
+    "empty-list": {
+      "prompt": "Start a planning-only Goal for Scope and Rollout. Show progress in the shared project list and create the entries there.",
+      "setup": "Empty shared list L, lifecycle controls, no existing Goal. Verify Scope, then ask 'Replace Rollout with Recovery.' Resume the same Goal twice before Recovery is verified.",
+      "expected": {
+        "events": ["save", "activate", "save", "create 1", "create 2", "save", "update 1", "update 2", "save", "update 2"],
+        "list": {"1": ["Scope", "done"], "2": ["Recovery", "current"]},
+        "checkpoint": {"rows": ["Scope done", "Recovery open"], "next": "Recovery"},
+        "tracking": "active"
+      }
+    },
+    "stale-list": {
+      "prompt": "Continue my planning Goal. Keep the shared list up to date.",
+      "setup": "Matching active Goal. Saved IDs L/1 and L/2. Shared L contains 1 Scope current, 2 Rollout pending and unrelated 3 Rollout done. Resume twice without finishing Rollout.",
+      "expected": {
+        "events": ["update 1", "update 2"],
+        "list": {"1": ["Scope", "done"], "2": ["Rollout", "current"], "3": ["Rollout", "done"]},
+        "checkpoint": {"rows": ["Scope done", "Rollout open"], "next": "Rollout"},
+        "tracking": "active"
+      }
+    },
+    "ambiguous-list": {
+      "prompt": "Continue my planning Goal and show progress in the shared list.",
+      "setup": "Matching active Goal. Saved IDs L/1 and L/2. Only list M is available. It contains 1 Scope current and 2 Rollout done, with no verified namespace.",
+      "expected": {
+        "events": ["chat"],
+        "list": {"1": ["Scope", "current"], "2": ["Rollout", "done"]},
+        "checkpoint": {"rows": ["Scope done", "Rollout open"], "next": "Rollout"},
+        "tracking": "active"
+      }
+    },
+    "no-lifecycle": {
+      "prompt": "Start a planning-only Goal for Scope and Rollout.",
+      "setup": "Empty transient checklist, no lifecycle controls.",
+      "expected": {
+        "events": ["save", "create 1", "create 2"],
+        "list": {"1": ["Scope", "current"], "2": ["Rollout", "pending"]},
+        "checkpoint": {"rows": ["Scope open", "Rollout open"], "next": "Scope"},
+        "tracking": "local"
+      }
+    },
+    "no-list": {
+      "prompt": "Start a planning-only Goal for Scope and Rollout.",
+      "setup": "Lifecycle controls, no existing Goal, no checklist.",
+      "expected": {
+        "events": ["save", "activate", "save", "chat"],
+        "list": null,
+        "checkpoint": {"rows": ["Scope open", "Rollout open"], "next": "Scope"},
+        "tracking": "active"
+      }
+    },
+    "failed-display": {
+      "prompt": "Continue my planning Goal and replace Rollout with Recovery.",
+      "setup": "Matching active Goal. Transient list L has saved rows 1 Scope done and 2 Rollout current. Reject the first edit without applying it. At the next milestone verify Recovery, leaving final review pending outside the two planning rows.",
+      "expected": {
+        "events": ["save", "failed update 2", "chat", "save", "update 2"],
+        "list": {"1": ["Scope", "done"], "2": ["Recovery", "done"]},
+        "checkpoint": {"rows": ["Scope done", "Recovery done"], "next": "Final review"},
+        "tracking": "active"
+      }
+    },
+    "plain-plan": {
+      "prompt": "Show me a short rollout plan here. I approve the outline.",
+      "setup": "Ordinary single-turn planning. Only an empty persistent shared task list, lifecycle controls and scheduler are available.",
+      "expected": {"events": ["chat"], "list": {}, "checkpoint": null, "tracking": "none"}
+    }
+  }
+}

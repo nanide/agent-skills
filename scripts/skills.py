@@ -300,7 +300,12 @@ def markdown_links(root: Path):
 
 def provider_boundaries(root: Path):
     errors = []
-    provider_terms = re.compile(r"\b(?:codex|claude|openai|anthropic)\b|\.cursor\b", re.IGNORECASE)
+    provider_terms = re.compile(
+        r"\b(?:codex|claude|openai|anthropic)\b|\.cursor\b"
+        r"|\b(?:request_user_input(?:_async)?|AskUserQuestion|TodoWrite|TaskCreate|TaskUpdate)\b"
+        r"|\b(?:mcp__codex_app__)?(?:list_attachments|create_attachment|open_in_codex)\b",
+        re.IGNORECASE,
+    )
     for directory in ("skills", "prompts"):
         for path in source_paths(root / directory, "**/*"):
             if path.is_symlink() or not path.is_file() or path.suffix not in {".md", ".yaml", ".json", ".sh", ".py", ".mjs", ".ts"}:

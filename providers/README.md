@@ -28,7 +28,9 @@ The shared [delegation policy](../skills/mode/references/delegation.md) owns rol
 
 ## Capability contract
 
-Every adapter supports the same skill sources, role configuration, durable checkpoints, verification requirements, and authorization boundaries. Native delegation, persistent tasks, history, scheduling, managed worktrees, and discovery-policy enforcement depend on the current host. Existing explicit-invocation metadata is retained in its adapter. Do not assume another host interprets that metadata or guarantees identical automatic selection. Use only exposed tools. If a required capability is absent, report the missing proof and continue independent work. Never present sequential self-review as independent review.
+Every adapter supports the same skill sources, role configuration, durable checkpoints, verification requirements, and authorization boundaries. Native delegation, persistent tasks, history, scheduling, managed worktrees, and discovery-policy enforcement depend on the current host. Existing explicit-invocation metadata is retained in its adapter. Do not assume another host interprets that metadata or guarantees identical automatic selection. If a required capability is absent, report the missing proof and continue independent work. Never present sequential self-review as independent review.
+
+When a step needs a native feature, check the current agent's tools and mode. Inspect the relevant schema for supported inputs, permissions, and results. A user command requires the user to invoke it. Use an optional integration only when connected and authorized. If no tool fits, follow the adapter's fallback. Report only what the result confirms.
 
 Provider-specific tool names, installation paths, metadata, and review integrations belong under the provider's folder. Discovery files may link back here when the host requires a conventional location. Shared skills express desired behavior and link this index rather than naming a service. New providers extend adapters and installation data, not copies of skills.
 

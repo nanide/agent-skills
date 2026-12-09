@@ -24,6 +24,7 @@ Remaining triggers:
 
 - For an unfamiliar subsystem or unresolved architecture question, use [how](../how/SKILL.md). Reuse current evidence when it already explains the affected behavior.
 - About to ask a user-input question on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle. Under a full-autonomy grant, decide a call the grant covers, act on it, and report it, with no reply word and no offer. Under the grant, for a call only the operator can make, apply a default, report it with a full explanation, and say in plain words what the operator could tell you to do instead. The operator answers in their own words. Never give a shorthand token to type back. Actions outside the authorization scope still need the operator. Never apply a default as approval for such actions.
+- If a decision still needs the user, follow [Ask once](#ask-once).
 - When reading or editing a TypeScript `.ts` or `.tsx` file, follow [TypeScript best practices](../typescript-best-practices/SKILL.md).
 - Any code → name the data shape first, and choose its organizing structure per **principle-model-the-domain**.
 - For a consequential design choice with viable alternatives, use [architect](../architect/SKILL.md) before implementing. A mechanical edit or established pattern needs no design fan-out.
@@ -42,6 +43,12 @@ Remaining triggers:
 - Bugbot or the agentic security review commented → skeptical posture. They catch real bugs and also file non-issues and nitpicks, so assess each on its merits and dismiss noise with a concrete reason instead of churning code. Triage fix / dismiss / ask per `references/bugbot-triage.md`.
 - Broken skill mid-task → report the concrete limitation and continue independent authorized work. Modify the skill only within the requested scope.
 - Long, autonomous, or multi-phase work, or any task the user steps away from to review later ("going to bed", "trust it when i'm back", "continue until X") → a decision trail via the [show-me-your-work](../show-me-your-work/SKILL.md) skill. Commit it when stakes need an auditable record. Keep it local otherwise.
+
+## Ask once
+
+Ask only for choices the requested work requires and the request or evidence leaves open. Keep permission requests in the host's approval flow. For an unresolved preference, check the active [provider adapter](../../providers/README.md#capability-contract). Use its question tool only if it supports the choices and lets the user answer in their own words when needed. Otherwise ask one direct question in chat. If you recommend an option, still ask the user to choose.
+
+While an asynchronous question is pending, continue independent reads. Wait for an explicit answer before dependent work. A suggestion, preselection, dismissal or timeout grants no permission. Apply a late reply to the pending decision without asking again.
 
 ## Work on a PR
 

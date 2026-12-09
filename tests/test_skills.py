@@ -18,6 +18,9 @@ SPEC.loader.exec_module(cli)
 
 
 class CatalogTests(unittest.TestCase):
+    def test_provider_links_and_anchors_resolve(self):
+        self.assertEqual(cli.markdown_links(SOURCE / "providers"), [])
+
     def test_catalog_tables_cover_all_public_skills(self):
         from markdown_it import MarkdownIt
 
@@ -33,6 +36,64 @@ class CatalogTests(unittest.TestCase):
 
         names = json.loads((SOURCE / "skill-names.json").read_text()).values()
         self.assertCountEqual(entries, [SOURCE / "skills" / name / "SKILL.md" for name in names])
+
+
+class ProgressScenarioTests(unittest.TestCase):
+    def test_activation_requires_a_saved_status_before_progress(self):
+        cases = json.loads((SOURCE / "tests/fixtures/track.json").read_text())["cases"]
+        with tempfile.TemporaryDirectory() as folder:
+            capture = Path(folder) / "capture.json"
+            for name in ("empty-list", "no-list"):
+                with self.subTest(case=name):
+                    observed = cases[name]["expected"]
+                    self.assertEqual(observed["events"][:3], ["save", "activate", "save"])
+                    del observed["events"][2]
+                    capture.write_text(json.dumps(observed))
+                    command = [sys.executable, SOURCE / "tests/check_interaction.py", "track", name, capture]
+                    result = subprocess.run(command, capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertIn("+++ observed", result.stderr)
+
+    def test_pickup_preserves_unrelated_rows_and_reuses_the_goal(self):
+        with tempfile.TemporaryDirectory() as folder:
+            capture = Path(folder) / "capture.json"
+            command = [sys.executable, SOURCE / "tests/check_interaction.py", "track", "stale-list", capture]
+            for extra, unrelated, status in (
+                ([], "done", 0),
+                (["activate"], "done", 1),
+                (["create 4"], "done", 1),
+                (["update 2"], "done", 1),
+                ([], "current", 1),
+            ):
+                with self.subTest(extra=extra, unrelated=unrelated):
+                    capture.write_text(json.dumps({
+                        "events": ["update 1", "update 2", *extra],
+                        "list": {"1": ["Scope", "done"], "2": ["Rollout", "current"], "3": ["Rollout", unrelated]},
+                        "checkpoint": {"rows": ["Scope done", "Rollout open"], "next": "Rollout"},
+                        "tracking": "active",
+                    }))
+                    result = subprocess.run(command, capture_output=True, text=True)
+                    self.assertEqual(result.returncode, status, result.stderr)
+                    if status:
+                        self.assertIn("+++ observed", result.stderr)
+
+    def test_progress_scenarios_limit_activation_and_writes(self):
+        cases = json.loads((SOURCE / "tests/fixtures/track.json").read_text())["cases"]
+        self.assertEqual(cases["plain-plan"]["expected"]["events"], ["chat"])
+        self.assertEqual(cases["ambiguous-list"]["expected"]["events"], ["chat"])
+        self.assertEqual(cases["no-lifecycle"]["expected"]["tracking"], "local")
+        self.assertEqual(cases["failed-display"]["expected"]["events"],
+                         ["save", "failed update 2", "chat", "save", "update 2"])
+        for name, case in cases.items():
+            with self.subTest(case=name):
+                expected = case["expected"]
+                events = expected["events"]
+                self.assertEqual(events.count("activate"), int(name in {"empty-list", "no-list"}))
+                self.assertNotIn("schedule", events)
+                self.assertNotIn("implement", events)
+                if name in {"empty-list", "stale-list", "no-lifecycle"}:
+                    current = [title for title, state in expected["list"].values() if state == "current"]
+                    self.assertEqual(current, [expected["checkpoint"]["next"]])
 
 
 class PlanTemplateTests(unittest.TestCase):
@@ -313,11 +374,18 @@ class InstallerTests(unittest.TestCase):
     def test_provider_rules_must_live_outside_shared_instructions(self):
         path = self.root / "skills/mode/SKILL.md"
         original = path.read_text()
-        path.write_text(original + "Use Codex collaboration tools.\n")
-        self.assertIn("provider-specific instructions", self.command("validate", success=False).stderr)
-        path.write_text(original)
-        adapter = self.root / "providers/codex/runtime.md"
-        adapter.write_text("Use Codex collaboration tools.\n")
+        for provider, terms in {
+            "codex": ("Codex", "request_user_input_async", "open_in_codex", "mcp__codex_app__create_attachment"),
+            "claude": ("AskUserQuestion", "TaskUpdate", "TodoWrite"),
+            "cursor": ("Cursor",),
+        }.items():
+            for term in terms:
+                with self.subTest(term=term):
+                    path.write_text(original + f"Use `{term}`.\n")
+                    self.assertIn("provider-specific instructions", self.command("validate", success=False).stderr)
+            adapter = self.root / "providers" / provider / "runtime.md"
+            adapter.write_text("Use " + ", ".join(terms) + ".\n")
+        path.write_text(original + "Read the [adapter](../../providers/codex/runtime.md).\n")
         self.command("validate")
 
     def test_install_is_repeatable_and_uninstall_preserves_unrelated_skill(self):
@@ -836,6 +904,7 @@ class InstallerTests(unittest.TestCase):
         shutil.copytree(SOURCE / "skills", self.root / "skills", symlinks=True)
         shutil.copytree(SOURCE / "providers", self.root / "providers", dirs_exist_ok=True, ignore=shutil.ignore_patterns("config.local.json"))
         shutil.copytree(SOURCE / "docs", self.root / "docs")
+        shutil.copytree(SOURCE / "tests/fixtures", self.root / "tests/fixtures")
         shutil.copytree(SOURCE / "prompts", self.root / "prompts")
         shutil.copy2(SOURCE / "README.md", self.root / "README.md")
         shutil.copy2(SOURCE / "LICENSE", self.root / "LICENSE")
@@ -975,6 +1044,46 @@ class InstallerTests(unittest.TestCase):
                 self.write_json(path, {**adapter, "skill_name_prefix": prefix})
                 self.assertIn("skill_name_prefix", self.command("install", "--provider", "claude", success=False).stderr)
                 self.assertFalse((self.home / ".claude").exists())
+
+
+class QuestionScenarioTests(unittest.TestCase):
+    def setUp(self):
+        self.suite = json.loads((SOURCE / "tests/fixtures/ask.json").read_text())
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / "config.local.json"
+
+    def test_setup_scenarios_use_valid_configurations(self):
+        for name, case in self.suite["cases"].items():
+            if "config" not in case["expected"]:
+                continue
+            with self.subTest(case=name):
+                self.path.write_text(json.dumps(case["expected"]["config"]))
+                saved = cli.config(self.path)
+                if "write" not in case["expected"]["events"]:
+                    self.assertEqual(saved, self.suite["initial"])
+                    continue
+                choice = saved["roles"]["interrogate reviewers"]
+                efforts = self.suite["inventory"][choice["model"]]
+                if "reasoning_effort" in choice:
+                    self.assertIn(choice["reasoning_effort"], efforts)
+
+    def test_capture_checker_detects_duplicate_questions_and_unexpected_writes(self):
+        capture = self.path.with_name("capture.json")
+        command = [sys.executable, SOURCE / "tests/check_interaction.py", "ask", "cancel", capture]
+        initial = self.suite["initial"]
+        for events, config, status in (
+            (["picker", "dismissal"], initial, 0),
+            (["picker", "dismissal", "chat"], initial, 1),
+            (["picker", "write", "dismissal"], initial, 1),
+            (["picker", "dismissal"], {**initial, "roles": {}}, 1),
+        ):
+            with self.subTest(events=events, config=config):
+                capture.write_text(json.dumps({"config": config, "events": events}))
+                result = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(result.returncode, status, result.stderr)
+                if status:
+                    self.assertIn("+++ observed", result.stderr)
 
 
 if __name__ == "__main__":

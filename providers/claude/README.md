@@ -8,11 +8,17 @@ See [autocomplete entry points](../README.md#autocomplete-entry-points) for the 
 
 ## Tools
 
+In interactive sessions, use `AskUserQuestion` for choices it can express. Finish independent reads before a blocking call. If a timeout submits a selection while the user is away, keep the decision open. Use chat for open narratives or when the tool is unavailable.
+
+To trace a symbol, use code navigation when a language server is available. Read the returned definition to verify the match. If navigation is unavailable or finds no definition, search the checkout and inspect the source.
+
 Use the available subagent tool and its current schema. Shared prompt templates do not register custom agents. Pass the selected skill's real path and required context explicitly. Use only supported model and effort settings. See the official [subagent documentation](https://code.claude.com/docs/en/sub-agents) and the [shared delegation policy](../../skills/mode/references/delegation.md).
 
 For a fresh assignment, select a non-fork subagent. A fork inherits the parent conversation. For a continuation, use the existing agent ID when the active tool supports it. Report any inherited history or uncertainty about what the agent received.
 
-Use native task lists when available and a durable checkpoint for resumable work. A task list is not a native Goal or scheduler. If persistent execution is unavailable, continue within the active session and leave the next action in the checkpoint. Future runs need an explicit request and an available scheduling facility.
+Follow [Progress display](../../skills/mode/references/execution-state.md#progress-display) using one checklist family. When authorized, inspect tasks with `TaskList` and `TaskGet` before using `TaskCreate` or `TaskUpdate`. Use `TodoWrite` as an alternative when available and safe. Avoid `EnterPlanMode` and `ExitPlanMode` solely to display progress.
+
+The user's `/goal` command starts session-scoped evaluation. If already active, provide completion evidence in chat for the evaluator. Without verified lifecycle controls or an active evaluator, explain the command and track locally in the current session. Future runs require an explicit request and an available scheduler.
 
 Use native worktree isolation when exposed, otherwise Git with an explicit base and ownership record. Preserve dirty work and required processes before cleanup. Read only history supplied by the user or exposed through authorized tools. Do not infer complete transcripts from summaries.
 
