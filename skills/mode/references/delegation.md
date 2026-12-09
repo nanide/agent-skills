@@ -6,6 +6,12 @@ Resolve a named role from `roles`, then `default_model`, then `inherit-parent`. 
 
 Use supported delegation tools within the host's concurrency and depth limits. Do not create user-visible chats as substitutes for subagents.
 
+## Route a lookup
+
+If the question belongs to another agent’s existing assignment, ask that owner. Read a known location directly for a small answer. When one bounded read-only question requires following clues across sources and a cited answer will unblock a decision, use [lookup](../../lookup/SKILL.md). Use [how](../../how/SKILL.md) for an architectural walkthrough.
+
+If nesting is unavailable, the main chat can dispatch on a row owner's behalf. With all slots busy, queue a separable lookup or let the responsible row owner perform a bounded search within its assignment. When the host prohibits or lacks delegation, report the limitation and perform the authorized lookup directly. Follow the active Goal's queue rules for implementation rows.
+
 ## Write the assignment brief
 
 Give each delegate the objective, scope and ownership, allowed actions and operator constraints, relevant evidence paths, and completion check. Include the absolute path to the resolved mode skill and any required references. For nested assignments, narrow ownership to the child's slice and carry forward the applicable constraints and acceptance checks. A draft request remains a draft at every level. Route decisions outside the delegate's authority back to the parent.

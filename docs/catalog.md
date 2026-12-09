@@ -29,6 +29,7 @@ $mode use interrogate to review this pr.
 | [`in-your-own-words`](../skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. ask mode to use `in-your-own-words`. |
 | [`reframe`](../skills/reframe/SKILL.md) | you want technical terms for a problem and a rewritten description. Reframe uses observable signs to distinguish possible meanings and checks each term against a source. |
 | [`sharpen`](../skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt. it asks the executor to test choices an experiment can settle and leaves product preferences to you. doesn't do the task. ask mode to use `sharpen`. |
+| [`lookup`](../skills/lookup/SKILL.md) | one decision needs a cited answer from a bounded search across sources. |
 | [`how`](../skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
 | [`why`](../skills/why/SKILL.md) | you want the reason behind a decision. traces the introducing commit or PR and later revisions, then follows relevant leads when the record is thin or disputed. |
 | [`recall`](../skills/recall/SKILL.md) | you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |

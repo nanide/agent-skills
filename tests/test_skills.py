@@ -845,7 +845,7 @@ class InstallerTests(unittest.TestCase):
         self.assertIn("poteto-pr-description/SKILL.md", receipt["files"])
         self.assertIn("poteto-pr-description", receipt["sources"])
         self.assertNotIn("poteto-pr-description", mapping)
-        self.assertEqual(set(mapping), (historical - {"poteto-pr-description"}) | {"reframe"})
+        self.assertEqual(set(mapping), (historical - {"poteto-pr-description"}) | {"lookup", "reframe"})
         self.assertTrue(all(public == source for source, public in mapping.items() if source not in original_brands))
         self.assertEqual(set(mapping.values()), {skill.name for skill in cli.load_collection(SOURCE).skills})
         for name in cli.RETIRED_SKILLS:
