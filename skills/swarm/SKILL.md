@@ -8,7 +8,7 @@ description: "Fan out N parallel workers, drain them, and return one report. Use
 
 ## Start
 
-Use the available plan tool, or keep a concise checklist in chat, with one entry per phase before launching anything.
+Follow [Progress display](../mode/references/execution-state.md#progress-display) to list one entry per phase before launching anything.
 
 1. Frame
 2. Fan out

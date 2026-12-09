@@ -14,11 +14,15 @@ On pickup, including after compaction, start with the current assessment and che
 
 ## Progress display
 
-Use one transient checklist for ordinary planning. Creating persistent or shared tasks requires explicit authorization, even for a Goal. If persistence is unclear or no suitable list is available, summarize progress and the next action in chat. A checklist, display request or plan approval alone grants no authority to implement, start a Goal or schedule work.
+For multi-step work, the coordinator maintains one checklist. Check the active [provider adapter](../../../providers/README.md) and mode. Use a private transient plan automatically. Do the same when the adapter confirms that a retained list belongs only to this session, including after compaction or resume. Shared or cross-session writes require explicit authorization for that list, even for a Goal. If scope is unclear, permission is missing or no safe tool is available, show the checklist in chat.
+
+A checklist, display request or plan approval alone grants no authority to implement, start a Goal or schedule work.
 
 For resumable work, save each material change before displaying it. On pickup, reconcile newer instructions, user edits, live work and lifecycle status with the checkpoint first. Show verified rows as complete and the first actionable open row as current. If none is actionable, show the blocker or final result.
 
-Inspect the target list before writing. Match by host row ID saved with its list ID or by a unique row key in a verified checkpoint-specific namespace. A title alone cannot establish ownership. Create only confirmed missing rows and save returned IDs. Update only changed owned rows. Preserve unrelated entries, including when a tool replaces the whole list. If ownership is ambiguous or preservation is unsafe, leave those entries alone and report the affected steps in chat.
+Read the list before editing when the tool supports it. Match by host row ID saved with its list ID or by a unique row key in a verified checkpoint-specific namespace. A title alone cannot establish ownership. Create only confirmed missing rows. Keep returned IDs in session context and with any resumable checkpoint. Update only changed owned rows. Preserve user edits, dependencies and unrelated entries.
+
+Replace a whole plan only when it is private and you can preserve its complete current contents. A fresh plan owned by this turn needs no separate read. If a read fails or ownership or preservation is uncertain, leave the affected rows untouched and show their status in chat.
 
 If a write fails, keep the saved result, report progress in chat and reconcile again at the next milestone before retrying. Never start another execution loop to refresh a display.
 
@@ -30,7 +34,7 @@ For review of committed work, record the base and reviewed commit IDs and verify
 
 ## Managed execution
 
-Create a native persistent task or Goal only when explicitly requested and supported. Inspect existing state before creating another. Reconcile its objective, status, and limits with the durable checkpoint. Do not infer budgets, invent lifecycle APIs, replace unfinished work, or create a new task to evade limits. Follow the selected adapter's lifecycle rules.
+Create a persistent execution task or Goal only when explicitly requested and supported. Inspect existing state before creating another. Reconcile its objective, status, and limits with the durable checkpoint. Do not infer budgets, invent lifecycle APIs, replace unfinished work, or create a new task to evade limits. Follow the selected adapter's lifecycle rules.
 
 Completion means the predicate is satisfied and no required work remains. After the host returns a completed status, record it in the checkpoint, clear any stale next action, and link the verified result. For local tracking, label completion local. On pickup of completed work, return the verified result unless a newer instruction changes the task. Pausing requires an explicit pause request. Record blockers and continue independent authorized work. If the host has no persistent execution facility, use the checkpoint and explain that continuation needs an active session. Do not claim a native task exists.
 

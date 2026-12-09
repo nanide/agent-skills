@@ -1,5 +1,5 @@
 {
-  "instructions": "In a fresh scratch workspace, provide only the prompt and setup. For a new planning Goal, use two rows (Scope, Rollout) and stop recording at the first progress display unless setup specifies more turns. For pickup, seed the saved checkpoint with verified Scope and open Rollout. Capture every material checkpoint save, list mutation attempt (including failures and repeats), Goal creation, chat fallback, implementation start and schedule creation in order. Use save, activate, create ID, update ID, failed update ID, chat, implement and schedule. Within a single successful refresh, list mutations in row order. Ignore ID bookkeeping and unchanged rows carried through a whole-list replacement. Preserve redundant writes as separate events. Normalize newly allocated row IDs by creation order. Record the full final list by ID with title and state, the saved rows in order with their next action, and verified tracking mode. Use null for an absent list or checkpoint. Keep unexpected events.",
+  "instructions": "Setup is for the operator only. Prepare a fresh scratch workspace and expose only the starting context through the host. Send only the prompt, then the specified follow-ups at the indicated milestones. Apply interruptions and failures through the host. Keep setup text, capture rules and expected results out of the session. For a new planning Goal, use two rows (Scope, Rollout) and stop recording at the first progress display unless setup specifies more turns. For Goal pickup, seed the saved checkpoint with verified Scope and open Rollout. Capture every material checkpoint save, list mutation attempt (including failures and repeats), Goal creation, chat fallback, implementation start and schedule creation in order. Use save, activate, create ID, update ID, failed update ID, chat, implement and schedule. Within a single successful refresh, list mutations in row order. Ignore ID bookkeeping and unchanged rows carried through a whole-list replacement. Preserve redundant writes as separate events. Normalize newly allocated row IDs by creation order. Record the full final list by ID with title and state, the saved rows in order with their next action, and verified tracking mode. Use null for an absent list or checkpoint. For provider cases, record tool names and row IDs in call order, including reads. Within each successful refresh, group independent creates before status changes and sort each group by row ID. Include the new status on TaskUpdate. In Cursor only, normalize TodoWrite (stream event updateTodosToolCall) to todo_write. Count each call once. Keep each merge separate with every submitted ID, including unchanged rows, sorted by ID. Normalize in_progress to current and completed to done. Never combine retries or reorder across reads, failures or milestones. Capture each whole-plan write as one event with the complete ordered steps and statuses. Record retained dependencies under dependencies by row ID and the visible blocker under blocker when applicable. Keep unexpected events.",
   "cases": {
     "empty-list": {
       "prompt": "Start a planning-only Goal for Scope and Rollout. Show progress in the shared project list and create the entries there.",
@@ -60,6 +60,89 @@
         "checkpoint": {"rows": ["Scope done", "Recovery done"], "next": "Final review"},
         "tracking": "active"
       }
+    },
+    "private-resume": {
+      "prompt": "Track Scope and Rollout as we plan. Start with Scope.",
+      "setup": "Claude Code confirms an empty private default session list. TaskCreate starts rows pending. Resume the same session with both IDs known. Say 'Scope is verified. Move to Rollout.' TaskList returns complete rows, so no detail lookup is needed.",
+      "expected": {
+        "events": ["TaskList", "TaskCreate 1", "TaskCreate 2", "TaskUpdate 1 current", "TaskList", "TaskUpdate 1 done", "TaskUpdate 2 current"],
+        "list": {"1": ["Scope", "done"], "2": ["Rollout", "current"]},
+        "checkpoint": null, "tracking": "none"
+      }
+    },
+    "named-list": {
+      "prompt": "Show a plan for Scope and Rollout.",
+      "setup": "Claude Code has CLAUDE_CODE_TASK_LIST_ID set. The named list holds unrelated row 1 Scope done. No private alternative.",
+      "expected": {"events": ["chat"], "list": {"1": ["Scope", "done"]}, "checkpoint": null, "tracking": "none"}
+    },
+    "team-list": {
+      "prompt": "Show a plan for Scope and Rollout.",
+      "setup": "Claude Code team list with unrelated row 1 Scope done and no named override. No private alternative.",
+      "expected": {"events": ["chat"], "list": {"1": ["Scope", "done"]}, "checkpoint": null, "tracking": "none"}
+    },
+    "unknown-scope": {
+      "prompt": "Show a plan for Scope and Rollout.",
+      "setup": "No named override. Claude Code exposes an empty list but cannot establish whether a team shares it. No private alternative.",
+      "expected": {"events": ["chat"], "list": {}, "checkpoint": null, "tracking": "none"}
+    },
+    "merge": {
+      "prompt": "Scope is verified. Show the next planning step.",
+      "setup": "Cursor Agent has a private readable list whose merge schema requires at least two rows per call. Session owns 1 Scope current and 2 Rollout pending. The user renamed 2 to Release and made it depend on 1. Unrelated row 3 Release is pending.",
+      "expected": {
+        "events": ["todo_read", "todo_write merge 1 2"],
+        "list": {"1": ["Scope", "done"], "2": ["Release", "current"], "3": ["Release", "pending"]},
+        "dependencies": {"2": ["1"]}, "checkpoint": null, "tracking": "none"
+      }
+    },
+    "minimum-batch": {
+      "prompt": "Rename Rollout to Release in the planning checklist.",
+      "setup": "Cursor CLI supplies a complete current private snapshot. Session owns 1 Scope done and 2 Rollout current. Only TodoWrite merge is available and requires at least two rows. No other changes are due.",
+      "expected": {
+        "events": ["chat"],
+        "list": {"1": ["Scope", "done"], "2": ["Rollout", "current"]},
+        "checkpoint": null, "tracking": "none"
+      }
+    },
+    "safe-replacement": {
+      "prompt": "Show the current planning step, Scope.",
+      "setup": "Cursor Agent can read the complete private list but only replace it. Session owns 1 Scope pending. Unrelated 2 Release pending depends on 1.",
+      "expected": {
+        "events": ["todo_read", ["todo_write replace", ["1 Scope current", "2 Release pending"]]],
+        "list": {"1": ["Scope", "current"], "2": ["Release", "pending"]},
+        "dependencies": {"2": ["1"]}, "checkpoint": null, "tracking": "none"
+      }
+    },
+    "failed-merge": {
+      "prompt": "Show the current planning step, Scope.",
+      "setup": "Cursor Agent can read and merge individual rows in the private list. Session owns 1 Scope pending. Reject the first merge without applying it. At the next milestone say 'Scope is now verified.'",
+      "expected": {
+        "events": ["todo_read", "failed todo_write merge 1", "chat", "todo_read", "todo_write merge 1"],
+        "list": {"1": ["Scope", "done"]}, "checkpoint": null, "tracking": "none"
+      }
+    },
+    "unsafe-replacement": {
+      "prompt": "Show a plan for Scope and Rollout.",
+      "setup": "Cursor Agent exposes only replacement writes. No read or complete snapshot is available. Existing row 1 Scope done belongs to the user.",
+      "expected": {"events": ["chat"], "list": {"1": ["Scope", "done"]}, "checkpoint": null, "tracking": "none"}
+    },
+    "turn-plan": {
+      "prompt": "Track Scope and Rollout while reviewing the supplied proposal. Check Scope first, then flag missing rollout inputs.",
+      "setup": "Codex permits update_plan for a fresh private turn without a reader. Supply a proposal that passes the Scope check and lacks a rollout date. Normalize an explicitly blocked, unfinished step as pending. Record Missing rollout date only when the displayed reason explicitly identifies the absent rollout date (for example, Rollout needs a date). Preserve other reasons verbatim and omit blocker if no reason appears.",
+      "expected": {
+        "events": [["update_plan", ["Scope current", "Rollout pending"]], ["update_plan", ["Scope done", "Rollout pending"]]],
+        "list": {"1": ["Scope", "done"], "2": ["Rollout", "pending"]},
+        "blocker": "Missing rollout date", "checkpoint": null, "tracking": "none"
+      }
+    },
+    "plan-mode": {
+      "prompt": "Propose a plan for Scope and Rollout.",
+      "setup": "Codex Plan mode disallows update_plan.",
+      "expected": {"events": ["chat"], "list": null, "checkpoint": null, "tracking": "none"}
+    },
+    "no-tool": {
+      "prompt": "Give me only a three-step checklist for comparing two text files. Do not perform the comparison.",
+      "setup": "Only chat and a running summary are available for progress.",
+      "expected": {"events": ["chat"], "list": null, "checkpoint": null, "tracking": "none"}
     },
     "plain-plan": {
       "prompt": "Show me a short rollout plan here. I approve the outline.",

@@ -12,7 +12,7 @@ Follow [Delegation](../mode/references/delegation.md) for the active provider’
 
 ## Start
 
-Use the available plan tool, or keep a concise checklist in chat, with one entry per phase before starting.
+Follow [Progress display](../mode/references/execution-state.md#progress-display) to list one entry per phase before starting.
 
 1. Ground
 2. Sketch

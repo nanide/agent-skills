@@ -6,7 +6,9 @@ Use the current tool schemas as the authority. Discover available tools before c
 
 The shared execution-state reference owns checkpoint contents and storage. A native Goal tracks execution status and budget. It does not replace that checkpoint or the orchestration ledger.
 
-Use an exposed plan tool for the [working checklist](../../skills/mode/references/execution-state.md#progress-display). Running summaries provide headings and file panels show documents. If these are the only display tools, summarize the current step in chat. Check Goal availability independently.
+For the [working checklist](../../skills/mode/references/execution-state.md#progress-display), use `update_plan` when the active mode permits it. A fresh private plan owned by this turn needs no separate read. Send the full `plan` array of `step` and `status` pairs at each milestone, including unchanged steps. Mark verified steps `completed`, at most one actionable step `in_progress` and the rest `pending`. Leave blocked steps pending and name the blocker in `explanation` or chat.
+
+In Plan mode, or if the tool is unavailable or plan ownership is unclear, show the checklist in chat. Keep the current mode. Running summaries provide headings and file panels show documents. Check Goal availability independently.
 
 Verify the saved file and include its link in chat even when a panel is available. To display it, use `open_in_codex` if exposed. Report `queued` as pending. Claim the file opened only after confirmation. If the request fails or panels are unavailable, use the link alone.
 

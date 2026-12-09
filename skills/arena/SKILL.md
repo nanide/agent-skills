@@ -6,7 +6,7 @@ description: "Spawn N parallel candidates at the same task, pick a base, graft t
 
 # Arena
 
-Use the available plan tool, or a concise checklist in chat, for Frame, Fan out, Cross-judge, Pick, Graft, and Verify before launching anything.
+Follow [Progress display](../mode/references/execution-state.md#progress-display) to list Frame, Fan out, Cross-judge, Pick, Graft, and Verify before launching anything.
 
 ## Phase A: Frame
 

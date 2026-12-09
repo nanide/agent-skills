@@ -248,7 +248,9 @@ def provider_boundaries(root: Path):
     errors = []
     provider_terms = re.compile(
         r"\b(?:codex|claude|openai|anthropic)\b|\.cursor\b"
-        r"|\b(?:request_user_input(?:_async)?|AskUserQuestion|TodoWrite|TaskCreate|TaskUpdate)\b"
+        r"|\b(?:request_user_input(?:_async)?|AskUserQuestion|EnterPlanMode|ExitPlanMode)\b"
+        r"|\b(?:TaskList|TaskGet|TaskCreate|TaskUpdate|CLAUDE_CODE_TASK_LIST_ID)\b"
+        r"|\b(?:TodoWrite|todo_read|todo_write|updateTodosToolCall|update_plan)\b"
         r"|\b(?:mcp__codex_app__)?(?:list_attachments|create_attachment|open_in_codex)\b",
         re.IGNORECASE,
     )

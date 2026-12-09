@@ -14,7 +14,11 @@ For a fresh assignment, select a non-fork subagent. A fork inherits the parent c
 
 For a background command, save the returned task ID with the command and owner. Use `Monitor` when exposed for wakeups and `TaskStop` when exposed to stop the matched task ID. Use the active schema to read the command's final status. A monitor event prompts a status check. If these tools are missing, use the available command session tools and record any exit you cannot verify. Follow [Processes and PRs](../../skills/mode/references/execution-state.md#processes-and-prs).
 
-Follow [Progress display](../../skills/mode/references/execution-state.md#progress-display) using one checklist family. When authorized, inspect tasks with `TaskList` and `TaskGet` before using `TaskCreate` or `TaskUpdate`. Use `TodoWrite` as an alternative when available and safe. Avoid `EnterPlanMode` and `ExitPlanMode` solely to display progress.
+Follow [Progress display](../../skills/mode/references/execution-state.md#progress-display). Use the [default session list](https://code.claude.com/docs/en/interactive-mode#task-list) without asking when the host or launch context confirms a solo session with no `CLAUDE_CODE_TASK_LIST_ID` override. A named list or an [agent team’s list](https://code.claude.com/docs/en/agent-teams) requires explicit authorization for that list. An unset override alone cannot rule out a team. Check scope before reading the list, including after compaction or resume. If scope is unclear or authorization is missing, use chat without reading or writing that list. Leave settings unchanged.
+
+For a confirmed private or explicitly authorized list, call `TaskList` when available before starting work. Use `TaskGet` for details as needed. Match saved IDs against the same list before making changes. Never infer ownership from titles. Use `TaskCreate` for missing rows. New rows start as `pending`, so use `TaskUpdate` on the returned ID to mark the current step `in_progress` before doing it and `completed` after verification.
+
+Use `TodoWrite` instead only for a private checklist whose full contents you can preserve. If neither tool family is safe and available, use chat. Avoid `EnterPlanMode` and `ExitPlanMode` solely to display progress.
 
 The user's `/goal` command starts session-scoped evaluation. If already active, provide completion evidence in chat for the evaluator. Without verified lifecycle controls or an active evaluator, explain the command and track locally in the current session. Future runs require an explicit request and an available scheduler.
 

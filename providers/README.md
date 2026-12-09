@@ -28,6 +28,8 @@ Every adapter uses the same skill sources, role configuration, durable checkpoin
 
 When a step needs a native feature, check the current agent's tools and mode. Inspect the relevant schema for supported inputs, permissions, and results. A user command requires the user to invoke it. Use an optional integration only when connected and authorized. If no tool fits, follow the adapter's fallback. Report only what the result confirms.
 
+For a working checklist, follow [Progress display](../skills/mode/references/execution-state.md#progress-display). Use the active adapter to determine who can access the list and whether edits merge or replace rows.
+
 Provider-specific tool names and review integrations belong under the provider's folder. Keep discovery metadata where the host expects it. Shared skills define the workflow and link here when they need host tools. Add new providers through adapters and plugin metadata.
 
 Each provider has a native plugin manifest and a marketplace catalog. Codex and Claude Code list the five canonical commands. Cursor registers the five prefixed aliases under `skills/aliases/` as skills. Its picker can omit plugin commands even when the plugin loader reports them. Mode reads helpers by relative path.

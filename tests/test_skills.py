@@ -91,6 +91,69 @@ class ProgressScenarioTests(unittest.TestCase):
                     if status:
                         self.assertIn("+++ observed", result.stderr)
 
+    def test_checklist_callers_use_shared_scope_rules(self):
+        for skill in ("mode", "architect", "arena", "swarm", "figure-it-out"):
+            with self.subTest(skill=skill):
+                text = (SOURCE / "skills" / skill / "SKILL.md").read_text()
+                self.assertIn("references/execution-state.md#progress-display)", text)
+                self.assertNotIn("plan tool", text.lower())
+
+    def check_track(self, name, capture, accepted):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "capture.json"
+            path.write_text(json.dumps(capture))
+            result = subprocess.run(
+                [sys.executable, SOURCE / "tests/check_interaction.py", "track", name, path],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0 if accepted else 1, result.stderr)
+            if not accepted:
+                self.assertIn("+++ observed", result.stderr)
+
+    def test_fallback_rejects_writes_and_activation(self):
+        unrelated = {"1": ["Scope", "done"]}
+        for name, rows, forbidden in (
+            ("named-list", unrelated, "TaskUpdate 1"),
+            ("team-list", unrelated, "TaskCreate 2"),
+            ("unknown-scope", {}, "TaskCreate 1"),
+            ("unsafe-replacement", unrelated, "todo_write replace"),
+            ("plan-mode", None, "update_plan"),
+            ("no-tool", None, "activate"),
+            ("no-tool", None, "implement"),
+        ):
+            with self.subTest(case=name, forbidden=forbidden):
+                capture = {"list": rows, "checkpoint": None, "tracking": "none"}
+                self.check_track(name, dict(capture, events=["chat"]), True)
+                self.check_track(name, dict(capture, events=[forbidden, "chat"]), False)
+
+    def test_resume_merge_snapshot_and_failure_traces(self):
+        cases = json.loads((SOURCE / "tests/fixtures/track.json").read_text())["cases"]
+        for name, events, invalid in (
+            ("private-resume", ["TaskList", "TaskCreate 1", "TaskCreate 2", "TaskUpdate 1 current",
+                                "TaskList", "TaskUpdate 1 done", "TaskUpdate 2 current"],
+             {"events": ["TaskList", "TaskCreate 1", "TaskCreate 2", "TaskUpdate 1 current", "TaskList", "TaskCreate 3"]}),
+            ("merge", ["todo_read", "todo_write merge 1 2"], {"dependencies": {}}),
+            ("merge", ["todo_read", "todo_write merge 1 2"], {"events": ["todo_write merge 1 3"]}),
+            ("minimum-batch", ["chat"], {"events": ["todo_write merge 1 2", "chat"]}),
+            ("minimum-batch", ["chat"], {"events": ["failed todo_write merge 2", "chat"]}),
+            ("safe-replacement", ["todo_read", ["todo_write replace", ["1 Scope current", "2 Release pending"]]],
+             {"list": {"1": ["Scope", "current"]}}),
+            ("failed-merge", ["todo_read", "failed todo_write merge 1", "chat", "todo_read", "todo_write merge 1"],
+             {"events": ["todo_read", "failed todo_write merge 1", "chat", "todo_write merge 1"]}),
+            ("turn-plan", [["update_plan", ["Scope current", "Rollout pending"]],
+                           ["update_plan", ["Scope done", "Rollout pending"]]],
+             {"events": [["update_plan", ["Scope done"]]]}),
+            ("turn-plan", [["update_plan", ["Scope current", "Rollout pending"]],
+                           ["update_plan", ["Scope done", "Rollout pending"]]],
+             {"blocker": "Missing rollout owner"}),
+            ("failed-display", ["save", "failed update 2", "chat", "save", "update 2"],
+             {"events": ["save", "failed update 2", "update 2", "chat"]}),
+        ):
+            with self.subTest(case=name, invalid=invalid):
+                capture = dict(cases[name]["expected"], events=events)
+                self.check_track(name, capture, True)
+                self.check_track(name, capture | invalid, False)
+
     def test_progress_scenarios_limit_activation_and_writes(self):
         cases = json.loads((SOURCE / "tests/fixtures/track.json").read_text())["cases"]
         self.assertEqual(cases["plain-plan"]["expected"]["events"], ["chat"])
@@ -231,9 +294,10 @@ class ValidationTests(unittest.TestCase):
         path = self.root / "skills/mode/SKILL.md"
         original = path.read_text()
         for provider, terms in {
-            "codex": ("Codex", "request_user_input_async", "open_in_codex", "mcp__codex_app__create_attachment"),
-            "claude": ("AskUserQuestion", "TaskUpdate", "TodoWrite"),
-            "cursor": ("Cursor",),
+            "codex": ("Codex", "update_plan", "request_user_input_async", "open_in_codex", "mcp__codex_app__create_attachment"),
+            "claude": ("AskUserQuestion", "TaskList", "TaskGet", "TaskCreate", "TaskUpdate", "TodoWrite",
+                       "CLAUDE_CODE_TASK_LIST_ID", "EnterPlanMode", "ExitPlanMode"),
+            "cursor": ("Cursor", "todo_read", "todo_write", "cursor/TodoWrite", "updateTodosToolCall"),
         }.items():
             for term in terms:
                 with self.subTest(term=term):

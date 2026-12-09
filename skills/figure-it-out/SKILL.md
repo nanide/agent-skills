@@ -12,7 +12,7 @@ When no playbook fits or the available playbooks leave a consequential workflow 
 
 ## Start
 
-Follow [Execution state](../mode/references/execution-state.md). Use an available plan tool for the working checklist, or a concise checklist in chat. Save a durable plan and checkpoint for long or resumable work; do not assume a checklist tool persists them. Create a native Goal only on explicit request. Start with reading the Principles section of mode, then add the phases below.
+Follow [Execution state](../mode/references/execution-state.md). Use [Progress display](../mode/references/execution-state.md#progress-display) for the working checklist. Save a durable plan and checkpoint for long or resumable work; do not assume a checklist tool persists them. Create a native Goal only on explicit request. Start with reading the Principles section of mode, then add the phases below.
 
 ## Phase A: Frame
 
