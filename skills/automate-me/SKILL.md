@@ -9,8 +9,6 @@ A guided flow for turning the user's working conventions into a skill agents wil
 
 This workflow combines the inline mining pass in step 1, [Authoring a skill](../mode/playbooks/authoring-a-skill.md), and the bundled [unslop](../unslop/SKILL.md) skill.
 
-Follow [Delegation](../mode/references/delegation.md) for the active provider’s role configuration.
-
 ## Flow
 
 ### 0. Check for an existing skill
@@ -20,13 +18,13 @@ Look for a matching mode in the active host’s configured personal skill direct
 Update mode changes the rest of the flow:
 - Step 1 uses history since the last edit when that date is known. Use Git history only for tracked skills; otherwise report the available time boundary.
 - Step 2 asks what's changed or missing, not what to capture from zero.
-- Step 4 edits the existing file in place. Preserve sections the user hasn't contradicted. Revise ones with new evidence. Add new sections only for genuinely new rules.
+- Step 4 edits the existing file in place if it has a durable destination. Preserve sections the user hasn't contradicted. Revise ones with new evidence.
 
 ### 1. Mine their history
 
 Use the current conversation and available list/read chat tools. Limit retrieval to the requested project, topic, and time window. Do not scan unrelated private chats or guess transcript paths. When only summaries are available, label that evidence limit.
 
-For a broad history request, delegate separate time or topic slices to read-only subagents using the current spawn tool. Give each the exact allowed chat IDs or scope. Inherit the parent model unless the effective configuration has a supported explicit role override. Workers return patterns and evidence references without messaging the source chats. Default signals worth hunting:
+When a broad history request calls for separate time or topic slices, use read-only subagents under [Delegation](../mode/references/delegation.md). Give each the exact allowed chat IDs or scope. Workers return patterns and evidence references without messaging the source chats. Look for these signals.
 
 - Response preferences (length, tone, format, "dumb it down" corrections)
 - Delegation habits (subagents, models, specialized workflows, parallelism)
@@ -58,13 +56,13 @@ The [mode](../mode/SKILL.md) skill shows the shape. Read it for granularity. Don
 
 ### 4. Draft the skill
 
-Follow [Authoring a skill](../mode/playbooks/authoring-a-skill.md) to author the skill. Placement:
+Follow [Authoring a skill](../mode/playbooks/authoring-a-skill.md) to author the skill.
 
-- Path: preserve an existing mode skill’s category. For a new personal mode, use the active provider’s personal skill directory. Use a repository location when requested, following its conventions.
+- Preserve the category of an existing personal mode. Use the active provider's personal skill directory for a new personal mode or the repository's skill directory when requested. Resolve the destination before writing. If an existing source lives in a plugin cache or in a Nanide checkout used only for authoring, read it as input and choose a durable destination outside both.
 - Handle: the user's first name or chosen identifier.
 - Frontmatter `description`: trigger on their name + `$<handle>-mode` + "work in their style", not on generic keywords like "write code" or "review PR".
 - Frontmatter formatting: follow the bundled authoring playbook. Keep `description` as one YAML scalar. Quote it or use `description: >-` with indented continuation lines when punctuation or wrapping requires it.
-- Preserve existing invocation policy. For a new skill, use the host’s normal discovery behavior unless the user requests explicit-only invocation. Keep provider-specific metadata in that provider’s adapter and use its supported format.
+- Preserve existing invocation policy. For a new skill, use the host's normal discovery behavior unless the user requests explicit-only invocation. If the skill needs discovery metadata, check the [host adapter](../../providers/README.md) for the format and save it with the generated skill at the path the host expects.
 
 ### 5. Iterate on prose
 
@@ -80,7 +78,7 @@ Validate the saved skill and its local links with the checks in the bundled auth
 
 - **Don't overfit to one conversation.** A preference stated once and contradicted another time is noise. Require multiple instances before codifying it.
 - **Don't be clever.** Restating other skills' contents, inventing metaphors, or writing "poetic" prose for an agent reader is cost without benefit. Keep it operational.
-- **Keep dependencies within Nanide skills.** Link bundled guidance by its verified path. Encode the user's specific conventions directly when no bundled guidance covers them. Do not require another installed skill. Honor applicable repository instructions and runbooks.
+- **Keep the result portable.** Write the user's conventions directly in the saved skill. Link to files maintained alongside the skill or in its project. Honor applicable repository instructions and runbooks.
 - **Keep sections minimal.** Only add a section if the user has a specific, non-default rule there. "Communicate clearly" is not a section. "Short paragraphs. Tables when comparing options. Bullets only when items are genuinely parallel." is.
 - **Name conventions generic.** Use "the user" or "the human" in imperatives, not the author's first name.
 - **Don't force symmetry.** If a user has no process rules worth writing down, skip the Process section entirely.

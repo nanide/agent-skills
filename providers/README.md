@@ -8,24 +8,26 @@ The Nanide plugin bundles shared workflows in `skills/` and role defaults in [ag
 | Cursor | [Cursor](cursor/README.md) | `~/.cursor/skills` |
 | Claude Code | [Claude Code](claude/README.md) | `~/.claude/skills` |
 
-Use the personal skill directory when creating a standalone skill for your account. Install Nanide through your application's plugin manager. [Plugin guide](../docs/plugins.md)
-
-## Invoke skills
-
-Use the installed selector for your application. Start with `mode` and name a helper such as `how` if you want a specific workflow. Mode reads its helpers from the installed plugin. [Selector table](../README.md#use-the-skills)
+Use the personal skill directory when creating a standalone skill for your account. For Nanide itself, see [plugin installation](../docs/plugins.md) and the [selector guide](../README.md#use-the-skills).
 
 ## Configuration
 
-Resolve paths from the root of the installed Nanide plugin. Read `providers/<provider>/config.local.json` if present. Otherwise, read `providers/<provider>/config.json` if present or use the bundled [agent-config.json](../agent-config.json). The first file found supplies the complete configuration. Reject a malformed configuration file. Use the Nanide `setup` skill to save personal model choices in the provider's `config.local.json`. Back up that file before updating or removing the plugin.
+Resolve paths from the root of the installed Nanide plugin. Read the first existing file in this order.
 
-The shared [delegation policy](../skills/mode/references/delegation.md) owns role resolution, panel sizing, ownership, and fallback behavior. Adapters map those choices to available host tools. Do not copy that policy into each provider folder.
+1. `providers/<provider>/config.local.json`
+2. `providers/<provider>/config.json`
+3. [agent-config.json](../agent-config.json)
+
+The first file supplies the complete configuration. Reject a malformed file. The bundled defaults inherit the parent model and use two reviewers per panel. See the [delegation policy](../skills/mode/references/delegation.md) for role resolution and fallback.
+
+Use Nanide [Setup](../skills/setup/SKILL.md) to save model choices in `providers/<provider>/config.local.json`. Back up that file outside the plugin before updating or uninstalling. Restore it only after checking that the new installation supports those choices.
 
 ## Capability contract
 
-Every adapter supports the same skill sources, role configuration, durable checkpoints, verification requirements, and authorization boundaries. Native delegation, persistent tasks, history, scheduling, managed worktrees, and discovery-policy enforcement depend on the current host. Existing explicit-invocation metadata is retained in its adapter. Do not assume another host interprets that metadata or guarantees identical automatic selection. If a required capability is absent, report the missing proof and continue independent work. Never present sequential self-review as independent review.
+Every adapter uses the same skill sources, role configuration, durable checkpoints, verification requirements, and authorization boundaries. Native delegation, persistent tasks, history, scheduling, and managed worktrees depend on the current host. Codex invocation metadata lives under each skill's `agents/` directory. Check how the active host handles discovery and invocation. If a required capability is absent, report the missing proof and continue independent work. Independent review requires a separate reviewer.
 
 When a step needs a native feature, check the current agent's tools and mode. Inspect the relevant schema for supported inputs, permissions, and results. A user command requires the user to invoke it. Use an optional integration only when connected and authorized. If no tool fits, follow the adapter's fallback. Report only what the result confirms.
 
-Provider-specific tool names, metadata, and review integrations belong under the provider's folder. Shared skills define the workflow and link here for host tools. Add new providers through adapters and plugin metadata.
+Provider-specific tool names and review integrations belong under the provider's folder. Keep discovery metadata where the host expects it. Shared skills define the workflow and link here when they need host tools. Add new providers through adapters and plugin metadata.
 
 The repository includes portable plugin packaging and provider marketplace catalogs. Public listings require publication through the provider. Test skill discovery in a fresh session and run a representative workflow before claiming live support for an application version.

@@ -41,3 +41,10 @@ See the [plugin guide](plugins.md) for installation instructions and the [provid
 ## Review evidence
 
 An independent same-model reviewer checked the instructional scenarios above and found stale guide text about mandatory design exploration and copying playbook steps. The design review corrected those passages. At the time, repository validation passed for all 59 skills, and the watcher suite passed 68 tests and TypeScript checking.
+
+## Pull changes from pstack
+
+1. In a checkout of `cursor/plugins`, fetch the target ref and resolve its commit. Compare that commit with the base commit in [upstream.json](../upstream.json). Use `git log --oneline <base>..<target> -- pstack/` to find relevant commits and `git diff <base> <target> -- pstack/` to inspect their combined effect.
+2. Check `selective_imports` in [upstream.json](../upstream.json) for changes Nanide already adapted. Map upstream names to their Nanide destinations using [skill-names.json](../skill-names.json). Where needed, use the Git-tracked `import-receipt.json` to identify historical source bytes from the original import.
+3. Port the relevant changes onto the current Nanide files. Preserve the public IDs, relative links, provider metadata, authorization boundaries, and local changes. Add a selective import entry with the upstream commit and what you adapted. Advance the base commit and upstream version only when the base import advances as a whole. Keep the original receipt as an import record.
+4. Run the [collection checks](../README.md#validate-changes) and the tests for the changed behavior. For changes to packaged files, follow the [plugin verification steps](plugin-release.md#verify-the-extracted-package).

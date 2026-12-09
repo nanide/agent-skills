@@ -1,6 +1,6 @@
 # Write a PR title
 
-Use these instructions when Nanide is selected under [collection selection](../SKILL.md#select-a-collection-for-the-task). Follow the repository’s title rules and applicable title skills. Use [Opening a PR’s forge and tool rules](../playbooks/opening-a-pr.md) for the requested operation.
+Use these instructions when Nanide is selected under [collection selection](../SKILL.md#select-a-collection-for-the-task). Follow the repository's title rules and applicable title skills. Use the [shared PR tool rules](pr-tools.md) for the requested operation.
 
 Read the actual base, head, commit list and complete diff against the base. For a stack, describe what this PR adds over its verified parent. Choose the type that describes the primary outcome of the whole PR. Use an established scope from recent accepted titles when it covers that outcome.
 

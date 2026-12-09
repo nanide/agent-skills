@@ -71,7 +71,7 @@ Use these routes only when Nanide is selected under [collection selection](#sele
 
 A generic "review this PR" requests code review. For a request to prove what the change could break downstream, use [blast-radius](../blast-radius/SKILL.md) on the requested diff. For combined requests, follow each owner within the user's scope. Status and repair follow Babysit above. Landing follows Shipping above. Creating or editing a PR does not start monitoring. Repair does not authorize merging. Do not bypass Shipping because checks are green.
 
-Follow [Opening a PR's forge, tool, and attachment rules](playbooks/opening-a-pr.md) for PR operations. Report what changed or what you found, the evidence checked, and material gaps. Link an accessed or created PR.
+Follow the [shared PR tool rules](references/pr-tools.md) for PR operations. Report what changed or what you found, the evidence checked, and material gaps.
 
 ## Principles
 
@@ -167,7 +167,7 @@ Choose the playbook that covers the requested result. When the user steps away, 
 - **Authoring or modifying a skill.** Writing or editing a SKILL.md. File: `playbooks/authoring-a-skill.md`.
 - **Eval.** Testing how a skill, structure, or prompt change affects agent behavior before promoting it.
 - **Babysit.** Driving a PR or a stack to merge-ready: conflicts, review threads, CI.
-- **Shipping.** The half after Babysit. Independently verifying a green stack, then landing the contiguous verified run bottom-up through `gh` by default or Origin when its CLI is available.
+- **Shipping.** Independently verify a merge-ready stack, then land the contiguous verified run bottom-up.
 - **Autonomous run.** A long task to drive to completion without stopping ("run until done", "continue until X").
 - **Orchestrate.** A standing project handed to one coordinator chat: multi-day, many stacked PRs, dozens to hundreds of subagents, minimal human turns ("run this whole project", "own this migration until it lands"). Distinct from Autonomous run, which drives one task to a predicate. Work one agent could finish inside the session's budget routes there, not here, however program-shaped the phrasing sounds.
 - **Autopilot-full.** A queue of independent PRs run to merged with full autonomy. One owner per PR carries build through merge, and the root swarm-verifies each PR before its owner merges ("autopilot this queue", "full autopilot", one-owner-per-PR programs).

@@ -13,7 +13,8 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick runners from `roles["arena runners"]` in the effective configuration. A configured list sets the panel size; otherwise use `panel_size` (default two) independent candidates. 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **principle-separate-before-serializing-shared-state** principle skill. Follow the [native worktree lifecycle](../mode/references/execution-state.md#worktrees), including verified base refs, asynchronous creation, attachment recovery, and archival.
+3. Pick runners from `roles["arena runners"]` in the effective configuration. Use the list's length when configured. Otherwise use `panel_size` (default two).
+4. Give each candidate an isolated output location. Use a git worktree when possible and follow the [worktree lifecycle](../mode/references/execution-state.md#worktrees). Otherwise create one unique arena directory in the host's temporary directory and a separate `candidate-<n>/` inside it for each candidate. Pass absolute paths in the briefs.
 
 ## Phase B: Fan out
 
@@ -40,6 +41,8 @@ If the candidates converge on one shape, that is strong agreement. Note it and s
 ## Phase F: Verify
 
 Verify the synthesized artifact like any other output, per the **principle-prove-it-works** principle skill. If verification finds a problem the arena missed, either Phase A was wrong (re-frame and re-run) or a candidate caught it and you missed the graft (go back to Phase E). Don't paper over it.
+
+Preserve the synthesized artifact and required evidence before cleaning up task-owned temporary candidate directories.
 
 ## Outputs
 

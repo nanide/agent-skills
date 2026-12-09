@@ -17,7 +17,7 @@ Prepare the repository's Python environment using the [validation instructions](
 .venv/bin/python scripts/package_plugin.py --output-dir dist
 ```
 
-The output is `dist/nanide-<version>.zip` and its SHA-256 sidecar. The archive has `plugin.json` at its root. Internal file symlinks become regular files. Dependencies and relative paths stay together.
+The output is `dist/nanide-<version>.zip` and its SHA-256 sidecar. The archive has `plugin.json` at its root. It contains regular files with their package-relative paths.
 
 The build rejects tracked private configuration and generated state. A directory allowlist limits archive contents. Git-based marketplaces install the repository directly, so the tracked-file check also protects that route. This check does not inspect Git history or detect secrets inside otherwise permitted source files.
 
@@ -41,13 +41,7 @@ For Cursor, copy the extracted package into an isolated local plugin test direct
 
 Test the previous revision and the candidate with the same prompts, starting files, app version, and permissions. Compare exit codes for `scripts/skills.py validate`, `python -m unittest discover -s tests -v`, and `scripts/package_plugin.py --check` across both revisions.
 
-Use a separate disposable plugin installation for each version. Start each case in a fresh session with one version visible.
-
-| App | Mode selector |
-|---|---|
-| Codex | `$nanide:mode` |
-| Cursor | `/mode` from Nanide in the skill picker |
-| Claude Code | `/nanide:mode` |
+Use a separate disposable plugin installation for each version. Start each case in a fresh session with one version visible. [Client selectors](../README.md#use-the-skills)
 
 1. Ask Mode to explain a fixture project with the How helper. Check that the read trace shows Mode, its sibling helper, and the active app's adapter from the installed plugin. Request each named workflow through Mode.
 2. Run the [question cases](../tests/fixtures/ask.json) with and without a suitable picker. Check that Setup asks once, accepts typed answers, and changes only the chosen role. Confirm cancellation leaves the file intact. Ask Mode to run Automate Me with an existing profile. Check that it asks before replacing the profile.

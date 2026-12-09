@@ -9,57 +9,88 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.parse import urlsplit
 import zipfile
+
+from markdown_it import MarkdownIt
+import yaml
 
 SOURCE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOURCE / "scripts"))
 import package_plugin as package_cli
 
 
-class AdapterResolutionTests(unittest.TestCase):
+class StandalonePackageTests(unittest.TestCase):
     @unittest.skipUnless((SOURCE / ".git").exists(), "Building the release requires a Git checkout")
-    def test_installed_and_relocated_workflows_reach_the_host_adapter(self):
+    def test_relocated_marketplace_sources_reach_their_workflows_and_adapter(self):
+        providers = (
+            ("codex", "Codex", ".agents/plugins/marketplace.json", "plugin.json"),
+            ("cursor", "Cursor", ".cursor-plugin/marketplace.json", "plugin.json"),
+            ("claude", "Claude Code", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json"),
+        )
         with tempfile.TemporaryDirectory() as directory:
-            home = Path(directory).resolve()
-            result = subprocess.run(
-                [sys.executable, SOURCE / "scripts/skills.py", "install", "--provider", "all"],
-                env={**os.environ, "HOME": str(home), "CODEX_HOME": str(home / ".codex")},
-                capture_output=True, text=True,
-            )
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            archive = package_cli.write_package(package_cli.collect_package(SOURCE), home / "release")
-            plugin = home / "relocated"
+            workspace = Path(directory).resolve()
+            archive = package_cli.write_package(package_cli.collect_package(SOURCE), workspace / "release")
             with zipfile.ZipFile(archive) as release:
-                release.extractall(plugin)
+                for metadata in (SOURCE / "skills").glob("*/agents/openai.yaml"):
+                    member = metadata.relative_to(SOURCE).as_posix()
+                    with self.subTest(metadata=member):
+                        self.assertFalse(metadata.is_symlink())
+                        self.assertEqual(release.read(member), metadata.read_bytes())
+                for provider, _, _, _ in providers:
+                    release.extractall(workspace / provider)
+            shutil.rmtree(archive.parent)
 
-            for provider, discovery, prefix, label in (
-                ("codex", ".agents/skills", "", "Codex"),
-                ("cursor", ".cursor/skills", "nanide-", "Cursor"),
-                ("claude", ".claude/skills", "nanide-", "Claude Code"),
-            ):
-                for skill in ("mode", "setup", "goal"):
-                    with self.subTest(provider=provider, skill=skill, install="source"):
-                        installed = home / discovery / (prefix + skill) / "SKILL.md"
-                        entry = installed.resolve(strict=True)
-                        if prefix:
-                            launcher = installed.read_text()
-                            launcher_path, = re.findall(r"`(providers/prefixed-skills/[^`]+/SKILL\.md)`", launcher)
-                            canonical_path, = re.findall(r"`(skills/[^`]+/SKILL\.md)`", launcher)
-                            self.assertEqual(entry.relative_to(SOURCE), Path(launcher_path))
-                            entry = (entry.parents[3] / canonical_path).resolve(strict=True)
-                        self.check_adapter(SOURCE, entry, skill, provider, label)
-                    with self.subTest(provider=provider, skill=skill, install="plugin"):
-                        self.check_adapter(plugin, plugin / "skills" / skill / "SKILL.md", skill, provider, label)
+            for provider, label, catalog_path, manifest_path in providers:
+                with self.subTest(provider=provider):
+                    relocated = workspace / provider
+                    catalog = json.loads((relocated / catalog_path).read_text())
+                    entry, = catalog["plugins"]
+                    source = entry["source"]
+                    if isinstance(source, dict):
+                        source = source["path"]
+                    plugin = (relocated / source).resolve(strict=True)
+                    self.assertEqual(plugin, relocated)
+                    manifest = json.loads((plugin / manifest_path).read_text())
+                    self.assertEqual(f"{manifest['name']}@{catalog['name']}", "nanide@nanide")
 
-    def check_adapter(self, root, entry, skill, provider, label):
-        self.assertEqual(entry, root / "skills" / skill / "SKILL.md")
-        link, = set(re.findall(r"\]\(([^)#]*providers/README\.md)(?:#[^)]+)?\)", entry.read_text()))
-        index = (entry.parent / link).resolve(strict=True)
-        self.assertEqual(index, root / "providers/README.md")
-        target, = re.findall(rf"^\| {label} \| \[[^]]+\]\(([^)]+)\)", index.read_text(), re.MULTILINE)
-        adapter = (index.parent / target).resolve(strict=True)
-        self.assertEqual(adapter, root / "providers" / provider / "README.md")
-        self.assertEqual(adapter.read_bytes(), (SOURCE / "providers" / provider / "README.md").read_bytes())
+                    index = plugin / "providers/README.md"
+                    for skill in ("mode", "setup", "goal"):
+                        workflow = plugin / "skills" / skill / "SKILL.md"
+                        self.assertEqual(package_cli.skills.frontmatter(workflow)["name"], skill)
+                        self.assertIn(index, self.local_links(workflow))
+                    helper = plugin / "skills/how/SKILL.md"
+                    self.assertIn(helper, self.local_links(plugin / "skills/mode/SKILL.md"))
+                    self.assertEqual(package_cli.skills.frontmatter(helper)["name"], "how")
+
+                    target, = re.findall(rf"^\| {label} \| \[[^]]+\]\(([^)]+)\)", index.read_text(), re.MULTILINE)
+                    adapter = (index.parent / target).resolve(strict=True)
+                    self.assertEqual(adapter, plugin / "providers" / provider / "README.md")
+                    self.assertEqual(adapter.read_bytes(), (SOURCE / "providers" / provider / "README.md").read_bytes())
+
+                    defaults = plugin / "agent-config.json"
+                    self.assertIn(defaults, self.local_links(index))
+                    self.assertEqual(package_cli.skills.config(defaults), {
+                        "default_model": "inherit-parent", "roles": {}, "panel_size": 2,
+                    })
+                    metadata = yaml.safe_load((plugin / "skills/mode/agents/openai.yaml").read_text())
+                    self.assertIs(metadata["policy"]["allow_implicit_invocation"], False)
+
+                    result = subprocess.run(
+                        [sys.executable, plugin / "scripts/skills.py", "validate"],
+                        cwd=plugin, capture_output=True, text=True,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def local_links(self, document):
+        targets = set()
+        for token in MarkdownIt().parse(document.read_text()):
+            for child in token.children or []:
+                if child.type == "link_open":
+                    url = urlsplit(child.attrGet("href"))
+                    if url.path and not (url.scheme or url.netloc):
+                        targets.add((document.parent / url.path).resolve())
+        return targets
 
 
 class PackageTests(unittest.TestCase):
@@ -96,18 +127,9 @@ class PackageTests(unittest.TestCase):
         self.write("requirements.txt", (SOURCE / "requirements.txt").read_text())
         self.write_json("agent-config.json", {"default_model": "inherit-parent", "roles": {}, "panel_size": 2})
         self.write_json("skill-names.json", {"poteto-mode": "mode"})
-        sources = ["pstack", "poteto-pr-description", "prepare-goal", "research-to-goal"]
-        self.write_json("import-receipt.json", {"format": 1, "sources": sources, "files": {f"{name}/SKILL.md": "a" * 64 for name in sources}})
         self.write_json("upstream.json", {"source": "https://example.com/upstream", "commit": "b" * 40})
-        for provider in ("codex", "cursor", "claude"):
-            self.write_json(f"providers/{provider}/adapter.json", {
-                "discovery_directory": f".{provider}/skills", "additional_discovery_directories": [],
-                "environment_discovery_directories": {}, "entry_points": ["mode"],
-            })
         for name in ("package_plugin.py", "skills.py", "plugin.schema.json"):
             self.write(f"scripts/{name}", (SOURCE / "scripts" / name).read_text())
-        result = subprocess.run([sys.executable, str(self.root / "scripts/skills.py"), "generate-source-adapters"], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.git("add", ".")
 
     def git(self, *args):
@@ -178,7 +200,13 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(original, third.read_bytes())
 
     def test_tracked_private_content_is_rejected_even_outside_selected_roots(self):
-        for name in ("providers/codex/config.local.json", "codex-config.local.json", "docs/.env.example", "outside/.env", "docs/node_modules/file", ".nanide-skills/demo/plan.md", "docs/.nanide-skills/state", ".nanide/plans/legacy/plan.md", "dist/old.zip", ".audit/state", "scripts/__pycache__/file.pyc", ".venv/file", "docs/.cache/file"):
+        for name in (
+            "providers/codex/config.local.json", "codex-config.local.json",
+            "providers/codex/.preserve-config-partial", "docs/.env.example", "outside/.env",
+            "docs/node_modules/file", ".nanide-skills/demo/plan.md", "docs/.nanide-skills/state",
+            ".nanide/plans/legacy/plan.md", "dist/old.zip", ".audit/state",
+            "scripts/__pycache__/file.pyc", ".venv/file", "docs/.cache/file",
+        ):
             with self.subTest(path=name):
                 self.write(name, "private\n")
                 self.git("add", "-f", name)
@@ -191,17 +219,24 @@ class PackageTests(unittest.TestCase):
         package = package_cli.collect_package(self.root)
         self.assertNotIn("providers/codex/config.local.json", {str(file.path) for file in package.files})
 
+    def test_historical_import_receipt_stays_outside_the_package(self):
+        self.write("import-receipt.json", "{}\n")
+        self.git("add", "import-receipt.json")
+        archive = package_cli.write_package(package_cli.collect_package(self.root), self.base / "release")
+        with zipfile.ZipFile(archive) as release:
+            self.assertNotIn("import-receipt.json", release.namelist())
+            self.assertIn("upstream.json", release.namelist())
+            self.assertIn("skill-names.json", release.namelist())
+
     def test_file_symlinks_become_regular_files_in_archive(self):
-        link = self.root / "skills/mode/agents/openai.yaml"
-        link.parent.mkdir()
-        self.write("providers/codex/openai.yaml", "policy:\n  allow_implicit_invocation: false\n")
-        link.symlink_to("../../../providers/codex/openai.yaml")
+        link = self.root / "docs/alias.md"
+        link.symlink_to("example.md")
         self.git("add", ".")
         archive = package_cli.write_package(package_cli.collect_package(self.root), self.base / "release")
         with zipfile.ZipFile(archive) as release:
-            info = release.getinfo("skills/mode/agents/openai.yaml")
+            info = release.getinfo("docs/alias.md")
             self.assertEqual(stat.S_IFMT(info.external_attr >> 16), stat.S_IFREG)
-            self.assertEqual(release.read(info), b"policy:\n  allow_implicit_invocation: false\n")
+            self.assertEqual(release.read(info), b"[Prompt](../prompts/example.md)\n")
 
     def test_unsafe_symlinks_are_rejected(self):
         external = self.base / "external.md"
@@ -309,9 +344,6 @@ class PackageTests(unittest.TestCase):
         native = relocated / "skills/mode/SKILL.md"
         self.assertIn("name: mode\n", native.read_text())
         self.assertFalse((relocated / "skills/nanide-mode").exists())
-        router = relocated / "providers/prefixed-skills/nanide-mode/SKILL.md"
-        self.assertIn("name: nanide-mode\n", router.read_text())
-        self.assertEqual((router.parent / "../../../skills/mode/SKILL.md").resolve(), native.resolve())
         self.assertIn("[Helper](references/pr-titles.md)", native.read_text())
         self.assertTrue((native.parent / "references/pr-titles.md").is_file())
 

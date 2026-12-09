@@ -1,1 +1,2 @@
-../../../providers/codex/skills/principle-encode-lessons-in-structure/openai.yaml
+policy:
+  allow_implicit_invocation: false

@@ -8,4 +8,4 @@ For "make this PR ready", recover whether the user means mark ready or fix block
 
 Route a stack-base change to the stack owner and applicable repository runbook. Do not bypass Babysit's frozen topology or [Shipping's rules](../playbooks/shipping.md) for a landing stack. Do not infer permission to rebase, force-push, merge, or reopen from a metadata request.
 
-Follow [Opening a PR's forge, tool, and attachment rules](../playbooks/opening-a-pr.md). Report the changed fields, the readback evidence, and material gaps. Link the accessed PR. Do not claim that an unverified state has taken effect.
+Follow the [shared PR tool rules](pr-tools.md). Report the changed fields, the readback evidence, and material gaps.

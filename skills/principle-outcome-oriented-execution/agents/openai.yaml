@@ -1,1 +1,2 @@
-../../../providers/codex/skills/principle-outcome-oriented-execution/openai.yaml
+policy:
+  allow_implicit_invocation: false

@@ -15,11 +15,17 @@ codex plugin marketplace add nanide/agent-skills
 codex plugin add nanide@nanide
 ```
 
-Start a fresh session. Ask Codex to use Nanide to explain your project. Use the installed skill selector for `nanide:mode` when available.
-
 ## Install in Cursor
 
-For a personal installation, follow the [GitHub import or CLI instructions](../README.md#cursor).
+1. Open **Customize** in Cursor and choose **From GitHub Repository**.
+2. Paste `https://github.com/nanide/agent-skills` and import the repository.
+3. Select **Nanide → Install** and choose **User** to make the skills available across your projects.
+
+To register the marketplace through the Cursor CLI, run the following command. Then open **Customize** and install **Nanide** with **User** scope.
+
+```sh
+agent plugin marketplace add https://github.com/nanide/agent-skills
+```
 
 ### Install from a ZIP
 
@@ -47,19 +53,11 @@ Run these commands inside Claude Code.
 /plugin install nanide@nanide
 ```
 
-Start a fresh session and invoke the namespaced skill.
-
-```text
-/nanide:mode explain how this project works.
-```
-
 The equivalent shell commands are `claude plugin marketplace add nanide/agent-skills` and `claude plugin install nanide@nanide`. See [Claude Code marketplaces](https://code.claude.com/docs/en/plugin-marketplaces).
 
 ## Configure and update
 
-Nanide uses bundled defaults. To choose different models, invoke Nanide's `setup` skill. See the [selectors for each client](../README.md#use-the-skills).
-
-Configuration saved inside a plugin cache can be replaced during an update or uninstall. Keep a separate copy of `providers/<provider>/config.local.json` if you customize it. Restore it only after checking that the new package supports those choices.
+Start a fresh session after installing and follow the [selector guide](../README.md#use-the-skills). If you customized model roles, follow the [configuration backup and restore steps](../providers/README.md#configuration).
 
 For marketplace installations, use the provider's plugin manager to update or remove the plugin. For a ZIP installation, repeat the [reinstall steps](installation.md) with the new package. Start a fresh session after updating.
 

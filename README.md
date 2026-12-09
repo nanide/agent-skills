@@ -6,54 +6,17 @@ Nanide adds engineering workflows to Cursor, Codex, and Claude Code. Use it to t
 
 ## Install as a plugin
 
-Choose your client below. It fetches the plugin directly from the Nanide repository. You can also [install Nanide from a standalone ZIP](docs/installation.md).
-
-### Cursor
-
-1. Open **Customize** in Cursor and choose **From GitHub Repository**.
-2. Paste `https://github.com/nanide/agent-skills` and import the repository.
-3. Select **Nanide → Install** and choose **User** to make the skills available across your projects.
-
-If you prefer the Cursor CLI, register the marketplace from your terminal:
-
-```sh
-agent plugin marketplace add https://github.com/nanide/agent-skills
-```
-
-Then open **Customize** and install **Nanide** with **User** scope.
-
-### Codex
-
-Run in your terminal:
-
-```sh
-codex plugin marketplace add nanide/agent-skills
-codex plugin add nanide@nanide
-```
-
-### Claude Code
-
-Run in your terminal:
+Follow the [plugin installation guide](docs/plugins.md) for your client. For Claude Code, you can register the marketplace and install in one command.
 
 ```sh
 claude plugin install nanide --marketplace nanide/agent-skills
 ```
 
-### Try it in your project
-
-Open a fresh agent chat in your project. Try the line for your client:
-
-| Client | First message |
-| --- | --- |
-| Cursor | Type `/mode`, select the **mode** skill from Nanide in the picker, then type `explain how this project starts and where its tests live`. |
-| Codex | `$nanide:mode explain how this project starts and where its tests live` |
-| Claude Code | `/nanide:mode explain how this project starts and where its tests live` |
-
-Look for an answer that points to files in your project. See the [plugin guide](docs/plugins.md) for team distribution, upgrades, and alternative installation commands.
+To use a specific build, [install Nanide from a standalone ZIP](docs/installation.md).
 
 ## Use the skills
 
-Start with **mode**. Tell it what you want to learn or change, and it picks the matching helper. Type the selector in your agent chat, followed by a space and your request. For the plugin installs above, use these selectors:
+Start a fresh chat in your project. Select **mode** and ask how the project starts and where its tests live. Look for an answer that points to files in your project. To request a workflow, enter its selector followed by a space and your request.
 
 | Skill | Cursor (choose the Nanide match) | Codex | Claude Code |
 | --- | --- | --- | --- |
@@ -98,7 +61,7 @@ See the [skill catalog](docs/catalog.md) for other helpers and the [workflow gui
 
 ## Configure model roles
 
-Model roles default to `inherit-parent`, with two independent reviewers per panel. Select Nanide [`setup`](skills/setup/SKILL.md) to save your choices in a provider-local configuration. That complete document replaces [the portable defaults](agent-config.json). Save a copy before you update or reinstall. See [configuration precedence](providers/README.md#configuration).
+Select Nanide [`setup`](skills/setup/SKILL.md) to inspect or change model roles. See [configuration paths, defaults, and backups](providers/README.md#configuration).
 
 ## Install a stable version or roll back
 
@@ -121,12 +84,12 @@ Distributed copies must include the [MIT license](LICENSE) and its attribution.
 
 ## Shared workflows and provider support
 
-Shared skills contain workflow decisions. [Provider adapters](providers/README.md) contain host-specific behavior and metadata. The [review notes](docs/provider-neutral-review.md) explain the changes and validation limits.
+Shared skills contain workflow decisions. [Provider adapters](providers/README.md) describe host-specific tools and discovery behavior. The [review notes](docs/provider-neutral-review.md) explain the changes and validation limits.
 
 ## Upstream attribution
 
 Nanide adds its own skill namespace, provider-neutral workflows, provider adapters, and changes to delegation and verification. Borys maintains this fork independently of upstream.
 
-[upstream.json](upstream.json) records the imported upstream revision and version. [import-receipt.json](import-receipt.json) records hashes of the customized sources used for the import. These records describe provenance, not a claim that this checkout is identical to upstream.
+[upstream.json](upstream.json) records the imported upstream revision, version, and selective imports. See the [upstream update procedure](docs/provider-neutral-review.md#pull-changes-from-pstack).
 
-The [MIT license](LICENSE) retains Lauren Tan's copyright notice for the upstream material and adds Borys's notice for Nanide modifications. Upstream attribution does not imply endorsement of this fork. Include the license and copyright notices when redistributing copies or substantial portions of the derived material. README credit supplements these notices; it does not replace them.
+The MIT license retains Lauren Tan's copyright notice for the upstream material and adds Borys's notice for Nanide modifications. Include the license and copyright notices when redistributing copies or substantial portions of the derived material. [MIT license](LICENSE)

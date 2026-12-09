@@ -1,7 +1,5 @@
 # Cursor adapter
 
-After [installing the plugin in Cursor](../../docs/plugins.md#install-in-cursor), start a fresh chat, type `/mode`, and choose Nanide's skill in the picker.
-
 ## Tools
 
 Use the ask question tool when the current client offers it and supports the answer format. Check whether the user can type an alternative. If a needed option or free text is unavailable, ask in chat.
@@ -17,7 +15,3 @@ A new [Cursor subagent](https://cursor.com/docs/subagents) starts with the conte
 Use Agent To-dos when available under [Progress display](../../skills/mode/references/execution-state.md#progress-display). Treat Plan Mode as an editable proposal. Reconcile user edits before refreshing it. Without verified lifecycle controls, track locally in the active session. Use background or cloud execution only when requested and available. Scheduling needs an explicit request and a real scheduler.
 
 For worktree isolation, inspect current checkouts and use available managed tools or Git with an explicit base. Preserve ownership and dirty work during cleanup. Use only conversation history exposed to this session or supplied by the user.
-
-## Configuration
-
-Save personal choices in `providers/cursor/config.local.json` inside the installed plugin. Keep model identifiers out of shared workflows. Missing native features use the same documented fallbacks as other adapters. [Configuration precedence](../README.md#configuration)

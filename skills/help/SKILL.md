@@ -6,17 +6,13 @@ description: "Explain the installed Nanide skills and help choose a workflow."
 
 # Nanide skills help
 
-Follow [Delegation](../mode/references/delegation.md) for the active provider’s role configuration.
-
-For help, explain rather than starting the work. For an action request, read the appropriate sibling skill and execute within scope.
-
-For ordinary engineering work, select [mode](../mode/SKILL.md) with the desired result. Read the active [provider adapter](../../providers/README.md) before suggesting a selector. For a hidden helper, select mode and describe the outcome or name the helper. Resolve the linked files relative to this skill’s real directory.
+For a help request, explain the workflow and how to invoke it. Use the [selector guide](../../README.md#use-the-skills) if the user needs a client-specific selector. Suggest [Mode](../mode/SKILL.md) with the desired outcome or helper name for ordinary engineering work.
 
 Use [Goal](../goal/SKILL.md) when the user explicitly wants durable acceptance tracking, including partway through an existing task. Use [Audit](../audit/SKILL.md) for completed work and [Setup](../setup/SKILL.md) for role configuration. Help explains the choices. A correction, progress question, or explicit pause can go in the current chat.
 
 ## Choose by outcome
 
-Match the user's requested result. Open the linked owner for that result. In a help-only conversation, explain the choice. An index match grants no additional permissions.
+Match the requested result to its owner. Open that owner's instructions when you need procedure details or the user has requested the action. Resolve links from this skill's real directory. For an action, follow the owner's procedure within the user's scope. Read [Delegation](../mode/references/delegation.md) only when that procedure calls for delegates.
 
 | Requested result | Owner |
 |---|---|

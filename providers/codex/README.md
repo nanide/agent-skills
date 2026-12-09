@@ -1,8 +1,6 @@
 # Codex adapter
 
-After [installing the plugin in Codex](../../docs/plugins.md#install-in-codex), start a fresh chat and select `$nanide:mode`. To request a helper, enter `$nanide:mode use how to trace a retry`.
-
-Provider-specific UI and invocation metadata lives under `skills/` in this folder. Conventional `agents/openai.yaml` entries in the shared skills link to it. Preserve these policies when editing instructions.
+Codex reads `agents/openai.yaml` in each skill directory for UI and invocation metadata. Preserve that metadata when editing instructions.
 
 ## Tools
 
@@ -19,7 +17,3 @@ Read [execution state](execution-state.md) when native Goals, scheduling, manage
 Use scoped conversation tools only when available and authorized. A summary is not a complete transcript. Do not scan unrelated private history to compensate for a missing tool.
 
 Follow [Verify in a browser](../../skills/mode/SKILL.md#verify-in-a-browser). When the task leaves the browser choice open, use an available Codex browser or managed Chrome DevTools session that can reach the target. Check which browser the tool controls before using it for a required profile or signed-in session.
-
-## Configuration
-
-Save personal choices in `providers/codex/config.local.json` inside the installed plugin. [Configuration precedence](../README.md#configuration)

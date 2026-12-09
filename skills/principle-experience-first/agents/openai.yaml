@@ -1,1 +1,2 @@
-../../../providers/codex/skills/principle-experience-first/openai.yaml
+policy:
+  allow_implicit_invocation: false

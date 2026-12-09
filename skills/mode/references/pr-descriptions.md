@@ -62,4 +62,4 @@ If the user asks for a draft, return a draft without saving it. If the user auth
 
 If the PR cannot be accessed, identify what could not be verified or saved. For a review, assess the supplied text where possible. For a draft or update, use the available evidence to produce a clearly labeled draft. Do not claim publication. Before saving, re-read the head and body. If either changed during the work, refresh affected evidence and reconcile the text without overwriting new user content. Read the saved body back and confirm that it reflects the reconciled head.
 
-For PR operations, follow [Opening a PR's forge, tool, and attachment rules](../playbooks/opening-a-pr.md). Apply only the requested writing operation.
+For PR operations, follow the [shared PR tool rules](pr-tools.md). Apply only the requested writing operation.

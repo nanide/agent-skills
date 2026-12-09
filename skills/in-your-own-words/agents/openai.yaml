@@ -1,1 +1,2 @@
-../../../providers/codex/skills/in-your-own-words/openai.yaml
+policy:
+  allow_implicit_invocation: false

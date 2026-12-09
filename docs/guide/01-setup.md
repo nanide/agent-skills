@@ -1,12 +1,12 @@
 # Set up Nanide skills
 
-Install Nanide through your client's plugin manager. Follow the [installation steps for your client](../../README.md#install-as-a-plugin).
+Install Nanide through your client's plugin manager. Follow the [installation steps for your client](../plugins.md).
 
 The examples use Codex plugin selectors. Use the [selector table](../../README.md#use-the-skills) for Cursor and Claude Code. In any client, you can ask mode to use a helper by name.
 
 ## Pick your models
 
-Invoke `$nanide:setup` to inspect the defaults in [agent-config.json](../../agent-config.json) or save model choices to `providers/<provider>/config.local.json` inside the installed plugin. Every unconfigured role inherits the parent chat's model. `auto` and `inherit-parent` both omit model and reasoning overrides.
+Invoke `$nanide:setup` to inspect the effective settings or save model choices. See [configuration paths and defaults](../../providers/README.md#configuration).
 
 An explicit role override contains `model` and optionally `reasoning_effort`. Use only values supported by the current subagent tool. A panel role can contain a list of overrides. Its length sets the reviewer count. Otherwise `panel_size` sets the count, with two as the default. Queue reviewers within the available concurrency limit.
 

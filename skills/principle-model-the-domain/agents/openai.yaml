@@ -1,1 +1,2 @@
-../../../providers/codex/skills/principle-model-the-domain/openai.yaml
+policy:
+  allow_implicit_invocation: false

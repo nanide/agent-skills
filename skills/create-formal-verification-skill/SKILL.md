@@ -33,7 +33,7 @@ When the chosen verifier is TLC and a diagram would clarify the reachable states
 
 ## Generate the verify skill
 
-Use [Authoring a skill](../mode/playbooks/authoring-a-skill.md). Follow existing repository skill conventions. Use the [provider adapter](../../providers/README.md) for personal installation paths.
+Use [Authoring a skill](../mode/playbooks/authoring-a-skill.md) and the repository's skill directory and naming conventions.
 
 Write a project-local skill with frontmatter that names the area and says when to use it. Without frontmatter, the skill never registers. From the skill alone, the next agent must be able to tell whether a change touches the verified code, run the check, tell a real bug from a modeling error, and update the verification when a change is intended. Put the coverage record and the sync commit in the skill, and tell the next agent to move the sync commit forward only after it confirms that the verification describes the code at the new commit. Use this repo's real commands, paths, and nouns, and leave no placeholders.
 

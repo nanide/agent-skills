@@ -7,9 +7,9 @@ description: "Generate a project-local verification skill that drives your app t
 
 Follow the user's authorized scope and repository runbooks. This workflow does not authorize unrelated repairs, external messages, publishing, merging, or schedules. Preserve existing test-target and service-recovery approval gates; report unavailable required proof as blocked.
 
-Every serious project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature the way a user would, and capture evidence. This skill generates that as a project-local skill (`.agents/skills/verify-<app>/`) tailored to the repo. You write the generator's output for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
+Create a project-local skill that launches the app, exercises real user paths, and captures evidence. Write for an agent who has never used the app. Follow [Authoring a skill](../mode/playbooks/authoring-a-skill.md) and preserve required browser profiles, E2E target approvals, and service-recovery gates.
 
-Use [Authoring a skill](../mode/playbooks/authoring-a-skill.md) when authoring the result. Follow the repository's existing skill location and conventions; use the [provider adapter](../../providers/README.md) for personal installation paths. Preserve required browser profiles, E2E target approvals, and service-recovery gates.
+Resolve the skill directory once under the repository's established skill root, using `.agents/skills/` if the repository has no convention. Name the directory `verify-<app>/`. Use the resolved directory for the skill, feature map, and owned helpers.
 
 ## 1. Interview the repo, not the user
 
@@ -25,7 +25,7 @@ If the checkout doesn't build or start as-is, fix that first (or report it preci
 
 ## 2. Generate the skill
 
-Write `.agents/skills/verify-<app>/SKILL.md` with YAML frontmatter (`name: verify-<app>` and a `description` that names the app, the surface, and when to reach for it — without frontmatter the skill never registers) and these sections, each grounded in what the interview actually found (no placeholders left):
+Write `SKILL.md` in the resolved directory. Set the YAML `name` to `verify-<app>` and describe the app, the interface, and when to use the skill. Fill each section with details confirmed in the repository.
 
 - **Launch:** the exact command that starts the app for verification, and how to tell it's ready (a log line, a prompt). Launch must reach a usable state from an empty data dir, including any migrations and seed data. Ready means usable, not just that a process answers. A database health check can pass while its init scripts are still running. Include teardown. For a short-lived CLI or TUI there is no server to keep alive: launch means build the binary (or install deps) once, then start each drive in its own isolated PTY or tmux session.
 - **Doctor:** one read-only check that answers "is this instance worth driving?" — process up, right version/build, port owned by us, auth valid. An agent runs this first whenever anything looks off.
@@ -36,7 +36,7 @@ Write `.agents/skills/verify-<app>/SKILL.md` with YAML frontmatter (`name: verif
 
 ## 3. Seed the feature map
 
-Create `.agents/skills/verify-<app>/features/README.md` plus one file per user-facing feature you can identify (aim for the top 3-5 to start, from routes, commands, menus, or docs). Follow the shape in [`references/feature-map-example/`](references/feature-map-example/), with a README index and one file per feature. Each file answers, from the user's point of view: what the feature is, how to reach it, how to drive it with the harness, and what observable end state proves it works. The four H2s are `Sub-features`, `How to get to it (user POV)`, `Driving it with <harness>`, and `Gotchas`. If the seed data lacks a precondition that a journey needs, the journey reports a failure and the reason goes in that feature's `Gotchas`. Never weaken the journey to make it pass. The map is the repo's maintained verification source; a proof that drives one convenient entry point is incomplete when the map lists others.
+Create `features/README.md` and one file per user-facing feature in the resolved directory. Start with the top three to five features from routes, commands, menus, or docs. Follow the [feature map example](references/feature-map-example/) for the index and the four headings in each feature file. Describe what the feature does, how a user reaches it, how to drive it, and what observable result proves it works. If seed data lacks a necessary precondition, record the failure in that feature's `Gotchas` and keep the journey intact. Use every mapped entry point when a task requires full feature coverage.
 
 ## 4. Prove the generated skill before handing it over
 

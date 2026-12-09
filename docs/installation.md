@@ -6,7 +6,13 @@ For a specific build, open its successful **Validate collection** run and downlo
 
 Extract the plugin ZIP into a new directory. Find the root directory that contains `plugin.json`, `skills/`, and the marketplace catalogs. Keep the entire directory together.
 
-Before switching packages, back up `providers/<provider>/config.local.json` if you customized model roles. Save your backup outside the installed plugin.
+If you customized model roles, follow the [configuration backup and restore steps](../providers/README.md#configuration).
+
+## Remove old checkout links
+
+If you still have the original checkout with its installer, run `.venv/bin/python scripts/skills.py uninstall --provider <provider> --dry-run` there. Use the original `--target-dir` for a custom discovery directory. Omit `--provider` for the old `agent-skills` bundle link. If the preview lists only the old Nanide links you intend to remove, rerun the same command without `--dry-run`. For the original instructions, run `git show 269c506:docs/installation.md` in the Nanide repository.
+
+If the old installer is unavailable, use its install record under `.agent-skills/<discovery-directory-name>/` beside the discovery directory to identify candidates. Verify each exact path and symlink target against the old checkout before removing the link. Preserve uncertain entries, the checkout, configuration, and backups.
 
 ## Codex
 
@@ -19,7 +25,7 @@ codex plugin marketplace add /path/to/nanide
 codex plugin add nanide@nanide
 ```
 
-Start a fresh chat and invoke `$nanide:mode`. See the [Codex marketplace commands](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli).
+See the [Codex marketplace commands](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli).
 
 ## Cursor
 
@@ -41,11 +47,11 @@ claude plugin marketplace add /path/to/nanide
 claude plugin install nanide@nanide --scope user
 ```
 
-Start a fresh session and invoke `/nanide:mode`. See the [Claude Code plugin guide](https://code.claude.com/docs/en/plugins/install).
+See the [Claude Code plugin guide](https://code.claude.com/docs/en/plugins/install).
 
-## Restore model configuration
+## Try the installed plugin
 
-If you saved custom model roles, restore them after checking that the installed version supports those choices. See [configuration precedence](../providers/README.md#configuration).
+Start a fresh session and invoke Mode. [Client selectors](../README.md#use-the-skills)
 
 ## Choose a collection for the task
 

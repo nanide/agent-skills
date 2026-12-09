@@ -1,1 +1,2 @@
-../../../providers/codex/skills/principle-minimize-reader-load/openai.yaml
+policy:
+  allow_implicit_invocation: false

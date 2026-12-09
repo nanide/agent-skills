@@ -1,6 +1,6 @@
 # Delegation
 
-Read the [provider adapter](../../../providers/README.md) for the current host only. It owns configuration paths, native tool mappings, and model override syntax. Read configuration from the same installation as the active skill. A local configuration replaces the defaults. Reject invalid local configuration rather than silently falling back.
+Use [configuration precedence](../../../providers/README.md#configuration) with the installed copy of the active skill. When using native tools, read only the adapter for the current host for its tool mappings and model override syntax.
 
 Resolve a named role from `roles`, then `default_model`, then `inherit-parent`. Missing configuration, `inherit-parent`, and `auto` mean inherit without an override. A configured panel list sets the reviewer count. Otherwise use `panel_size`, default two. Validate explicit model and reasoning choices against the live tool schema. Report an unavailable choice and inherit unless the user requires that exact model. Never invent model IDs or substitute families. Report actual models when the host exposes them, and distinguish independent same-model review from model diversity.
 

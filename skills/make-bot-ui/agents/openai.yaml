@@ -1,1 +1,2 @@
-../../../providers/codex/skills/make-bot-ui/openai.yaml
+policy:
+  allow_implicit_invocation: false

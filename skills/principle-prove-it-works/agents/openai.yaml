@@ -1,1 +1,2 @@
-../../../providers/codex/skills/principle-prove-it-works/openai.yaml
+policy:
+  allow_implicit_invocation: false

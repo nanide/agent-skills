@@ -1,7 +1,5 @@
 # Claude Code adapter
 
-After [installing the plugin in Claude Code](../../docs/plugins.md#install-in-claude-code), start a fresh session and invoke `/nanide:mode`.
-
 ## Tools
 
 In interactive sessions, use `AskUserQuestion` for choices it can express. Finish independent reads before a blocking call. If a timeout submits a selection while the user is away, keep the decision open. Use chat for open narratives or when the tool is unavailable.
@@ -21,7 +19,3 @@ Follow [Progress display](../../skills/mode/references/execution-state.md#progre
 The user's `/goal` command starts session-scoped evaluation. If already active, provide completion evidence in chat for the evaluator. Without verified lifecycle controls or an active evaluator, explain the command and track locally in the current session. Future runs require an explicit request and an available scheduler.
 
 Use native worktree isolation when exposed, otherwise Git with an explicit base and ownership record. Preserve dirty work and required processes before cleanup. Read only history supplied by the user or exposed through authorized tools. Do not infer complete transcripts from summaries.
-
-## Configuration
-
-Save personal choices in `providers/claude/config.local.json` inside the installed plugin. Unsupported overrides follow the shared fallback policy. Independent review requires a separate reviewer, even when its model matches the parent. [Configuration precedence](../README.md#configuration)

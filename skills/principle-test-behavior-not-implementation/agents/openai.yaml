@@ -1,1 +1,2 @@
-../../../providers/codex/skills/principle-test-behavior-not-implementation/openai.yaml
+policy:
+  allow_implicit_invocation: false
