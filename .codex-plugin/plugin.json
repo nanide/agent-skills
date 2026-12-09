@@ -1,6 +1,6 @@
 {
   "name": "nanide",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Shared skills for investigating, implementing, reviewing, and verifying engineering work.",
   "repository": "https://github.com/nanide/agent-skills",
   "license": "MIT",

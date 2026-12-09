@@ -30,7 +30,7 @@ When a step needs a native feature, check the current agent's tools and mode. In
 
 Provider-specific tool names and review integrations belong under the provider's folder. Keep discovery metadata where the host expects it. Shared skills define the workflow and link here when they need host tools. Add new providers through adapters and plugin metadata.
 
-Each provider has a native plugin manifest and a marketplace catalog. Codex and Claude Code list the five canonical commands. Cursor loads slash commands from `providers/cursor/commands/`. Its manifest sets `skills` to `[]` so the picker lists only the prefixed commands. Mode reads helpers by relative path.
+Each provider has a native plugin manifest and a marketplace catalog. Codex and Claude Code list the five canonical commands. Cursor registers the five prefixed aliases under `skills/aliases/` as skills. Its picker can omit plugin commands even when the plugin loader reports them. Mode reads helpers by relative path.
 
 Claude Code uses the marketplace skill list for marketplace installations. Direct loads also scan `skills/`, so each canonical helper needs `user-invocable: false`.
 

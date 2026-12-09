@@ -18,17 +18,18 @@ class CatalogTests(unittest.TestCase):
     def test_cursor_launchers_delegate_to_canonical_skills(self):
         skills = SOURCE / "skills"
         names = {"mode", "goal", "audit", "help", "setup"}
-        commands = SOURCE / "providers/cursor/commands"
-        self.assertEqual({p.stem for p in commands.glob("*.md")}, {"nanide-" + name for name in names})
+        manifest = json.loads((SOURCE / ".cursor-plugin/plugin.json").read_text())
+        self.assertEqual(set(manifest["skills"]), {f"./skills/aliases/nanide-{name}" for name in names})
+        self.assertNotIn("commands", manifest)
         canonical = cli.load_collection(SOURCE).skill_names
-        self.assertEqual({path.name for path in skills.iterdir() if path.is_dir() and not path.name.startswith(".")}, canonical)
+        self.assertEqual({path.name for path in skills.iterdir() if (path / "SKILL.md").exists()}, canonical)
         for name in names:
-            path = commands / f"nanide-{name}.md"
+            path = skills / "aliases" / f"nanide-{name}" / "SKILL.md"
             metadata = cli.frontmatter(path)
             self.assertEqual(metadata["name"], f"nanide-{name}")
             self.assertEqual(metadata["description"], cli.frontmatter(skills / name / "SKILL.md")["description"])
-            self.assertIn(f"](../../../skills/{name}/SKILL.md)", path.read_text())
-            self.assertIn(f"`${{CURSOR_PLUGIN_ROOT}}/skills/{name}/SKILL.md`", path.read_text())
+            self.assertIn(f"](../../{name}/SKILL.md)", path.read_text())
+            self.assertNotIn("CURSOR_PLUGIN_ROOT", path.read_text())
             self.assertNotIn(metadata["name"], canonical)
 
     def test_provider_links_and_anchors_resolve(self):
@@ -165,9 +166,9 @@ class ValidationTests(unittest.TestCase):
         (directory / "SKILL.md").write_text(f"---\nname: {name}\ndescription: A test skill.\n{policy}---\n\n# Example\n")
 
     def test_launcher_regeneration_repairs_drift_and_missing_files(self):
-        path = self.root / "providers/cursor/commands/nanide-mode.md"
+        path = self.root / "skills/aliases/nanide-mode/SKILL.md"
         original = path.read_text()
-        path.write_text(original.replace("skills/mode/", "skills/help/"))
+        path.write_text(original.replace("../../mode/", "../../help/"))
         self.assertIn("stale launcher", self.validate(success=False).stderr)
         path.unlink()
         self.assertIn("missing", self.validate(success=False).stderr)
@@ -194,7 +195,7 @@ class ValidationTests(unittest.TestCase):
                 self.write_json(path, {**manifest, key: ["./providers/cursor/commands"]})
                 self.assertIn(".claude-plugin/plugin.json", self.validate(success=False).stderr)
 
-    def test_cursor_must_explicitly_disable_skill_discovery(self):
+    def test_cursor_requires_explicit_skill_paths(self):
         path = self.root / ".cursor-plugin/plugin.json"
         manifest = json.loads(path.read_text())
         manifest.pop("skills")
@@ -208,7 +209,7 @@ class ValidationTests(unittest.TestCase):
                 original = path.read_text()
                 manifest = json.loads(original)
                 entry = manifest["plugins"][0] if provider == "claude" else manifest
-                paths = entry["commands" if provider == "cursor" else "skills"]
+                paths = entry["skills"]
                 paths[0] = paths[1]
                 self.write_json(path, manifest)
                 self.assertIn(provider, self.validate(success=False).stderr)

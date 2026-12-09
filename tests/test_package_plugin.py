@@ -56,13 +56,12 @@ class StandalonePackageTests(unittest.TestCase):
 
                     public = ("mode", "goal", "audit", "help", "setup")
                     if provider == "cursor":
-                        self.assertEqual(manifest["skills"], [])
-                        self.assertFalse((plugin / "skills/cursor").exists())
-                        commands = [f"./providers/cursor/commands/nanide-{name}.md" for name in public]
-                        self.assertEqual(manifest["commands"], commands)
-                        for name, command in zip(public, commands):
-                            text = (plugin / command).read_text().replace("${CURSOR_PLUGIN_ROOT}", str(plugin))
-                            self.assertIn(str(plugin / "skills" / name / "SKILL.md"), text)
+                        self.assertNotIn("commands", manifest)
+                        aliases = [f"./skills/aliases/nanide-{name}" for name in public]
+                        self.assertEqual(manifest["skills"], aliases)
+                        for name, alias in zip(public, aliases):
+                            launcher = plugin / alias / "SKILL.md"
+                            self.assertEqual(self.local_links(launcher), {plugin / "skills" / name / "SKILL.md"})
                     else:
                         paths = entry["skills"] if provider == "claude" else manifest["skills"]
                         self.assertCountEqual(paths, [f"./skills/{name}" for name in public])
@@ -121,8 +120,7 @@ class PackageTests(unittest.TestCase):
             "interface": {"logo": "./assets/icon.svg", "composerIcon": "./assets/icon.svg"},
         })
         self.write_json(".cursor-plugin/plugin.json", {
-            **identity, "skills": [],
-            "commands": [f"./providers/cursor/commands/nanide-{name}.md" for name in package_cli.skills.ENTRY_POINTS],
+            **identity, "skills": [f"./skills/aliases/nanide-{name}" for name in package_cli.skills.ENTRY_POINTS],
         })
         self.write_json(".claude-plugin/plugin.json", identity)
         for path in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", ".cursor-plugin/marketplace.json"):
@@ -298,7 +296,7 @@ class PackageTests(unittest.TestCase):
             package_cli.collect_package(self.root)
 
     def test_public_commands_must_be_tracked(self):
-        self.git("rm", "--cached", "providers/cursor/commands/nanide-help.md")
+        self.git("rm", "--cached", "skills/aliases/nanide-help/SKILL.md")
         with self.assertRaisesRegex(package_cli.Invalid, "nanide-help"):
             package_cli.collect_package(self.root)
 
@@ -397,7 +395,7 @@ class PackageTests(unittest.TestCase):
         self.assertIn("Validated 5 skills", result.stdout)
         native = relocated / "skills/mode/SKILL.md"
         self.assertIn("name: mode\n", native.read_text())
-        self.assertTrue((relocated / "providers/cursor/commands/nanide-mode.md").is_file())
+        self.assertTrue((relocated / "skills/aliases/nanide-mode/SKILL.md").is_file())
         self.assertIn("[Helper](references/pr-titles.md)", native.read_text())
         self.assertTrue((native.parent / "references/pr-titles.md").is_file())
 

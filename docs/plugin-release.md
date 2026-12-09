@@ -6,7 +6,7 @@ Build one ZIP for Codex submission and local provider testing. The same source r
 
 Prepare the repository's Python environment using the [validation instructions](../README.md#validate-changes).
 
-When adding a helper, register its canonical name in `skill-names.json` and set `user-invocable: false` in its frontmatter. If you change a public command's description, run `.venv/bin/python scripts/skills.py generate-launchers` to refresh `providers/cursor/commands/`.
+When adding a helper, register its canonical name in `skill-names.json` and set `user-invocable: false` in its frontmatter. If you change a public command's description, run `.venv/bin/python scripts/skills.py generate-launchers` to refresh `skills/aliases/`.
 
 1. Update `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, and `.claude-plugin/plugin.json` to the same new version.
 2. Stage the intended package files. The builder includes tracked working-tree files, including staged additions, and excludes untracked files.
@@ -37,7 +37,7 @@ claude plugin validate /path/to/extracted/.claude-plugin/marketplace.json
 
 In disposable Codex and Claude Code profiles, register the extracted directory as a marketplace and install `nanide@nanide`. Check the files each client loads for `skills/mode/SKILL.md`, a sibling helper, `providers/README.md`, and `agent-config.json`. Follow the [ZIP installation steps](installation.md).
 
-For Cursor, copy the extracted package into an isolated local plugin test directory supported by your environment. Cursor's documented location is `~/.cursor/plugins/local/<plugin-name>`. Reload the application. In a new chat, type `/nanide-` and check the five commands. Local imports may be disabled by an administrator. See [Cursor local plugin testing](https://cursor.com/docs/plugins).
+For Cursor, copy the extracted package into an isolated local plugin test directory supported by your environment. Cursor's documented location is `~/.cursor/plugins/local/<plugin-name>`. Use a test profile without personal Nanide commands or skills. Reload the application. In a new chat, type `/nanide-` and check the five commands. Local imports may be disabled by an administrator. See [Cursor local plugin testing](https://cursor.com/docs/plugins).
 
 ## Check the plugin in each app
 

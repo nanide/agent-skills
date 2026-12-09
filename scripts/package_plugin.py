@@ -175,9 +175,7 @@ def validate_package(package: Package) -> None:
         except skills.Invalid as error:
             raise Invalid(str(error)) from error
         for target in paths:
-            member = PurePosixPath(target)
-            if provider != "cursor":
-                member /= "SKILL.md"
+            member = PurePosixPath(target) / "SKILL.md"
             if str(member) not in files:
                 raise Invalid(f"{provider}: missing entry point {member}")
 

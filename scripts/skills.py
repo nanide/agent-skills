@@ -97,19 +97,18 @@ def source_paths(directory: Path, pattern: str):
             yield path
 
 
-def cursor_command(name: str) -> str:
-    return f"providers/cursor/commands/nanide-{name}.md"
+def alias_directory(name: str) -> str:
+    return f"skills/aliases/nanide-{name}"
 
 
 def launchers(root: Path):
     for name in ENTRY_POINTS:
         canonical = root / "skills" / name / "SKILL.md"
         description = frontmatter(canonical)["description"]
-        yield root / cursor_command(name), (
+        yield root / alias_directory(name) / "SKILL.md", (
             f"---\nname: nanide-{name}\ndescription: {json.dumps(description, ensure_ascii=False)}\n"
             "---\n\n"
-            f"Open `${{CURSOR_PLUGIN_ROOT}}/skills/{name}/SKILL.md` and follow "
-            f"[Nanide {name.title()}](../../../skills/{name}/SKILL.md) for the original request. "
+            f"Open and follow [Nanide {name.title()}](../../{name}/SKILL.md) for the original request. "
             "Resolve relative paths from that file and pass its absolute path to delegates. "
             "If it cannot be opened, report the attempted path and error.\n"
         )
@@ -123,11 +122,14 @@ def generate_launchers(root: Path):
 
 def load_collection(root: Path) -> Collection:
     root = root.resolve()
-    for path, content in launchers(root):
+    aliases = dict(launchers(root))
+    for path, content in aliases.items():
         if not path.is_file() or path.read_text() != content:
             raise Invalid(f"{path}: missing or stale launcher. Run python3 scripts/skills.py generate-launchers")
     names = set()
     for path in sorted(source_paths(root / "skills", "**/SKILL.md")):
+        if path in aliases:
+            continue
         data = frontmatter(path)
         expected = Path("skills") / data["name"] / "SKILL.md"
         if path != root / expected:
@@ -271,15 +273,15 @@ def provider_boundaries(root: Path):
 def validate_entry_points(provider: str, native: dict, entry: dict | None = None) -> list[str]:
     if provider == "claude" and isinstance(native, dict) and {"skills", "commands"}.intersection(native):
         raise Invalid(".claude-plugin/plugin.json: declare only marketplace skills for discovery")
-    if provider != "cursor" and isinstance(entry, dict) and "commands" in entry:
+    if isinstance(entry, dict) and "commands" in entry:
         raise Invalid(f"{provider}: unexpected marketplace commands")
     manifest = entry if provider == "claude" else native
     if provider == "cursor":
-        commands = ["./" + cursor_command(name) for name in ENTRY_POINTS]
-        if not isinstance(native, dict) or native.get("skills") != [] or native.get("commands") != commands:
-            raise Invalid(f"cursor: expected empty skills and commands {commands}")
-        return commands
-    expected = [f"./skills/{name}" for name in ENTRY_POINTS]
+        if isinstance(native, dict) and "commands" in native:
+            raise Invalid("cursor: register the public aliases as skills")
+        expected = ["./" + alias_directory(name) for name in ENTRY_POINTS]
+    else:
+        expected = [f"./skills/{name}" for name in ENTRY_POINTS]
     if not isinstance(manifest, dict) or manifest.get("skills") != expected:
         raise Invalid(f"{provider}: expected skills {expected}")
     return expected
