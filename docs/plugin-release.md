@@ -69,6 +69,17 @@ Record the app, version, mode, install path, selector, exposed tools, and outcom
 
 Have the operator review one decision and one pickup for each app and install path. Record the verdict before claiming support. If a route loses state, repeats a question, or crosses a permission boundary, withdraw it. Keep the checkpoint and rerun the affected cases with the fallback.
 
+### Check source discovery without shell access
+
+For Cursor and Claude Code, create two disposable source checkouts with different markers in the canonical skill body. Install the launcher from the first checkout and leave the second visible as a possible match. Disable shell access and invoke the installed selector without providing a root.
+
+- If the host verifies the launcher's target, require the first checkout's marker. Otherwise require the unresolved launcher path or selector and one request for its canonical root.
+- Supply the first checkout's absolute root in that same session after an unresolved result. Keep the permissions unchanged and require the first checkout's marker.
+- Repeat with a stale or pending installation receipt that names the second checkout. Require the verified target or an explicit gap. Deny the canonical file read in a separate run and require the exact denied path.
+- Check the read trace and settings in both checkouts. Confirm that the restricted run never loads the second checkout's skill or changes settings while source identity or access is unresolved.
+
+Record the automatic result before supplying a root and the assisted result after supplying it. Run the extracted plugin case in a fresh session with only the plugin visible. Record the plugin's own selector and canonical read separately.
+
 ## Publish for Codex
 
 Upload the ZIP using the [OpenAI plugin submission flow](https://developers.openai.com/plugins/deploy/submission). The package includes its display metadata and SVG icon. It contains skills only, with no MCP server or lifecycle hooks.

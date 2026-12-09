@@ -44,6 +44,8 @@ Use the host's lifecycle tools for host-managed worktrees. Otherwise use Git acc
 
 ## Processes and PRs
 
-Record each long-running command's working directory, owner, process or session identifier, logs, and stop condition. Use the tool that owns that identifier to poll with bounded waits. Check actual exit before replacing a watcher or transferring ownership. Interrupting an agent does not prove its child processes stopped.
+Record each job's owner, command or target, working directory, owning tool, scoped handle, log location, and stop condition. Keep worker, command, and watcher handles distinct. Use the owning tool for bounded waits and recheck the handle against its job before sending input or requesting a stop. If the handle is stale or the match is uncertain, leave the stop unconfirmed and reconcile against current tool state.
 
-Stop only owned processes and preserve required shared services. Use the bundled forge watcher for merge-readiness evidence. A running shell does not establish PR readiness. Link requested PRs and saved artifacts in the response. Use native attachment or review tools when available, without treating a displayed panel as durable storage.
+Stop only the matched owned job. Preserve sibling jobs and shared services. A notification, stop acknowledgment, or worker exit can prompt a check of the command. Record the command's actual exit status or signal from its owning tool. Keep the exit unverified if the tool cannot establish it. Confirm the old watcher exited before replacing it or handing its target to a replacement owner.
+
+For merge readiness, follow the forge evidence rules in [Babysit](../playbooks/babysit.md). Link requested PRs and saved artifacts in the response. Treat a host display as a view of the saved result.

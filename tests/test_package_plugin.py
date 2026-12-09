@@ -39,17 +39,21 @@ class AdapterResolutionTests(unittest.TestCase):
             ):
                 for skill in ("mode", "setup", "goal"):
                     with self.subTest(provider=provider, skill=skill, install="source"):
-                        entry = (home / discovery / (prefix + skill) / "SKILL.md").resolve(strict=True)
+                        installed = home / discovery / (prefix + skill) / "SKILL.md"
+                        entry = installed.resolve(strict=True)
                         if prefix:
-                            target, = re.findall(r"\S+/skills/[a-z-]+/SKILL\.md", entry.read_text())
-                            entry = (entry.parent / target).resolve(strict=True)
+                            launcher = installed.read_text()
+                            launcher_path, = re.findall(r"`(providers/prefixed-skills/[^`]+/SKILL\.md)`", launcher)
+                            canonical_path, = re.findall(r"`(skills/[^`]+/SKILL\.md)`", launcher)
+                            self.assertEqual(entry.relative_to(SOURCE), Path(launcher_path))
+                            entry = (entry.parents[3] / canonical_path).resolve(strict=True)
                         self.check_adapter(SOURCE, entry, skill, provider, label)
                     with self.subTest(provider=provider, skill=skill, install="plugin"):
                         self.check_adapter(plugin, plugin / "skills" / skill / "SKILL.md", skill, provider, label)
 
     def check_adapter(self, root, entry, skill, provider, label):
         self.assertEqual(entry, root / "skills" / skill / "SKILL.md")
-        link, = re.findall(r"\]\(([^)#]*providers/README\.md)(?:#[^)]+)?\)", entry.read_text())
+        link, = set(re.findall(r"\]\(([^)#]*providers/README\.md)(?:#[^)]+)?\)", entry.read_text()))
         index = (entry.parent / link).resolve(strict=True)
         self.assertEqual(index, root / "providers/README.md")
         target, = re.findall(rf"^\| {label} \| \[[^]]+\]\(([^)]+)\)", index.read_text(), re.MULTILINE)

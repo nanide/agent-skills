@@ -35,7 +35,7 @@ Remaining triggers:
 - Docs, RFCs, readmes, PR descriptions, or commit messages → the [technical-writing](../technical-writing/SKILL.md) skill (`technical-writing`).
 - Before commit → the bundled [diff cleanup](references/diff-cleanup.md) checklist.
 - Before review → the [no-comments](../no-comments/SKILL.md) skill (`no-comments`).
-- For real-surface verification, first find and read the applicable project verification skill and testing runbook. Use their launcher, ownership rules, and evidence requirements. If the project has no matching verifier, use the available tools on the requested surface. Follow repository target and service-recovery approvals. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.
+- For real-surface verification, first find and read the applicable project verification skill and testing runbook. Use their launcher, ownership rules, and evidence requirements. For web checks, follow [Verify in a browser](#verify-in-a-browser). For other surfaces without a matching verifier, use the available tools on the requested surface. Follow repository target and service-recovery approvals. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.
 - Running a benchmark, measuring perf yourself, or reporting a speedup or regression you measured → the [benchmark-checklist](../benchmark-checklist/SKILL.md) skill before you report or act on the number.
 - PR work, including bodies, titles, creation, review, and metadata → use [Work on a PR](#work-on-a-pr) below. Read only the instructions for the requested operation. Editing PR guidance itself is skill authoring.
 - Any PR-status request ("babysit this", "get it green", "address the bugbot comments", and most often "check on PR X" or "anything outstanding on X") → the **Babysit** playbook (`playbooks/babysit.md`). Never triggered by merely opening a PR. Declare its mode before polling. The playbook's step 1 owns the request-to-mode mapping. A phase delegate returns its report without starting an unassigned monitor.
@@ -43,6 +43,12 @@ Remaining triggers:
 - Bugbot or the agentic security review commented → skeptical posture. They catch real bugs and also file non-issues and nitpicks, so assess each on its merits and dismiss noise with a concrete reason instead of churning code. Triage fix / dismiss / ask per `references/bugbot-triage.md`.
 - Broken skill mid-task → report the concrete limitation and continue independent authorized work. Modify the skill only within the requested scope.
 - Long, autonomous, or multi-phase work, or any task the user steps away from to review later ("going to bed", "trust it when i'm back", "continue until X") → a decision trail via the [show-me-your-work](../show-me-your-work/SKILL.md) skill. Commit it when stakes need an auditable record. Keep it local otherwise.
+
+## Verify in a browser
+
+Identify the browser runner, profile, and signed-in session required by the task or project. Confirm the context before opening or interacting with the target tab. For an automated check, use the project's specified runner and its managed profile. For a local page with no session or runner requirement, choose an available permitted browser using the [active provider adapter](../../providers/README.md#capability-contract).
+
+If a required context is unavailable, leave the affected check open until you can use that context. Report the exact missing proof and ask for the context only if the user must provide it. Run independent checks in their permitted contexts. For each completed check, record the target, interaction, and visible outcome with a screenshot or assertion.
 
 ## Ask once
 

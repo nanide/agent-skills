@@ -12,9 +12,13 @@ In interactive sessions, use `AskUserQuestion` for choices it can express. Finis
 
 To trace a symbol, use code navigation when a language server is available. Read the returned definition to verify the match. If navigation is unavailable or finds no definition, search the checkout and inspect the source.
 
+Follow [Verify in a browser](../../skills/mode/SKILL.md#verify-in-a-browser). When the task leaves the browser choice open, use Claude in Chrome if its extension is connected and authorized, or another available permitted browser. Check which Chrome profile the extension controls before using it for a required session.
+
 Use the available subagent tool and its current schema. Shared prompt templates do not register custom agents. Pass the selected skill's real path and required context explicitly. Use only supported model and effort settings. See the official [subagent documentation](https://code.claude.com/docs/en/sub-agents) and the [shared delegation policy](../../skills/mode/references/delegation.md).
 
 For a fresh assignment, select a non-fork subagent. A fork inherits the parent conversation. For a continuation, use the existing agent ID when the active tool supports it. Report any inherited history or uncertainty about what the agent received.
+
+For a background command, save the returned task ID with the command and owner. Use `Monitor` when exposed for wakeups and `TaskStop` when exposed to stop the matched task ID. Use the active schema to read the command's final status. A monitor event prompts a status check. If these tools are missing, use the available command session tools and record any exit you cannot verify. Follow [Processes and PRs](../../skills/mode/references/execution-state.md#processes-and-prs).
 
 Follow [Progress display](../../skills/mode/references/execution-state.md#progress-display) using one checklist family. When authorized, inspect tasks with `TaskList` and `TaskGet` before using `TaskCreate` or `TaskUpdate`. Use `TodoWrite` as an alternative when available and safe. Avoid `EnterPlanMode` and `ExitPlanMode` solely to display progress.
 

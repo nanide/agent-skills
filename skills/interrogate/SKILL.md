@@ -47,6 +47,8 @@ Before reporting, check whether the source changed since the snapshot. Name the 
 
 ## Output
 
+For each verified actionable finding, record the reviewed path, diff side, and narrow line range. Before linking or annotating a live line, check those coordinates and their source against the destination. Resolve staged and unstaged versions separately when both exist. If the destination has drifted or its source cannot be verified, link the exact reviewed revision or retained snapshot. Refresh the evidence before using a new location. Use the active [provider adapter](../../providers/README.md) for display. Show each finding once and keep non-actionable context in chat.
+
 Report the following:
 
 - **Intent and scope.** State the goal, base or named files, reviewed snapshot, included local changes, and any drift.

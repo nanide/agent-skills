@@ -282,6 +282,12 @@ class InstallerTests(unittest.TestCase):
             cli.install_provider(collection, "claude", self.target, "install", False)
             other = self.base / "release"
             shutil.copytree(self.root, other, symlinks=True)
+            launcher = self.target / "nanide-mode/SKILL.md"
+            canonical = Path("skills/mode/SKILL.md")
+            with (self.root / canonical).open("a") as stream:
+                stream.write("Original workflow marker.\n")
+            with (other / canonical).open("a") as stream:
+                stream.write("Replacement workflow marker.\n")
             replacement = cli.load_collection(other)
             original_replace = os.replace
             calls = 0
@@ -297,6 +303,21 @@ class InstallerTests(unittest.TestCase):
                 with patch.object(os, "replace", interrupt):
                     with self.assertRaises(OSError):
                         cli.install_provider(replacement, "claude", self.target, "install", False)
+            record = cli.state_dir(self.target) / "provider-install.json"
+            pending = json.loads(record.read_text())
+            self.assertIn("prior_links", pending)
+            stale = {key: value for key, value in pending.items() if key != "prior_links"}
+            try:
+                for receipt in (pending, stale):
+                    self.write_json(record, receipt)
+                    recorded = Path(json.loads(record.read_text())["links"]["nanide-mode"]) / "SKILL.md"
+                    self.assertEqual(recorded, other / launcher.resolve().relative_to(self.root))
+                    verified = launcher.resolve(strict=True)
+                    self.assertNotEqual(verified, recorded)
+                    self.assertIn("Original workflow marker.", (verified.parents[3] / canonical).read_text())
+                    self.assertIn("Replacement workflow marker.", (recorded.parents[3] / canonical).read_text())
+            finally:
+                self.write_json(record, pending)
             with self.assertRaises(cli.Invalid):
                 cli.install_provider(collection, "claude", self.target, "install", False)
             cli.install_provider(replacement, "claude", self.target, "install", False)
@@ -971,7 +992,8 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse(destination.is_symlink())
 
     def test_prefixed_source_adapter_preserves_metadata_and_canonical_context(self):
-        canonical = self.root / "skills/mode/SKILL.md"
+        relative_skill = Path("skills/mode/SKILL.md")
+        canonical = self.root / relative_skill
         canonical.write_text(canonical.read_text().replace("description: A test skill.", "description: Routing example.\nuser-invocable: false\nallowed-tools: Read"))
         metadata = canonical.parent / "agents/openai.yaml"
         metadata.parent.mkdir()
@@ -987,16 +1009,58 @@ class InstallerTests(unittest.TestCase):
             self.command("install", "--provider", provider)
             installed = (target / "nanide-mode/SKILL.md").resolve()
             self.assertEqual(installed, router)
-            self.assertEqual((installed.parent / "../../../skills/mode/SKILL.md").resolve(), canonical)
+            self.assertEqual(installed.parents[3] / relative_skill, canonical)
             self.assertIn("canonical skill's absolute path", installed.read_text())
             self.assertTrue((target / "nanide-setup/SKILL.md").is_file())
         canonical.write_text(canonical.read_text() + "A live workflow edit.\n")
-        self.assertIn("A live workflow edit.", (router.parent / "../../../skills/mode/SKILL.md").read_text())
+        self.assertIn("A live workflow edit.", (router.parents[3] / relative_skill).read_text())
         self.command("validate")
         relocated = self.base / "relocated"
         shutil.copytree(self.root, relocated, symlinks=True)
         moved = relocated / router.relative_to(self.root)
-        self.assertEqual((moved.parent / "../../../skills/mode/SKILL.md").resolve(), relocated / "skills/mode/SKILL.md")
+        self.assertEqual(moved.read_bytes(), router.read_bytes())
+        self.assertIn("A live workflow edit.", (moved.parents[3] / relative_skill).read_text())
+
+    def test_prefixed_launchers_keep_two_checkout_roots_distinct(self):
+        other = self.base / "release"
+        shutil.copytree(self.root, other, symlinks=True)
+        relative_skill = Path("skills/mode/SKILL.md")
+        checkouts = ((self.root, "First workflow marker."), (other, "Second workflow marker."))
+        for root, marker in checkouts:
+            with (root / relative_skill).open("a") as stream:
+                stream.write(f"{marker}\n")
+
+        relative_launcher = Path("providers/prefixed-skills/nanide-mode/SKILL.md")
+        for provider in ("cursor", "claude"):
+            for root, marker in checkouts:
+                with self.subTest(provider=provider, checkout=root.name):
+                    target = self.base / provider / root.name
+                    self.command("install", "--provider", provider, "--target-dir", str(target), root=root)
+                    installed = target / "nanide-mode/SKILL.md"
+                    verified = installed.resolve(strict=True)
+                    self.assertEqual(verified, root / relative_launcher)
+                    instructions = installed.read_text()
+                    self.assertIn(f"`{relative_launcher}`", instructions)
+                    self.assertIn(f"`{relative_skill}`", instructions)
+                    for source_root in (verified.parents[3], root):
+                        canonical = source_root / relative_skill
+                        self.assertEqual(cli.frontmatter(canonical)["name"], "mode")
+                        self.assertEqual(canonical.read_text().splitlines()[-1], marker)
+
+    def test_prefixed_launcher_reports_denied_canonical_read(self):
+        self.command("install", "--provider", "claude", "--target-dir", str(self.target))
+        launcher = self.target / "nanide-mode/SKILL.md"
+        canonical = launcher.resolve(strict=True).parents[3] / "skills/mode/SKILL.md"
+        canonical.chmod(0)
+        try:
+            if os.access(canonical, os.R_OK):
+                self.skipTest("Permission masking does not deny reads for this test user")
+            with self.assertRaisesRegex(cli.Invalid, "Permission denied") as denied:
+                cli.frontmatter(canonical)
+            self.assertIn(str(canonical), str(denied.exception))
+            self.assertIn("`skills/mode/SKILL.md`", launcher.read_text())
+        finally:
+            canonical.chmod(0o644)
 
     def test_source_adapter_generation_rejects_stale_missing_and_extra_files(self):
         directory = self.root / "providers/prefixed-skills"

@@ -12,6 +12,8 @@ Use the ask question tool when the current client offers it and supports the ans
 
 To locate unfamiliar code, use semantic search when the workspace index is available. Verify the file and symbol in source. For known paths, read the file directly. If the index is unavailable, search the checkout by text.
 
+Follow [Verify in a browser](../../skills/mode/SKILL.md#verify-in-a-browser). When the task leaves the browser choice open, use Cursor's browser if it is available and can reach the target, or another available permitted browser. Check which session the tool controls before using it for a required profile or account.
+
 Use the current subagent tool when exposed. Inspect its schema before choosing a model, background mode, or agent type. Do not assume upstream pstack's model names or registered agent types exist. Shared agent prompt files are brief templates. Follow the [shared delegation policy](../../skills/mode/references/delegation.md).
 
 A new [Cursor subagent](https://cursor.com/docs/subagents) starts with the context supplied in its prompt. Use a resume ID only for a continuation when the active tool supports it. If another execution mode leaves inheritance unspecified, report it as unknown.

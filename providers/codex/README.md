@@ -12,7 +12,7 @@ See [autocomplete entry points](../README.md#autocomplete-entry-points) for the 
 
 For a decision that allows a typed answer, prefer `request_user_input_async` when exposed. Include suggestions only when useful. Use `request_user_input` only in Plan mode when its choices fit. If neither fits, ask in chat. Reserve `send_message_to_user_async` for important updates.
 
-To show a saved plan, link the verified file and use the desktop panel when available. Follow [Plans and checkpoints](execution-state.md#plans-and-checkpoints) for display status. For a review, keep the findings and evidence in chat if the review panel is unavailable. Neither opening a panel nor suggesting the user's `/review` command proves independent review.
+To show a saved plan, link the verified file and use the desktop panel when available. Follow [Plans and checkpoints](execution-state.md#plans-and-checkpoints) for display status. Follow [Review findings](execution-state.md#review-findings) to verify locations and display findings in chat. Neither opening a panel nor suggesting the user's `/review` command proves independent review.
 
 Use the exposed collaboration tools for spawning, messaging, inspection, and waiting. Check the current schema for model overrides and inheritance restrictions. Omit model and effort overrides for inherited roles. Shared agent prompt files are brief templates, not registered agent types.
 
@@ -21,6 +21,8 @@ For a fresh delegate, set `fork_turns="none"` on `spawn_agent` when available. I
 Read [execution state](execution-state.md) when native Goals, scheduling, managed worktrees, command sessions, or artifact attachments are involved. These tools vary across hosts. Their absence does not prevent ordinary local work or durable checkpoints.
 
 Use scoped conversation tools only when available and authorized. A summary is not a complete transcript. Do not scan unrelated private history to compensate for a missing tool.
+
+Follow [Verify in a browser](../../skills/mode/SKILL.md#verify-in-a-browser). When the task leaves the browser choice open, use an available Codex browser or managed Chrome DevTools session that can reach the target. Check which browser the tool controls before using it for a required profile or signed-in session.
 
 ## Configuration and migration
 
