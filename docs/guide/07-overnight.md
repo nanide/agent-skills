@@ -20,7 +20,7 @@ Make the loop autonomous only after all four hold. Until then, run it while you 
 A good handoff has the goal, the finish condition, permissions, and an escape hatch. It doesn't need to be long:
 
 ```text
-$mode im going to bed. migrate every caller to the new parser in a fresh worktree off <base>.
+$nanide:mode im going to bed. migrate every caller to the new parser in a fresh worktree off <base>.
 done means zero old callers, all parser fixtures pass, old api deleted.
 keep a decision log. don't ask me before committing.
 keep working until done. if you're truly stuck after a few hours, stop and write up why.
@@ -35,9 +35,9 @@ Walk through what each line buys you:
 - An active chat can continue working within its execution limits. It watches a specific job through completion in that session. Explicit requests for future reminders or standing reports use the provider's scheduler when supported. The [Autonomous run playbook](../../skills/mode/playbooks/autonomous-run.md) distinguishes those cases.
 - The escape hatch lets it stop at a genuine dead end and write up why, which beats eight hours of creative goal reinterpretation.
 
-When you step away, `$mode` keeps the task playbook and records the exit condition, checkpoint, and decision trail. If the migration leaves a consequential workflow decision open, [`figure-it-out`](../../skills/figure-it-out/SKILL.md) designs the missing phases.
+When you step away, `$nanide:mode` keeps the task playbook and records the exit condition, checkpoint, and decision trail. If the migration leaves a consequential workflow decision open, [`figure-it-out`](../../skills/figure-it-out/SKILL.md) designs the missing phases.
 
-To track this migration as a Goal, begin the same prompt with [`$goal`](../../skills/goal/SKILL.md). Goal saves a plan with completion checks and uses native Goal tracking when the host supports it.
+To track this migration as a Goal, begin the same prompt with [`$nanide:goal`](../../skills/goal/SKILL.md). Goal saves a plan with completion checks and uses native Goal tracking when the host supports it.
 
 To stop a run on purpose, tell the agent to pause, with an explicit pause request. The [Pause safely playbook](../../skills/mode/playbooks/pause-safely.md) finishes or backs out of the current step, commits a work-in-progress checkpoint, and writes a resume note. A fresh chat picks the work up from that note through the Session pickup playbook. Saying "keep going" never triggers a pause.
 
@@ -64,7 +64,7 @@ Start with the [decision trail](../../skills/show-me-your-work/SKILL.md). Follow
 When you're back, ask for the run in review form:
 
 ```text
-$mode use show-me-your-work to catch me up on what you did last night
+$nanide:mode use show-me-your-work to catch me up on what you did last night
 ```
 
 Before the skill hands back its summary, it spawns an independent reviewer to read the trail and available conversation evidence, and the reply ends with an Attention section listing what deserves your scrutiny. The report states whether reviewers used the same or different models and identifies missing transcript evidence. Read that section first, then the log rows it points at. You're auditing decisions, not re-reading the whole night.
@@ -78,19 +78,19 @@ The contract above drives one task to one finish condition. Some nights hold mor
 [Autopilot-full](../../skills/mode/playbooks/autopilot-full.md) runs a queue of independent PRs to merged. Each PR gets one owner agent that carries it from build through merge, and no owner merges on its own verdict. A swarm of fresh verifiers checks the owner's code-ready head. A later rebase or minor fix gets one fresh verifier, and only new behavior or a large new diff calls the full swarm again. Only a clean verdict on the patch that merges authorizes the merge:
 
 ```text
-$mode full autopilot on this queue. each item is independent. i want them merged by morning.
+$nanide:mode full autopilot on this queue. each item is independent. i want them merged by morning.
 ```
 
 [Autopilot-stack](../../skills/mode/playbooks/autopilot-stack.md) runs the same owner loop but ships nothing. You wake up to one linear base-branch stack with a verifier's verdict on every link, and you review and land it yourself. Pick it over Autopilot-full when the changes are coupled, or when you want your own eyes on the work before anything merges:
 
 ```text
-$mode autopilot these five changes but stack them, don't ship. i'll land the stack in the morning.
+$nanide:mode autopilot these five changes but stack them, don't ship. i'll land the stack in the morning.
 ```
 
 [Orchestrate](../../skills/mode/playbooks/orchestrate.md) is for a program that outlives any single agent: multi-day, many stacked PRs, fleets of subagents under one standing coordinator chat. The coordinator authors briefs, collects what its subagents finish, keeps the lowest unmerged PR green, and never writes code itself. It's deliberately heavy machinery. If one agent could finish the work in a session, the playbook itself routes you back to the overnight contract above:
 
 ```text
-$mode orchestrate the store migration. own it until every package is converted and merged. i'll check in twice a day.
+$nanide:mode orchestrate the store migration. own it until every package is converted and merged. i'll check in twice a day.
 ```
 
 ## Run many projects in parallel
@@ -102,7 +102,7 @@ For later continuation or recurring checks, explicitly request an automation. Th
 A local schedule depends on the host's availability. Do not promise that work continues with a closed laptop. Report the actual schedule result and any missing execution capability.
 
 ```text
-$mode plan this store migration using the existing code and prior review evidence. once i approve the plan, build the stack for me to review. keep a decision log.
+$nanide:mode plan this store migration using the existing code and prior review evidence. once i approve the plan, build the stack for me to review. keep a decision log.
 ```
 
 

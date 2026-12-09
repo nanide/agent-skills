@@ -1,12 +1,12 @@
 # Set up Nanide skills
 
-Install the collection from its source checkout using the [installation instructions](../../README.md#install-a-source-checkout). Use `--provider all` to install once for all supported providers. Select one provider explicitly when you need a project-specific target. Each provider installation links five entry points into its discovery directory. See [provider adapters](../../providers/README.md) for paths. Use `--target-dir` for a project installation.
+Install Nanide through your client's plugin manager. Follow the [installation steps for your client](../../README.md#install-as-a-plugin).
 
-The examples in this guide use Codex source selectors such as `$mode`, `$goal`, and `$setup`. Cursor and Claude Code source installations use `/nanide-mode`, `/nanide-goal`, and `/nanide-setup`. On any of these installs, ask mode to use a helper by name. For plugin selectors, see the [plugin guide](../plugins.md).
+The examples use Codex plugin selectors. Use the [selector table](../../README.md#use-the-skills) for Cursor and Claude Code. In any client, you can ask mode to use a helper by name.
 
 ## Pick your models
 
-Invoke `$setup` to inspect the defaults in [agent-config.json](../../agent-config.json) or change the ignored `providers/<provider>/config.local.json` override. Every unconfigured role inherits the parent chat's model. `auto` and `inherit-parent` both omit model and reasoning overrides.
+Invoke `$nanide:setup` to inspect the defaults in [agent-config.json](../../agent-config.json) or save model choices to `providers/<provider>/config.local.json` inside the installed plugin. Every unconfigured role inherits the parent chat's model. `auto` and `inherit-parent` both omit model and reasoning overrides.
 
 An explicit role override contains `model` and optionally `reasoning_effort`. Use only values supported by the current subagent tool. A panel role can contain a list of overrides. Its length sets the reviewer count. Otherwise `panel_size` sets the count, with two as the default. Queue reviewers within the available concurrency limit.
 
@@ -25,11 +25,9 @@ Use fewer reviewers when independent coverage does not need more. Choose support
 ## Run your first task
 
 ```text
-$mode add a --json flag to this command. text output stays byte-identical. verify both.
+$nanide:mode add a --json flag to this command. text output stays byte-identical. verify both.
 ```
 
-The mode selects a playbook and tracks its steps in the available plan tool or a concise checklist. Follow-ups retain the current task's scope. Start a fresh chat to check discovery after installing or editing skills. If discovery has not refreshed, attach the installed `SKILL.md` by its absolute path.
+Start a fresh chat after installing or updating the plugin. Mode selects a playbook, tracks its steps in the available plan tool or a checklist, and loads the bundled helpers it needs. Follow-ups keep the current task's scope.
 
-Provider metadata defines host-specific invocation policies. Invoking the mode can load sibling skills needed for the task. It does not change unrelated chats or install a persistent application mode.
-
-Next: [Route work through `$mode`](./02-nanide-mode.md).
+Next: [Route work through `$nanide:mode`](./02-nanide-mode.md).

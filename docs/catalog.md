@@ -1,21 +1,19 @@
 # Skill catalog
 
-The examples use Codex source selectors. Source installations expose `mode`, `goal`, `help`, `audit`, and `setup`. In Codex, start with `$mode`. In Cursor or Claude Code, use `/nanide-mode`. Mode reads the other skills from the same checkout.
-
-Plugin installations use namespaced selectors such as `$nanide:mode` in Codex or `/nanide:mode` in Claude Code. See the [plugin guide](plugins.md) for each host and [collection selection](installation.md#choose-a-collection-for-the-task) for repository defaults.
+The examples use Codex plugin selectors such as `$nanide:mode`. In Cursor, type `/` and choose the named skill from Nanide in the picker. In Claude Code, use `/nanide:` in place of `$nanide:`. See the [selector table](../README.md#use-the-skills) and [collection selection](../skills/mode/SKILL.md#select-a-collection-for-the-task) for repository defaults.
 
 Choose `mode` to do ordinary work, `goal` to track an explicit objective through acceptance, `help` to choose a workflow, `audit` to check completed changes, and `setup` to configure model roles. You can change direction in the same chat. See [steering examples](guide/02-nanide-mode.md#steer-the-current-task).
 
 ## Skills
 
-[`$mode`](../skills/mode/SKILL.md) runs most of these for you when a step needs them (`how`, `why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). To request a particular helper, name it in your prompt.
+[`$nanide:mode`](../skills/mode/SKILL.md) runs most of these for you when a step needs them (`how`, `why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). To request a particular helper, name it in your prompt.
 
 ```
-$mode use how to trace run cancellation. do we have an n+1 when we look up every run to cancel?
+$nanide:mode use how to trace run cancellation. do we have an n+1 when we look up every run to cancel?
 ```
 
 ```
-$mode use interrogate to review this pr.
+$nanide:mode use interrogate to review this pr.
 ```
 
 <details>
@@ -23,9 +21,9 @@ $mode use interrogate to review this pr.
 
 | skill | use it when |
 |---|---|
-| [`$mode`](../skills/mode/SKILL.md) | default entry point for any non-trivial task, including PR writing, creation, review, metadata, status, CI, and shipping within the requested scope. |
-| [`$goal`](../skills/goal/SKILL.md) | start or continue a task of any duration with a saved plan, completion checks, and native Goal tracking when available. |
-| [`$help`](../skills/help/SKILL.md) | you're new to the collection, or unsure which skill, playbook, or principle fits. answers questions about workflows. For an action request, it runs the appropriate skill within the requested scope. |
+| [`$nanide:mode`](../skills/mode/SKILL.md) | default entry point for any non-trivial task, including PR writing, creation, review, metadata, status, CI, and shipping within the requested scope. |
+| [`$nanide:goal`](../skills/goal/SKILL.md) | start or continue a task of any duration with a saved plan, completion checks, and native Goal tracking when available. |
+| [`$nanide:help`](../skills/help/SKILL.md) | you're new to the collection, or unsure which skill, playbook, or principle fits. answers questions about workflows. For an action request, it runs the appropriate skill within the requested scope. |
 | [`in-your-own-words`](../skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. ask mode to use `in-your-own-words`. |
 | [`reframe`](../skills/reframe/SKILL.md) | you want technical terms for a problem and a rewritten description. Reframe uses observable signs to distinguish possible meanings and checks each term against a source. |
 | [`sharpen`](../skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt. it asks the executor to test choices an experiment can settle and leaves product preferences to you. doesn't do the task. ask mode to use `sharpen`. |
@@ -38,11 +36,11 @@ $mode use interrogate to review this pr.
 | [`architect`](../skills/architect/SKILL.md) | a consequential design choice has viable alternatives and needs the caller's usage, types, and module shape settled first. |
 | [`arena`](../skills/arena/SKILL.md) | you want N parallel attempts at the same thing, then to grab the best parts of each. |
 | [`swarm`](../skills/swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
-| [`$audit`](../skills/audit/SKILL.md) | you want completed task changes checked against applicable skills and instructions, with corrections within the existing task authorization. |
+| [`$nanide:audit`](../skills/audit/SKILL.md) | you want completed task changes checked against applicable skills and instructions, with corrections within the existing task authorization. |
 | [`interrogate`](../skills/interrogate/SKILL.md) | you have a diff and want independent reviewers to try to break it, including a strict code-quality lens. |
 | [`automate-me`](../skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
 | [`make-bot-ui`](../skills/make-bot-ui/SKILL.md) | you want a dashboard for a supported, authorized automation endpoint. |
-| [`$setup`](../skills/setup/SKILL.md) | you want to pick which models the collection uses per role. checks supported models and updates the ignored local configuration. |
+| [`$nanide:setup`](../skills/setup/SKILL.md) | you want to pick which models the collection uses per role. checks supported models and updates the ignored local configuration. |
 | [`reflect`](../skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 | [`correct`](../skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
 | [`teach`](../skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs `how` and `why` and weaves one plain explanation, built up diagram by diagram. |
@@ -67,46 +65,46 @@ $mode use interrogate to review this pr.
 
 ### examples
 
-Start with [`$mode`](../skills/mode/SKILL.md) and the result you want. Name a helper when you want a specific workflow.
+Start with [`$nanide:mode`](../skills/mode/SKILL.md) and the result you want. Name a helper when you want a specific workflow.
 
 
 <details>
 <summary>all the examples</summary>
 
 ```
-bug fix:           $mode this pr has a subtle bug where the scroll drifts every 750ms even
+bug fix:           $nanide:mode this pr has a subtle bug where the scroll drifts every 750ms even
                    when idle. repro first, then fix and verify.
-perf:              $mode a big list takes a second or two to load even though we virtualize.
+perf:              $nanide:mode a big list takes a second or two to load even though we virtualize.
                    run a cpu trace and tell me why.
-feature:           $mode build a small feature behind a feature flag. verify it really works.
-prototype:         $mode build two prototypes of the markdown renderer so we can compare.
+feature:           $nanide:mode build a small feature behind a feature flag. verify it really works.
+prototype:         $nanide:mode build two prototypes of the markdown renderer so we can compare.
                    spawn an agent for each.
-multi-phase:       $mode open source these skills as a plugin. nothing internal leaks, work
+multi-phase:       $nanide:mode open source these skills as a plugin. nothing internal leaks, work
                    in a temp dir, show me the dependency graph first.
-overnight run:     $mode i'm going to bed. land the stack only after required checks pass. i want
+overnight run:     $nanide:mode i'm going to bed. land the stack only after required checks pass. i want
                    everything merged by morning.
-babysit:           $mode check on pr 123. anything outstanding?
-visual parity:     $mode the row spacing is too tall when this flag is on. the second image
+babysit:           $nanide:mode check on pr 123. anything outstanding?
+visual parity:     $nanide:mode the row spacing is too tall when this flag is on. the second image
                    is correct. repro and fix until it matches.
-figure it out:     $mode i'm stepping away. migrate every caller from the synchronous store
+figure it out:     $nanide:mode i'm stepping away. migrate every caller from the synchronous store
                    to the new async one, keeping behavior identical. i want to trust it was done
                    right when i'm back.
-how:               $mode use how to trace run cancellation. do we have an n+1 when we look up every run to cancel?
-why:               $mode use why to find out why this feature flag is still off.
-architect:         $mode use architect to design instrumentation that avoids false positives.
-arena:             $mode use arena with my prompt verbatim. i want to compare their proposals
+how:               $nanide:mode use how to trace run cancellation. do we have an n+1 when we look up every run to cancel?
+why:               $nanide:mode use why to find out why this feature flag is still off.
+architect:         $nanide:mode use architect to design instrumentation that avoids false positives.
+arena:             $nanide:mode use arena with my prompt verbatim. i want to compare their proposals
                    with yours.
-swarm:             $mode use swarm to check every package under packages/ against its check.sh. one worker per
+swarm:             $nanide:mode use swarm to check every package under packages/ against its check.sh. one worker per
                    package. one report.
-interrogate:       $mode use interrogate to review this pr.
-tdd:               $mode use tdd to implement the agreed change.
-unslop:            $mode use unslop to tighten the new prose.
-reflect:           $mode use reflect. that took too long. capture what we learned so the next run doesn't
+interrogate:       $nanide:mode use interrogate to review this pr.
+tdd:               $nanide:mode use tdd to implement the agreed change.
+unslop:            $nanide:mode use unslop to tighten the new prose.
+reflect:           $nanide:mode use reflect. that took too long. capture what we learned so the next run doesn't
                    repeat it.
-correct:           $mode use correct.
-show-me-your-work: $mode use show-me-your-work to keep a decision trail i can review when i'm back.
-automate-me:       $mode use automate-me.
-help:              $help which skill should i use to review this branch?
+correct:           $nanide:mode use correct.
+show-me-your-work: $nanide:mode use show-me-your-work to keep a decision trail i can review when i'm back.
+automate-me:       $nanide:mode use automate-me.
+help:              $nanide:help which skill should i use to review this branch?
 ```
 
 </details>

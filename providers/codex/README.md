@@ -1,12 +1,8 @@
 # Codex adapter
 
-For plugin installation, follow the [plugin guide](../../docs/plugins.md). Select `$nanide:mode` when the plugin selector is available.
-
-For a source checkout, install with `python3 scripts/skills.py install --provider codex`. Personal discovery uses `~/.agents/skills`. Use `--target-dir /path/to/project/.agents/skills` for a project. Refresh discovery in a new session. Select `$mode` or another installed entry point. Ask for helpers by name, for example `$mode use how to trace a retry`. See the official [skills documentation](https://developers.openai.com/codex/skills/).
+After [installing the plugin in Codex](../../docs/plugins.md#install-in-codex), start a fresh chat and select `$nanide:mode`. To request a helper, enter `$nanide:mode use how to trace a retry`.
 
 Provider-specific UI and invocation metadata lives under `skills/` in this folder. Conventional `agents/openai.yaml` entries in the shared skills link to it. Preserve these policies when editing instructions.
-
-See [autocomplete entry points](../README.md#autocomplete-entry-points) for the installed list and helper access.
 
 ## Tools
 
@@ -24,6 +20,6 @@ Use scoped conversation tools only when available and authorized. A summary is n
 
 Follow [Verify in a browser](../../skills/mode/SKILL.md#verify-in-a-browser). When the task leaves the browser choice open, use an available Codex browser or managed Chrome DevTools session that can reach the target. Check which browser the tool controls before using it for a required profile or signed-in session.
 
-## Configuration and migration
+## Configuration
 
-Follow the [shared configuration precedence](../README.md#configuration). Personal choices belong in `providers/codex/config.local.json`. Run `python3 scripts/skills.py migrate-config --dry-run`, then omit `--dry-run`, to move an existing root `codex-config.local.json` there. The command preserves bytes, refuses a conflicting destination, and removes the old file only after a successful copy. Legacy import receipts remain provenance, not active instructions.
+Save personal choices in `providers/codex/config.local.json` inside the installed plugin. [Configuration precedence](../README.md#configuration)

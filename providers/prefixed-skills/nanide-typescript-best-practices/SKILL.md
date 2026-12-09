@@ -4,8 +4,6 @@ description: TypeScript best practices. Use when reading or editing any .ts or .
   file.
 ---
 
-Use the host's verified symlink target for this exact launcher or resolve it with an authorized read-only path tool. Take the checkout root from the verified `providers/prefixed-skills/nanide-typescript-best-practices/SKILL.md` path. If the target cannot be verified, use the absolute Nanide checkout root explicitly supplied for this invocation by the user or trusted host context. A discovery path, search result, or installer receipt cannot verify the target. The receipt can be stale or record a pending link change.
-
-If neither source establishes the root, report the unresolved launcher path or the `nanide-typescript-best-practices` selector if the path is unavailable. Ask once for its canonical checkout root. If a supplied root conflicts with a verified target, report the conflict and ask which source to use before proceeding.
+Verify this launcher's location at `providers/prefixed-skills/nanide-typescript-best-practices/SKILL.md` using the host or an authorized read-only path resolver. If unavailable, use the absolute installation root supplied by the user or trusted host for this invocation. Search results and installer receipts cannot establish identity. If the root is unknown or conflicts with a verified location, stop and report the launcher path or `nanide-typescript-best-practices`. Ask once which installation to use.
 
 From the established root, read `skills/typescript-best-practices/SKILL.md` in full. Verify that its frontmatter names `typescript-best-practices`. If the file is missing, access is denied, or the name differs, report that path and the problem. While source identity or access is unresolved, stop this workflow before reading another copy or changing settings. Follow the verified skill for the user's task. Use the canonical skill's absolute path for all relative references and in every delegate brief.

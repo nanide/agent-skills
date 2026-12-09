@@ -35,7 +35,7 @@ Move any Accepted item that a lint rule, script, metadata flag, or runtime check
 
 ## 5. Apply
 
-Resolve the target skill through symlinks before proposing edits. Never edit a copy under `plugins/cache/` or a generated provider entry point. Locate its canonical source checkout and name the destination in the proposed edit. For Nanide, edit the canonical file under `skills/` in that checkout. If the source is unavailable, report the missing destination and keep the proposal in the report until the user supplies it. Do not create a replacement installation or publish changes without authorization.
+Name the editable destination before proposing a change. Keep installed plugins and generated files intact. If only an installed copy is available, include the proposed change in the report until the user identifies an editable source. Do not reinstall or publish without authorization.
 
 Present the synthesizer's full Accepted / Rejected / Backlog output. If the user already authorized skill edits, apply that scope. Otherwise request approval for the concrete Accepted edits. The user may choose a subset or redirect routing.
 

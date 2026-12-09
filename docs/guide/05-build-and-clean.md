@@ -7,25 +7,25 @@ The build playbooks share one discipline. Say what you observed, and let the pla
 A bug prompt states the symptom and asks for a reproduction first:
 
 ```text
-$mode this command emits two records after a retry. repro first, then fix and verify.
+$nanide:mode this command emits two records after a retry. repro first, then fix and verify.
 ```
 
 A feature prompt states the behavior and what must not change:
 
 ```text
-$mode add a --json flag. text output stays byte-identical. verify both forms.
+$nanide:mode add a --json flag. text output stays byte-identical. verify both forms.
 ```
 
 A refactoring prompt pins behavior before structure moves:
 
 ```text
-$mode move parsing into one module, zero behavior change. record the current output first and prove it's unchanged after.
+$nanide:mode move parsing into one module, zero behavior change. record the current output first and prove it's unchanged after.
 ```
 
 A perf prompt states the measurement, not an impression:
 
 ```text
-$mode startup takes 1.8s on this fixture. trace it, fix the measured cause, show me before and after.
+$nanide:mode startup takes 1.8s on this fixture. trace it, fix the measured cause, show me before and after.
 ```
 
 Each of these routes to its playbook ([Bug fix](../../skills/mode/playbooks/bug-fix.md), [Feature](../../skills/mode/playbooks/feature.md), [Refactoring](../../skills/mode/playbooks/refactoring.md), [Perf issue](../../skills/mode/playbooks/perf-issue.md)), and the playbook supplies the steps you didn't type: reproduce before fixing, name the data shape before implementing, pin behavior before restructuring, profile before optimizing.
@@ -37,7 +37,7 @@ Both perf playbooks run [`benchmark-checklist`](../../skills/benchmark-checklist
 Sometimes you want the cause before any fix. For a live symptom, such as a leak, an idle CPU spin, or a visual glitch, the [Runtime forensics playbook](../../skills/mode/playbooks/runtime-forensics.md) instruments the running process. For a profile you already captured, the [Trace forensics playbook](../../skills/mode/playbooks/trace-forensics.md) reads the artifact and maps the hot frame to source. Both return a diagnosis, not a fix:
 
 ```text
-$mode here's a cpuprofile from the slow startup. tell me where the time goes and which source lines own it. no fix yet.
+$nanide:mode here's a cpuprofile from the slow startup. tell me where the time goes and which source lines own it. no fix yet.
 ```
 
 ## Write the failing test first with `tdd`
@@ -45,7 +45,7 @@ $mode here's a cpuprofile from the slow startup. tell me where the time goes and
 When a bug has a cheap local test path, the whole prompt can be two words:
 
 ```text
-$mode use tdd to implement the agreed change.
+$nanide:mode use tdd to implement the agreed change.
 ```
 
 In context, that's enough. [`tdd`](../../skills/tdd/SKILL.md) writes the smallest test that fails for the intended reason, then the fix, then reruns the test. If a test would need broad harness setup or brittle mocks, the skill says so and uses the closest executable check instead. Don't force a test where a real command is stronger evidence.
@@ -61,7 +61,7 @@ The [Opening a PR playbook](../../skills/mode/playbooks/opening-a-pr.md) runs th
 For prose, `unslop` takes a target and any extra rules you have:
 
 ```text
-$mode use unslop on the readme changes. remove em dashes.
+$nanide:mode use unslop on the readme changes. remove em dashes.
 ```
 
 You'll develop your own shorthand. The skill reads intent fine from terse prompts like `unslop that, tighten it`.
@@ -71,7 +71,7 @@ You'll develop your own shorthand. The skill reads intent fine from terse prompt
 Comments need their own pass, and not from the agent that wrote them. An author defends its comments the way you'd defend yours. So before review, hand them to fresh eyes:
 
 ```text
-$mode use no-comments to review the diff.
+$nanide:mode use no-comments to review the diff.
 ```
 
 [`no-comments`](../../skills/no-comments/SKILL.md) uses the [Comment Sicko brief](../../prompts/comment-sicko.md) with an available read-only subagent. Repository comment rules govern the review. Keep durable, non-obvious reasons and required notices. Remove narration and stale claims. Prefer better names or structure when they clarify the code, without broadening the change into unrelated refactoring.

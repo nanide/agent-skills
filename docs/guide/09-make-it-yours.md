@@ -7,7 +7,7 @@ Start smaller than you think. You don't need many skills on day one, or even thi
 ## Generate your own mode with `automate-me`
 
 ```text
-$mode use automate-me.
+$nanide:mode use automate-me.
 ```
 
 You don't describe your style, because [`automate-me`](../../skills/automate-me/SKILL.md) reads it out of your history. It reads available recent conversation evidence scoped to the requested workspace and time window for repeated preferences, in how you like replies, delegation, verification, code, prose, and process, then asks you which patterns are really you. It drafts a personal skill in the selected provider's discovery directory with the bundled [authoring playbook](../../skills/mode/playbooks/authoring-a-skill.md) and runs the prose through [`unslop`](../../skills/unslop/SKILL.md). A requested project skill follows repository conventions and its PR workflow. Personal skill edits do not need a repository PR.
@@ -15,7 +15,7 @@ You don't describe your style, because [`automate-me`](../../skills/automate-me/
 Run it again whenever your habits drift:
 
 ```text
-$mode use automate-me to update my mode skill with everything since its last edit
+$nanide:mode use automate-me to update my mode skill with everything since its last edit
 ```
 
 Update mode mines only the history since the skill last changed. It keeps rules you haven't contradicted, revises the ones with new evidence, and adds sections only for new patterns.
@@ -25,7 +25,7 @@ Update mode mines only the history since the skill last changed. It keeps rules 
 Right after a task that taught you something, run:
 
 ```text
-$mode use reflect. that took way too long. capture what we learned so the next run doesn't repeat it.
+$nanide:mode use reflect. that took way too long. capture what we learned so the next run doesn't repeat it.
 ```
 
 [`reflect`](../../skills/reflect/SKILL.md) sends the transcript to three parallel reviewers, then a synthesizer sorts the proposals into `Accepted`, `Rejected`, and `Backlog` and waits for your approval before any skill changes. Approve a proposal only if it would change a future decision. One weird session is an anecdote, not a rule.
@@ -42,7 +42,7 @@ When you correct agents for the same mistake again and again, the fix belongs in
 Human review isn't on the list. A reviewer who must catch the same mistake on every PR is the problem this fixes. [`correct`](../../skills/correct/SKILL.md) does the work:
 
 ```text
-$mode use correct. agents keep calling the database client directly instead of going through the repository layer
+$nanide:mode use correct. agents keep calling the database client directly instead of going through the repository layer
 ```
 
 It reads recent commits, reverts, review comments, and comments that explain workarounds, then groups the mistakes into classes. A class counts once it has happened twice. It fixes the most frequent classes one commit each, at the highest level that works, and proves each new check fails on a real past mistake. It also keeps a table in the agent instruction file that pairs each rule with what enforces it, so a rule that nothing enforces shows up as a repeat. The reply lists each class with its evidence, the level chosen, and why a higher level didn't work.
@@ -54,7 +54,7 @@ Run it with no argument and it finds the classes from history on its own. `refle
 When you already know the workflow you want to capture:
 
 ```text
-$mode write a skill for verifying database migrations in this repo
+$nanide:mode write a skill for verifying database migrations in this repo
 ```
 
 Writing a skill matches the [Authoring or modifying a skill playbook](../../skills/mode/playbooks/authoring-a-skill.md), which validates frontmatter, links, and changed behavior, and applies the repository PR workflow only when the skill is part of that repository work. Agent-facing prose has a higher bar than human prose, because an unhelpful sentence becomes an instruction some future agent follows. Let the playbook hold that bar rather than writing a `SKILL.md` freehand.
@@ -66,7 +66,7 @@ Two special cases have their own generators. A skill that must drive your app an
 Skills aren't the only prose you ship. For docs, RFCs, readmes, PR descriptions, and commit messages:
 
 ```text
-$mode use technical-writing to review the readme changes
+$nanide:mode use technical-writing to review the readme changes
 ```
 
 [`technical-writing`](../../skills/technical-writing/SKILL.md) applies a layered standard. Its goal is prose that a tired engineer understands on the first read. It picks the document's mode first (tutorial, how-to, reference, or explanation), then works sentence by sentence: who does what, one thought per sentence, nothing readable two ways. Use it to review what you or an agent just wrote, or name it up front when you ask for a doc.
@@ -76,13 +76,13 @@ $mode use technical-writing to review the readme changes
 A skill edit affects every future session, so test it like the experiment it is. The same goes for adopting someone else's skill. Check that it makes the agent better on your work before you keep it.
 
 ```text
-$mode run the eval playbook on this skill change. same task for both variants, candidates stay blind.
+$nanide:mode run the eval playbook on this skill change. same task for both variants, candidates stay blind.
 ```
 
 When a skill keeps missing and you know what it should do, change and test it in one task:
 
 ```text
-$mode update the review skill so it flags missing migrations, and eval the change.
+$nanide:mode update the review skill so it flags missing migrations, and eval the change.
 ```
 
 Asking for the eval up front keeps the edit honest. A fix written from one bad session tends to overfit that session, and over many edits the skill drifts. The eval catches the drift before it ships.

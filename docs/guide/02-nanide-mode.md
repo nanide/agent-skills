@@ -1,8 +1,8 @@
-# Route work through `$mode`
+# Route work through `$nanide:mode`
 
-`$mode` is the front door. You give it a goal, it selects a playbook and tracks its applicable gates in a concise checklist, and calls the other skills as the steps need them. In this page you learn what a good prompt looks like, and how little of one you actually need.
+`$nanide:mode` is the front door. You give it a goal, it selects a playbook and tracks its applicable gates in a concise checklist, and calls the other skills as the steps need them. In this page you learn what a good prompt looks like, and how little of one you actually need.
 
-![A dispatcher pulls a switch lever to route robots on rail handcars toward lit gates, under a $mode departure board listing BUG FIX, FEATURE, and INVESTIGATION.](./images/router.jpg)
+![A dispatcher routes robots beneath a departure board listing Bug Fix, Feature, and Investigation.](./images/router.jpg)
 
 ## What happens to your prompt
 
@@ -32,7 +32,7 @@ The diagram shows the common routes. There are also playbooks for hillclimbing a
 You don't write a spec. You say what's wrong or what you want, plus anything you already know that saves the agent time:
 
 ```text
-$mode users get two notifications after a retry. repro first, then fix and verify.
+$nanide:mode users get two notifications after a retry. repro first, then fix and verify.
 ```
 
 That's a Bug fix prompt. "repro first" is a real constraint, not politeness, and the playbook honors it. Watch the todo list fill with the Bug fix steps. A skipped step stays visible with `skip: <reason>`.
@@ -50,7 +50,7 @@ A useful prompt carries up to five things, and each one fits in a sentence:
 Here's one prompt with all five:
 
 ```text
-$mode the csv export drops its last row since yesterday's deploy. failing job id is 4812. repro first, then fix. done means the 60k-row fixture exports every row. show me the row counts before and after.
+$nanide:mode the csv export drops its last row since yesterday's deploy. failing job id is 4812. repro first, then fix. done means the 60k-row fixture exports every row. show me the row counts before and after.
 ```
 
 Two things are worth leaving out:
@@ -61,7 +61,7 @@ Two things are worth leaving out:
 For a noisy report, such as a long thread or a vague bug, make the restatement the first step:
 
 ```text
-$mode read this thread. restate the underlying issue in your own words, in plain english. don't change any code yet.
+$nanide:mode read this thread. restate the underlying issue in your own words, in plain english. don't change any code yet.
 ```
 
 A misreading shows up in the restatement, before any code exists. Correct it there, and it costs you one message instead of one wrong fix. To request just the restatement, ask mode to use [`in-your-own-words`](../../skills/in-your-own-words/SKILL.md). It restates what the agent thinks your goals are and what problem you're trying to solve.
@@ -69,17 +69,17 @@ A misreading shows up in the restatement, before any code exists. Correct it the
 When you're unsure whether a prompt is aimed right, ask mode to use [`sharpen`](../../skills/sharpen/SKILL.md) on it before you send it:
 
 ```text
-$mode use sharpen to improve my prompt, "write a migration guide for the v2 config format."
+$nanide:mode use sharpen to improve my prompt, "write a migration guide for the v2 config format."
 ```
 
-The rewrite asks for the expert approach, primary material, methods, and an outside check on the result. When an experiment could settle a choice, the prompt asks its executor to run it and recommend an option from the evidence. You keep the product decisions. Sharpen returns the prompt without running it. Read the rewrite, then send it, for example with `$mode`.
+The rewrite asks for the expert approach, primary material, methods, and an outside check on the result. When an experiment could settle a choice, the prompt asks its executor to run it and recommend an option from the evidence. You keep the product decisions. Sharpen returns the prompt without running it. Read the rewrite, then send it, for example with `$nanide:mode`.
 
 ## Follow up short
 
 When the conversation already carries the context, the prompt shrinks to almost nothing. All of these are enough:
 
 ```text
-$mode do it
+$nanide:mode do it
 ```
 
 ```text
@@ -90,11 +90,11 @@ continue
 keep going until done
 ```
 
-Short follow-ups work because the current chat already carries the goal and constraints. If a fresh chat lacks that context, provide a handoff and invoke `$mode` again. [Set up Nanide skills](./01-setup.md#run-your-first-task) describes invocation.
+Short follow-ups work because the current chat already carries the goal and constraints. If a fresh chat lacks that context, provide a handoff and invoke `$nanide:mode` again. [Set up Nanide skills](./01-setup.md#run-your-first-task) describes invocation.
 
 ## Steer the current task
 
-The selectors here use Codex source-install names. [Provider adapters](../../providers/README.md#autocomplete-entry-points) and the [plugin guide](../plugins.md) give the corresponding selectors for other installations.
+See the [selector table](../../README.md#use-the-skills) for the Cursor and Claude Code equivalents of the Codex examples.
 
 | Say this | What happens |
 |---|---|
@@ -106,24 +106,24 @@ The selectors here use Codex source-install names. [Provider adapters](../../pro
 | “Check PR 42.” / “Watch until CI finishes.” | The first gets a single snapshot. The second observes the named condition in the active session. |
 | “Get PR 42 merge-ready.” / “Ship PR 42 when verified.” | The first requests repairs. The second authorizes landing after Shipping's checks pass. |
 
-Choose `$help` for guidance, `$audit` to check a completed change, or `$setup` to change model roles.
+Choose `$nanide:help` for guidance, `$nanide:audit` to check a completed change, or `$nanide:setup` to change model roles.
 
 ## Switch tasks with "new task"
 
 A long chat accumulates context from the last task. When you change subjects, say so:
 
 ```text
-$mode new task. figure out why the cache entry survives logout. don't change any code yet.
+$nanide:mode new task. figure out why the cache entry survives logout. don't change any code yet.
 ```
 
-"new task" tells `$mode` to re-match rather than continue the prior playbook. "don't change any code yet" pins this one to Investigation. Without those two phrases, a mode mid-Feature tends to treat your question as the next feature step.
+"new task" tells `$nanide:mode` to re-match rather than continue the prior playbook. "don't change any code yet" pins this one to Investigation. Without those two phrases, a mode mid-Feature tends to treat your question as the next feature step.
 
 ## Isolate parallel edits
 
 Subagents share the checkout unless given separate worktrees. Assign non-overlapping files for independent edits. Use separate worktrees for competing implementations, and name the base revision in each brief. Do not create user-visible chats as substitutes for subagents.
 
 ```text
-$mode new task. branch off <base> in a fresh worktree, then port the parser change there.
+$nanide:mode new task. branch off <base> in a fresh worktree, then port the parser change there.
 ```
 
 Inspect attached worktrees before creating another. Preserve dirty work and respect ownership. For cleanup, the [Worktree cleanup playbook](../../skills/mode/playbooks/worktree-cleanup.md) inspects Git state and available host attachments. Managed worktrees use the host lifecycle tool. Uncertain ownership remains unresolved rather than inferred from missing history.
@@ -134,7 +134,7 @@ Inspect attached worktrees before creating another. Preserve dirty work and resp
 When you step away, say what done means and go:
 
 ```text
-$mode im stepping away. keep going until the migration check reports zero old callers. log your decisions.
+$nanide:mode im stepping away. keep going until the migration check reports zero old callers. log your decisions.
 ```
 
 When you step away, the agent keeps the selected playbook, saves a checkpoint, and records decisions with [`show-me-your-work`](../../skills/show-me-your-work/SKILL.md). [Run work while you sleep](./07-overnight.md) covers the full overnight contract.

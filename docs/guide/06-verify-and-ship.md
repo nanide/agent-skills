@@ -11,7 +11,7 @@ Verification is the slowest step in most agent work, because it's the step that 
 Put what done means in the first prompt, in whatever words fit:
 
 ```text
-$mode add json output to this command. text output stays byte-identical, the json parses, both run against the sample project. show me the evidence.
+$nanide:mode add json output to this command. text output stays byte-identical, the json parses, both run against the sample project. show me the evidence.
 ```
 
 Now the agent has three checks it can run, not a mood to satisfy. When the reply comes back, it should carry the exact commands and outputs. If a check couldn't run, a good reply says "inconclusive". A confident reply without evidence is a warning sign.
@@ -33,7 +33,7 @@ For a small diff you don't fully trust, [`blast-radius`](../../skills/blast-radi
 A before-and-after number is the easiest evidence to get wrong by accident. A warm cache, a debug build on one side, or work that never ran inside the timed region can each produce a convincing speedup. Before you report or act on a number, type:
 
 ```text
-$mode use benchmark-checklist to vet the export speedup before it goes in the pr
+$nanide:mode use benchmark-checklist to vet the export speedup before it goes in the pr
 ```
 
 [`benchmark-checklist`](../../skills/benchmark-checklist/SKILL.md) asks seven questions and wants evidence from a run for each:
@@ -46,14 +46,14 @@ $mode use benchmark-checklist to vet the export speedup before it goes in the pr
 6. Does it matter end to end, on the path a user waits on?
 7. Did the work actually happen inside the timed region?
 
-The verdict comes back as faster, slower, no measurable difference, or inconclusive, with the run count, range, and limiter. It says inconclusive when it can't name the limiter or a side ran untuned. `$mode` already runs the checklist inside the Perf issue and Hillclimb playbooks, so request it separately when you measured something outside them, or when someone else's number looks too good. It's the working form of the [Explain the Number principle](../../skills/principle-explain-the-number/SKILL.md).
+The verdict comes back as faster, slower, no measurable difference, or inconclusive, with the run count, range, and limiter. It says inconclusive when it can't name the limiter or a side ran untuned. `$nanide:mode` already runs the checklist inside the Perf issue and Hillclimb playbooks, so request it separately when you measured something outside them, or when someone else's number looks too good. It's the working form of the [Explain the Number principle](../../skills/principle-explain-the-number/SKILL.md).
 
 ## Create a project verification skill
 
 The UI bullet above hides a real requirement. The agent needs a scripted way to drive your app. If your project has one, great. If not, run:
 
 ```text
-$mode use create-verification-skill.
+$nanide:mode use create-verification-skill.
 ```
 
 [`create-verification-skill`](../../skills/create-verification-skill/SKILL.md) interviews the repository, not you. It works out what a user touches, how the app launches locally, what can drive it (an existing harness first, otherwise browser and CDP, a PTY, or plain HTTP), what evidence proves behavior, and whether two instances can run side by side. It asks you only what the code can't answer.
@@ -63,11 +63,11 @@ It writes `verify-<app>/` under the repository's established skill directory, ag
 From then on, "verify it in the app" is a step any agent can execute, in this repo, with no setup conversation. Name it in the prompt when you want the proof in a specific form:
 
 ```text
-$mode build the bulk-archive action. use the repository testing tools and runbooks to verify your changes and show me a video and screenshots as proof.
+$nanide:mode build the bulk-archive action. use the repository testing tools and runbooks to verify your changes and show me a video and screenshots as proof.
 ```
 
 ```text
-$mode repro this with the repository testing tools and runbooks. if it repros on the default branch, fix it and show me a video as proof.
+$nanide:mode repro this with the repository testing tools and runbooks. if it repros on the default branch, fix it and show me a video as proof.
 ```
 
 Once the verify skill works, a [`swarm`](../../skills/swarm/SKILL.md) can split a full pass by feature-map entry and aggregate the results. A swarm of verifiers also confirms a perf win over a big enough sample, or fuzzes the app for regressions before a PR ships.
@@ -88,7 +88,7 @@ While you're there, make the dev setup repeatable too: seeded data, test users, 
 Apps change, and feature maps go out of date. Run this when the app changes or on a schedule you explicitly request:
 
 ```text
-$mode use maintain-verification-skill.
+$nanide:mode use maintain-verification-skill.
 ```
 
 [`maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md) audits the generated skill: one read-only source reader per feature in parallel, then one live pass that drives every mapped feature. It ends in exactly one of three outcomes. `clean` means full coverage and nothing to ship. `changed` means verified local corrections to the skill's own directory. An authorized publication collects them in one PR. `blocked` names the blocker. It never edits product code. If the live pass catches a product regression, it reports the regression instead of hiding it with a doc edit.
@@ -98,13 +98,13 @@ $mode use maintain-verification-skill.
 A verification skill proves the paths you drive. Some bugs live on paths nobody drives: two retries that overlap, a lock that expires mid-write, a state change that arrives out of order. Tests rarely reach those cases. For code where such a bug is costly, run:
 
 ```text
-$mode use create-formal-verification-skill.
+$nanide:mode use create-formal-verification-skill.
 ```
 
 [`create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) picks the target from the code: a promise the code makes, where a break harms users and tests rarely reach the case that breaks it. It picks the strongest target, not the easiest to verify. Name an area or a bug to start there instead:
 
 ```text
-$mode use create-formal-verification-skill on the job lease and retry logic. a job must never run twice at once.
+$nanide:mode use create-formal-verification-skill on the job lease and retry logic. a job must never run twice at once.
 ```
 
 The question picks the tool. Whether events can happen in a bad order suits a model checker over a small model of the design, and TLA+ is the default for that in any language. Whether the code behaves for every input suits a verifier that runs on the code. If no verifier runs on your language, the agent says so and tests the real code with generated inputs, not a hand-written model of the function. A property that must hold at every size can need a proof. The agent tells you which tool it chose and why.
@@ -120,15 +120,15 @@ The skill also records which code each check covers and the commit where the che
 A counterexample in model terms convinces you. The PM or designer who owns the behavior needs to see it in their terms. Run:
 
 ```text
-$mode use statechart to show what the user sees when they edit a note offline
+$nanide:mode use statechart to show what the user sees when they edit a note offline
 ```
 
 [`statechart`](../../skills/statechart/SKILL.md) checks a TLA+ model and draws a Mermaid chart in the reader's words. A view module supplies state and step labels. It can show flat states, nested states, or parallel regions. The report lists the shortest paths to broken rules and any rules that could not be checked. A chart marks states as `breaks` or `mayBreak` when all or only some of their underlying model states break a rule.
 
-Run the launcher from a scratch directory with an explicit output directory:
+Run the launcher from a scratch directory with an explicit output directory. Replace `/path/to/nanide-plugin` with the root of your installed Nanide plugin.
 
 ```sh
-/path/to/agent-skills/skills/statechart/scripts/statechart Model.tla --config Model.cfg --view view.mjs --out output
+/path/to/nanide-plugin/skills/statechart/scripts/statechart Model.tla --config Model.cfg --view view.mjs --out output
 ```
 
 The command writes `report.md`, `chart.mmd` when the chart budget permits, and TLC output. The output directory must be new or empty. Set `TLA2TOOLS` to a TLC 1.7.4 JAR and use Java 11 or later, or let mise install the pinned tools. Follow the [rendering reference](../../skills/statechart/references/render.md) to produce an SVG with Pele.
@@ -136,7 +136,7 @@ The command writes `report.md`, `chart.mmd` when the chart budget permits, and T
 To inspect a Lean 4 theorem, run the launcher with its file and declaration name in a scratch copy of the project.
 
 ```sh
-/path/to/agent-skills/skills/statechart/scripts/statechart Example.lean Example.myTheorem --out proof-output
+/path/to/nanide-plugin/skills/statechart/scripts/statechart Example.lean Example.myTheorem --out proof-output
 ```
 
 Use Lean v4.34.1. Open `lemmas.mmd` for dependencies. When a theorem has tactic steps, open `proof.mmd` for the proof tree. The report identifies gaps, native code, and custom axioms. Exit 0 indicates a closed proof using the supported standard axioms. Exit 1 reports a finding. Exit 2 reports an input, toolchain, or compiler error.
@@ -147,10 +147,10 @@ Before handing off a model of code, replay each bug path against the real code. 
 
 ## Open the PR
 
-Use [`$mode`](../../skills/mode/SKILL.md#work-on-a-pr) for PR work. It routes body and title edits to shared writing instructions, creation to Opening a PR, code review to Interrogate, status and repair to Babysit, and landing to Shipping. Requesting one action does not authorize the others. The former `nanide-pr` and `nanide-pr-description` selectors are removed without aliases.
+Use [`$nanide:mode`](../../skills/mode/SKILL.md#work-on-a-pr) for PR work. It routes body and title edits to shared writing instructions, creation to Opening a PR, code review to Interrogate, status and repair to Babysit, and landing to Shipping. Requesting one action does not authorize the others.
 
 ```text
-$mode open the pr. small ordered commits, evidence in the description.
+$nanide:mode open the pr. small ordered commits, evidence in the description.
 ```
 
 The [Opening a PR playbook](../../skills/mode/playbooks/opening-a-pr.md) uses an appropriate worktree, preserves completed phase commits, cleans the diff, follows the repository PR runbook, attaches the created PR when the host supports it, and returns its link. It does not squash or amend completed phases without a request. Five narrow PRs beat one fat one, and stacked follow-ups beat a growing branch.
@@ -160,13 +160,13 @@ The [Opening a PR playbook](../../skills/mode/playbooks/opening-a-pr.md) uses an
 An open PR starts collecting blockers immediately. Checks fail, reviewers comment, trunk moves. Hand that churn to the [Babysit playbook](../../skills/mode/playbooks/babysit.md):
 
 ```text
-$mode babysit this pr. get it green.
+$nanide:mode babysit this pr. get it green.
 ```
 
 Babysit watches the PR, with a bundled watcher on GitHub or the Origin CLI when it's available, and takes blockers in order: conflicts, then review threads, then CI. Every known fix batches into one push, so the checks restart once instead of after every fix. The comment triage is skeptical, because humans and bots file real catches and noise in the same list. A real finding gets a fix, and noise gets a concrete disproof in the report. Posting replies requires authorization under the active instructions. When all you want is status, ask smaller and Babysit answers without starting the loop:
 
 ```text
-$mode check on pr 123. anything outstanding?
+$nanide:mode check on pr 123. anything outstanding?
 ```
 
 Active PR repair stops at merge-ready. It never merges, even with everything green, because merging is a different decision.
@@ -176,7 +176,7 @@ Active PR repair stops at merge-ready. It never merges, even with everything gre
 Green is not the same as safe. When you're ready to land, say so:
 
 ```text
-$mode land the stack.
+$nanide:mode land the stack.
 ```
 
 The [Shipping playbook](../../skills/mode/playbooks/shipping.md) verifies each PR independently before it arms anything. Shipping reuses an independent verdict that still covers the required behavior, head and parent. Otherwise a verifier who did not write the change exercises it. Then Shipping lands only the contiguous verified run from the bottom, one PR at a time through GitHub by default or Origin when its CLI is available, and reports the first PR that breaks the chain. A verified PR sitting above an unverified one waits, because merging it would pull the gap in underneath.

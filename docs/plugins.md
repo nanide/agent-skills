@@ -1,6 +1,6 @@
 # Install Nanide as a plugin
 
-Install the complete Nanide collection through your application's plugin tools. You do not need to clone the source or run the Python installer. Some workflows run tools such as Git, Node.js, or Java. Those workflows retain their runtime requirements.
+Install the complete Nanide collection through your application's plugin tools. Some workflows also require Git, Node.js, or Java.
 
 Marketplace installations require the marketplace catalogs to be available in the repository revision you install. A private repository also requires access. Preparing the repository does not publish a listing in any provider's public directory.
 
@@ -23,15 +23,7 @@ For a personal installation, follow the [GitHub import or CLI instructions](../R
 
 ### Install from a ZIP
 
-If GitHub import is unavailable, install the plugin in your local Cursor folder.
-
-1. Open the [Nanide repository](https://github.com/nanide/agent-skills) on GitHub. On `main`, select **Code → Download ZIP** and extract the archive.
-2. Create `~/.cursor/plugins/local/nanide/` in your home directory and copy the contents of the extracted folder into it. Check that `plugin.json` is directly inside `nanide/`.
-3. In Cursor, run **Developer: Reload Window** from the command palette. Open **Customize** and check that the Nanide skills are available.
-
-This installs Nanide for your user account. Managed installations must allow [local plugin imports](https://cursor.com/docs/plugins#test-plugins-locally).
-
-To update a ZIP installation, back up any personal configuration in the plugin folder, replace the plugin files with the contents of a fresh ZIP, and reload the window.
+If GitHub import is unavailable, follow the [Cursor ZIP installation](installation.md#cursor).
 
 ### Distribute through a Cursor team marketplace
 
@@ -63,23 +55,13 @@ Start a fresh session and invoke the namespaced skill.
 
 The equivalent shell commands are `claude plugin marketplace add nanide/agent-skills` and `claude plugin install nanide@nanide`. See [Claude Code marketplaces](https://code.claude.com/docs/en/plugin-marketplaces).
 
-## Upgrade from the old plugin name
-
-The plugin identifier changed from `agent-skills` to `nanide`. Save any provider-local configuration from the old cache before removing `agent-skills@nanide`. Refresh the marketplace, then install `nanide@nanide` and start a fresh session. Remove the old plugin to avoid duplicate workflows. The repository remains `nanide/agent-skills`.
-
-## Switch from a source installation
-
-If Nanide is already installed through `scripts/skills.py`, uninstall its discovery links from that checkout before enabling the plugin. Follow [uninstall instructions](installation.md#switch-checkouts-and-uninstall). Keep the checkout and personal configuration until you have verified the plugin.
-
-Plugin discovery can expose all helpers in `skills/`. The source installer exposes five main entry points. Plugin skills use short names such as `nanide:mode` and `nanide:help`. Codex source installations use short names. Cursor and Claude source installations use prefixed commands such as `/nanide-mode`. Rerun the source installer after upgrading to refresh managed links. Host-specific invocation syntax and available tools still differ.
-
 ## Configure and update
 
-Nanide works with its bundled defaults. Model setup is optional. Ask the installed `nanide:setup` skill to configure role choices only when you want different models.
+Nanide uses bundled defaults. To choose different models, invoke Nanide's `setup` skill. See the [selectors for each client](../README.md#use-the-skills).
 
 Configuration saved inside a plugin cache can be replaced during an update or uninstall. Keep a separate copy of `providers/<provider>/config.local.json` if you customize it. Restore it only after checking that the new package supports those choices.
 
-For marketplace installations, use the provider's plugin manager to update or remove the plugin. Start a fresh session after updating. Do not edit a cached plugin as your development checkout.
+For marketplace installations, use the provider's plugin manager to update or remove the plugin. For a ZIP installation, repeat the [reinstall steps](installation.md) with the new package. Start a fresh session after updating.
 
 ## Report a problem
 

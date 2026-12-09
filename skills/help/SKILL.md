@@ -37,4 +37,4 @@ Match the user's requested result. Open the linked owner for that result. In a h
 
 For other engineering tasks, consult [Mode’s playbooks](../mode/SKILL.md#playbooks). Use the [prompt recipes](references/recipes.md) for examples.
 
-Give at most one relevant example prompt and link the actual installed file. For update questions, read ../../README.md and ../../docs/releases.md. Preserve local configuration when switching installations.
+Give at most one relevant example prompt and link the actual installed file. For update questions, follow the [plugin guide](../../docs/plugins.md#configure-and-update).

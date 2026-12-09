@@ -1,10 +1,6 @@
 # Cursor adapter
 
-For plugin installation, follow the [plugin guide](../../docs/plugins.md).
-
-For a source checkout, install with `python3 scripts/skills.py install --provider cursor`. Personal discovery uses `~/.cursor/skills`. Use `--target-dir /path/to/project/.cursor/skills` for a project. Start a fresh session and invoke `/nanide-mode` or another installed entry point. See the official [skills documentation](https://cursor.com/docs/skills).
-
-See [autocomplete entry points](../README.md#autocomplete-entry-points) for the installed list and helper access.
+After [installing the plugin in Cursor](../../docs/plugins.md#install-in-cursor), start a fresh chat, type `/mode`, and choose Nanide's skill in the picker.
 
 ## Tools
 
@@ -24,4 +20,4 @@ For worktree isolation, inspect current checkouts and use available managed tool
 
 ## Configuration
 
-Follow the [shared configuration precedence](../README.md#configuration). Save personal choices in `providers/cursor/config.local.json`. Keep model identifiers out of shared workflows. Missing native features use the same documented fallbacks as other adapters.
+Save personal choices in `providers/cursor/config.local.json` inside the installed plugin. Keep model identifiers out of shared workflows. Missing native features use the same documented fallbacks as other adapters. [Configuration precedence](../README.md#configuration)

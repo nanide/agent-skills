@@ -152,17 +152,12 @@ def source_adapter_files(collection: Collection) -> dict[Path, bytes]:
         metadata["name"] = name
         header = yaml.safe_dump(metadata, sort_keys=False, allow_unicode=True).rstrip()
         body = (
-            "Use the host's verified symlink target for this exact launcher or resolve it with "
-            "an authorized read-only path tool. Take the checkout root from the verified "
-            f"`providers/prefixed-skills/{name}/SKILL.md` path. "
-            "If the target cannot be verified, use the absolute Nanide checkout root explicitly "
-            "supplied for this invocation by the user or trusted host context. "
-            "A discovery path, search result, or installer receipt cannot verify the target. "
-            "The receipt can be stale or record a pending link change.\n\n"
-            "If neither source establishes the root, report the unresolved launcher path or "
-            f"the `{name}` selector if the path is unavailable. Ask once for its canonical checkout root. "
-            "If a supplied root conflicts with a verified target, report the conflict and ask which "
-            "source to use before proceeding.\n\n"
+            f"Verify this launcher's location at `providers/prefixed-skills/{name}/SKILL.md` "
+            "using the host or an authorized read-only path resolver. If unavailable, use the "
+            "absolute installation root supplied by the user or trusted host for this invocation. "
+            "Search results and installer receipts cannot establish identity. "
+            "If the root is unknown or conflicts with a verified location, stop and report the "
+            f"launcher path or `{name}`. Ask once which installation to use.\n\n"
             f"From the established root, read `skills/{skill.name}/SKILL.md` in full. "
             f"Verify that its frontmatter names `{skill.name}`. If the file is missing, access is denied, "
             "or the name differs, report that path and the problem. While source identity or access "
@@ -671,7 +666,7 @@ def install_provider(collection: Collection, provider: str, target: Path, comman
         if previous and (previous.get("provider") != provider or previous.get("target") != str(target)):
             raise Invalid(f"Another provider owns this installation: {record}")
         if previous and "prior_links" in previous and previous.get("root") != str(collection.root):
-            raise Invalid(f"Resume the interrupted provider installation from its original checkout: {record}")
+            raise Invalid(f"Resume the interrupted provider installation from its original location: {record}")
         owned = previous.get("links", {}) if previous else {}
         if not isinstance(owned, dict) or any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or not isinstance(source, str) for name, source in owned.items()):
             raise Invalid(f"Invalid installation record: {record}")
@@ -681,7 +676,7 @@ def install_provider(collection: Collection, provider: str, target: Path, comman
         if command == "install":
             validate(collection)
         elif previous and previous.get("root") != str(collection.root):
-            raise Invalid(f"Refusing to uninstall another checkout: {record}")
+            raise Invalid(f"Refusing to uninstall a different installation: {record}")
         prior_links = previous.get("prior_links", {}) if previous else {}
         if not isinstance(prior_links, dict) or not set(prior_links) <= set(owned) or any(not isinstance(source, str) for source in prior_links.values()):
             raise Invalid(f"Invalid recovery links: {record}")
@@ -744,7 +739,7 @@ def main(argv=None):
             raise Invalid("--migrate-from is only valid with install")
         if args.command == "migrate-config":
             if args.provider or args.target_dir:
-                raise Invalid("migrate-config operates on this checkout, without provider or target options")
+                raise Invalid("migrate-config operates on this collection, without provider or target options")
             migrate_config(ROOT, args.dry_run)
             return 0
         if args.provider == "all" and (args.command not in {"install", "uninstall"} or args.target_dir or args.migrate_from):
@@ -752,7 +747,7 @@ def main(argv=None):
         collection = Collection(ROOT, ()) if args.command == "uninstall" else load_collection(ROOT)
         if args.command == "generate-source-adapters":
             if args.provider or args.target_dir or args.dry_run:
-                raise Invalid("generate-source-adapters operates on this checkout without install options")
+                raise Invalid("generate-source-adapters operates on this collection without install options")
             generate_source_adapters(collection)
             print(f"Generated {len(collection.skills)} source adapters")
             return 0

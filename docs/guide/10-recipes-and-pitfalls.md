@@ -7,7 +7,7 @@ Prompts worth copying, then the mistakes everyone makes once. Swap in your own p
 ## Understand an unfamiliar subsystem
 
 ```text
-$mode use how first to understand how this initialization works. then use why to figure out why it broke recently.
+$nanide:mode use how first to understand how this initialization works. then use why to figure out why it broke recently.
 ```
 
 Mechanics first, history second. Each skill's report tells you which sources it searched, so you know what the answer is grounded in.
@@ -15,7 +15,7 @@ Mechanics first, history second. Each skill's report tells you which sources it 
 ## Restate a noisy report before touching code
 
 ```text
-$mode read this thread. restate the underlying issue in your own words, in plain english. don't change any code yet.
+$nanide:mode read this thread. restate the underlying issue in your own words, in plain english. don't change any code yet.
 ```
 
 A misreading shows up in the restatement, where it costs one message to correct. Keep your own theory to yourself until the agent has stated its own. `in-your-own-words` asks for the restatement alone, with no playbook.
@@ -23,7 +23,7 @@ A misreading shows up in the restatement, where it costs one message to correct.
 ## Find the technical words for a problem
 
 ```text
-$mode use reframe. Two workers sometimes do the same job.
+$nanide:mode use reframe. Two workers sometimes do the same job.
 ```
 
 If both workers received the same message, look for duplicate delivery. If their work overlapped, look for concurrent ownership. Both can happen in one incident. Give Reframe any logs or code you have so its rewrite reflects what you observed.
@@ -31,7 +31,7 @@ If both workers received the same message, look for duplicate delivery. If their
 ## Sharpen a prompt before you send it
 
 ```text
-$mode use sharpen to improve my prompt, "write the onboarding doc for the new billing service."
+$nanide:mode use sharpen to improve my prompt, "write the onboarding doc for the new billing service."
 ```
 
 The agent names what an expert would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. It hands back your prompt rewritten to ask for that and doesn't do the task. Send the rewrite when it reads right.
@@ -39,7 +39,7 @@ The agent names what an expert would do that you didn't ask for, the raw materia
 ## Prototype before you pick
 
 ```text
-$mode prototype a few options for the settings layout. put them behind a switcher and send me screenshots of each.
+$nanide:mode prototype a few options for the settings layout. put them behind a switcher and send me screenshots of each.
 ```
 
 You pick from things that run, not from descriptions. The agent answers its own layout and timing questions along the way.
@@ -47,7 +47,7 @@ You pick from things that run, not from descriptions. The agent answers its own 
 ## Turn a settled design into a plan
 
 ```text
-$mode turn this design into a plan. small verifiable PRs, each with its own proof.
+$nanide:mode turn this design into a plan. small verifiable PRs, each with its own proof.
 ```
 
 Ask only after the design settles. The plan is the deliverable, and it names the playbook that will execute it.
@@ -55,7 +55,7 @@ Ask only after the design settles. The plan is the deliverable, and it names the
 ## Get a second opinion on a design
 
 ```text
-$mode use arena for a second opinion on this thread and our approach
+$nanide:mode use arena for a second opinion on this thread and our approach
 ```
 
 Your current design becomes one candidate among several, and the synthesis tells you whether the panel found something better or confirmed what you had. It costs little next to a design that is expensive to reverse.
@@ -63,7 +63,7 @@ Your current design becomes one candidate among several, and the synthesis tells
 ## Check independent slices in parallel
 
 ```text
-$mode use swarm to check every package under packages/ against its check.sh. one worker per package. one report.
+$nanide:mode use swarm to check every package under packages/ against its check.sh. one worker per package. one report.
 ```
 
 Each worker owns one package. The parent waits for every slice and returns one `PASS`, `ISSUES`, or `BLOCKED` report instead of raw worker dumps.
@@ -71,7 +71,7 @@ Each worker owns one package. The parent waits for every slice and returns one `
 ## Review a branch skeptically
 
 ```text
-$mode use interrogate to review the whole branch. don't change anything yet. no nitpicks unless it's an actual bug or regression in behavior.
+$nanide:mode use interrogate to review the whole branch. don't change anything yet. no nitpicks unless it's an actual bug or regression in behavior.
 ```
 
 The qualifiers do real work. "don't change anything yet" keeps it read-only, and the nitpick rule pre-filters the noise so `Act on` findings are worth your time.
@@ -79,7 +79,7 @@ The qualifiers do real work. "don't change anything yet" keeps it read-only, and
 ## Fix a bug through a failing test
 
 ```text
-$mode repro the duplicate write first. if there's a cheap test path, use tdd. then fix and rerun.
+$nanide:mode repro the duplicate write first. if there's a cheap test path, use tdd. then fix and rerun.
 ```
 
 "if there's a cheap test path" matters. Forcing a test through brittle mocks proves less than running the real command, and the playbook is allowed to say so.
@@ -87,7 +87,7 @@ $mode repro the duplicate write first. if there's a cheap test path, use tdd. th
 ## Repro and fix a report with proof
 
 ```text
-$mode repro this with the repository testing tools and runbooks. if it repros on the default branch, fix it and show me a video as proof.
+$nanide:mode repro this with the repository testing tools and runbooks. if it repros on the default branch, fix it and show me a video as proof.
 ```
 
 "if it repros on the default branch" lets the run stop early when the bug is already gone. The video lets you check the fix before you read the diff.
@@ -95,7 +95,7 @@ $mode repro this with the repository testing tools and runbooks. if it repros on
 ## Prove a property tests rarely reach
 
 ```text
-$mode use create-formal-verification-skill on the retry queue. a message must never be delivered twice.
+$nanide:mode use create-formal-verification-skill on the retry queue. a message must never be delivered twice.
 ```
 
 You get one property checked in every case within a stated scope, a counterexample in your code's terms if the code already breaks it, and a project skill the next agent runs on any change to that code.
@@ -103,7 +103,7 @@ You get one property checked in every case within a stated scope, a counterexamp
 ## Vet a number before you post it
 
 ```text
-$mode use benchmark-checklist to vet this 40% speedup before it goes in the pr description
+$nanide:mode use benchmark-checklist to vet this 40% speedup before it goes in the pr description
 ```
 
 You get faster, slower, no measurable difference, or inconclusive, with the run count, the range, and what limits the number.
@@ -111,7 +111,7 @@ You get faster, slower, no measurable difference, or inconclusive, with the run 
 ## Stop correcting the same mistake
 
 ```text
-$mode use correct. agents keep adding new config flags without registering them in the schema
+$nanide:mode use correct. agents keep adding new config flags without registering them in the schema
 ```
 
 The fix lands in the repo as architecture, a type, a lint, or a test, so the next agent can't make the mistake.
@@ -119,7 +119,7 @@ The fix lands in the repo as architecture, a type, a lint, or a test, so the nex
 ## Ask how without starting the work
 
 ```text
-$help how do i get mode to stay on every turn?
+$nanide:help how do i get mode to stay on every turn?
 ```
 
 Help answers this question and suggests a prompt. If you ask it to do the work, it runs the appropriate skill.
@@ -145,7 +145,7 @@ apply prove it works. show me the real output, not the build log.
 ```
 
 ```text
-$mode use unslop on that reply. remove em dashes.
+$nanide:mode use unslop on that reply. remove em dashes.
 ```
 
 You rarely need more words. You need the right name, and [the principles page](./08-principles.md) is the vocabulary.
@@ -153,7 +153,7 @@ You rarely need more words. You need the right name, and [the principles page](.
 ## Get the reply in plain words
 
 ```text
-$mode use bro.
+$nanide:mode use bro.
 ```
 
 That's the whole prompt. [`bro`](../../skills/bro/SKILL.md) restates the last message like one human talking to another, no jargon, shorter. Use it when a reply is technically thorough and you still don't know what it said.
@@ -161,7 +161,7 @@ That's the whole prompt. [`bro`](../../skills/bro/SKILL.md) restates the last me
 ## Catch up on a chat you left running
 
 ```text
-$mode use ketchup.
+$nanide:mode use ketchup.
 ```
 
 [`ketchup`](../../skills/ketchup/SKILL.md) tells you in plain words what changed since your last message, then lists each call waiting on you with its pick, evidence, and risk. It changes nothing while it reports.

@@ -1,13 +1,13 @@
 # The Nanide skills guide
 
-The Nanide skills collection works best when you stop micromanaging the agent. You describe what you want and how you'll know it's done. `$mode` picks the playbook, runs the other skills as the steps need them, and shows you the evidence. This guide teaches that habit with realistic prompts.
+The Nanide skills collection works best when you stop micromanaging the agent. You describe what you want and how you'll know it's done. `$nanide:mode` picks the playbook, runs the other skills as the steps need them, and shows you the evidence. This guide teaches that habit with realistic prompts.
 
-The prompts use Codex source selectors. On Cursor and Claude Code source installs, replace `$mode` with `/nanide-mode` and `$help` with `/nanide-help`. See [plugin installation](../plugins.md) for plugin selectors.
+The prompts use Codex plugin selectors. In Cursor, type `/` and choose the named skill from Nanide in the picker. In Claude Code, use `/nanide:` in place of `$nanide:`. See the [selector table](../../README.md#use-the-skills) for examples across clients.
 
 Here's what you'll learn:
 
 1. [Set up Nanide skills](./01-setup.md). Install the collection and pick your models.
-2. [Route work through `$mode`](./02-nanide-mode.md). Give it a goal and watch it pick a playbook.
+2. [Route work through `$nanide:mode`](./02-nanide-mode.md). Give it a goal and watch it pick a playbook.
 3. [Understand the code](./03-understand.md). A read-only investigation, then `how`, `why`, `teach`, and `recall` before you edit anything.
 4. [Design the change](./04-design.md). `architect`, `arena`, `swarm`, `interrogate`, prototypes, and plans before code locks in a shape.
 5. [Build and clean the change](./05-build-and-clean.md). The build playbooks, `tdd`, `unslop`, and `no-comments`.
@@ -19,10 +19,10 @@ Here's what you'll learn:
 
 Read the pages in order the first time. After that, each page stands alone.
 
-When you're stuck, or can't tell which skill fits, type [`$help`](../../skills/help/SKILL.md) with your question:
+When you're stuck, or can't tell which skill fits, type [`$nanide:help`](../../skills/help/SKILL.md) with your question:
 
 ```text
-$help which skill should i use to review this branch?
+$nanide:help which skill should i use to review this branch?
 ```
 
 For a question like this, Help explains the workflow and suggests a prompt. If you ask Help to review the branch, it reads the appropriate skill and starts the review.
@@ -32,9 +32,9 @@ For a question like this, Help explains the workflow and suggests a prompt. If y
 Give the agent a goal and a way to check it, in your own words:
 
 ```text
-$mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.
+$nanide:mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.
 ```
 
-You don't need to name a playbook or list skills. "repro first" and a checkable outcome are all the routing signal `$mode` needs. It matches the Bug fix playbook, tracks the applicable gates in a concise checklist, and calls the right skills as each step fires.
+You don't need to name a playbook or list skills. "repro first" and a checkable outcome are all the routing signal `$nanide:mode` needs. It matches the Bug fix playbook, tracks the applicable gates in a concise checklist, and calls the right skills as each step fires.
 
 Next: [Set up Nanide skills](./01-setup.md).
