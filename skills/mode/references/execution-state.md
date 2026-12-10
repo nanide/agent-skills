@@ -14,6 +14,8 @@ On pickup, including after compaction, start with the current assessment and che
 
 ## Progress display
 
+Keep progress updates about the work. Do not announce checklist tool discovery, use, availability or fallback in updates or the final reply. Explain the display choice only when asked.
+
 For multi-step work, the coordinator maintains one checklist. Check the active [provider adapter](../../../providers/README.md) and mode. Use a private transient plan automatically. Do the same when the adapter confirms that a retained list belongs only to this session, including after compaction or resume. Shared or cross-session writes require explicit authorization for that list, even for a Goal. If scope is unclear, permission is missing or no safe tool is available, show the checklist in chat.
 
 A checklist, display request or plan approval alone grants no authority to implement, start a Goal or schedule work.

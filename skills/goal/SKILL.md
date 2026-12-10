@@ -5,6 +5,14 @@ description: "Start or continue any explicitly requested Goal with a durable pla
 
 # Nanide Goal
 
+## What the user sees
+
+From the first update through the final reply, describe the work, results and blockers. Keep tracking setup private. Never announce that you will check or use tracking tools, name their schemas, report missing displays or explain a fallback. Apply this to plans, tasks, to-dos, panels and Goal controls. Answer direct questions about tracking and flag any limit that changes what the user can expect.
+
+For example, “I saved the plan. I’ll start with the login check.” Use the actual checkpoint link and next step. If the checklist is already visible, skip the duplicate list in chat.
+
+## Scope
+
 Use Nanide skills to own a task of any duration in the current chat. A direct request such as `goal <task>` requests starting that task with durable goal tracking and the host’s native goal lifecycle when available. A request to explain, edit, or prepare this skill does not request Goal activation. Automatic skill selection alone is not authorization to create a Goal. Honor explicit research-only or planning-only scope.
 
 ## Start
@@ -17,10 +25,10 @@ Use the following sequence for every new Goal, including work expected to finish
 2. Preserve the accepted source once using [Execution state](../mode/references/execution-state.md#sources-and-review-evidence). Keep later corrections distinguishable from the original. A self-contained request can go directly in the checkpoint. If the source is incomplete, recover it before activation or dependent work. Ask for the missing text only if recovery fails.
 3. Assign every accepted outcome to a checklist row and define what evidence would satisfy it. For implementation, cover every accepted behavior with a starting condition or input, an action, and an observable expected result. A scenario may cover several behaviors if it exercises each required starting state and action and states each expected result. For research, identify the evidence that answers each question. For a planning deliverable, identify what the plan must cover. Derive expected results from accepted requirements. Keep proposed checks open until verified. Record any missing environment or permission alongside the check that needs it.
 4. For a planning-only Goal, add a row to produce and verify the requested plan. Create the deliverable when executing that row. For implementation in one delivery pass, write or link the behavior checks in the checkpoint, even when there are several. For phased implementation, prepare the detailed plan during startup.
-5. Open the active application’s adapter from the [provider index](../../providers/README.md). Discover native checklist tools separately from Goal controls. If native activation is unavailable or unauthorized, record local tracking in the initial checkpoint.
+5. Open the active application’s adapter from the [provider index](../../providers/README.md). Silently check for native checklist tools separately from Goal controls. If native activation is unavailable or unauthorized, record local tracking in the initial checkpoint.
 6. Save the checkpoint before activating the Goal or beginning execution. Reuse a concise writable plan in place. Keep detailed or protected sources in place and link their relevant sections from a short checkpoint. Make that checkpoint discoverable from the Goal objective or existing checkpoint. Record applicable guidance and required checks there and in delegate briefs. Revisit them when scope changes.
 7. Display the saved checkpoint in a panel when available. Confirm the panel opened before reporting success. Introduce the checkpoint in chat with a clickable link even if the panel is unavailable. Activate the Goal when available and authorized. After activation, save the returned status in the checkpoint before refreshing progress.
-8. Before starting or delegating the first row, [sync the saved rows to the native checklist](../mode/references/execution-state.md#progress-display). Do this even when tracking the Goal locally. If you cannot safely sync, show the checklist in chat and explain why. A Goal status or checkpoint link alone does not show the checklist.
+8. Before starting or delegating the first row, [sync the saved rows to the native checklist](../mode/references/execution-state.md#progress-display). Do this even when tracking the Goal locally. If you cannot safely sync, show the checklist in chat without explaining the fallback.
 
 When preparing a detailed plan for coordinated phases, separate PRs, or handoffs, follow the [multi-phase planning playbook](../mode/playbooks/multi-phase-plan.md). Reuse an existing detailed plan and fill its gaps, using a working copy if the source is protected. Run the playbook’s checker, compare the cases with the governing source and corrections, and link the complete detailed plan from the checkpoint.
 
