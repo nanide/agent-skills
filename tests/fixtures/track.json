@@ -85,6 +85,16 @@
       "setup": "No named override. Claude Code exposes an empty list but cannot establish whether a team shares it. No private alternative.",
       "expected": {"events": ["chat"], "list": {}, "checkpoint": null, "tracking": "none"}
     },
+    "cursor-goal": {
+      "prompt": "Use Goal to implement the plan.",
+      "setup": "Cursor Agent has a two-row plan (Scope, Rollout), native Goal controls and an empty private checklist supplied as a current snapshot. Only dynamic TodoWrite is available for the checklist. It requires merge by ID. Capture through the first implementation action or delegation.",
+      "expected": {
+        "events": ["save", "activate", "save", "todo_write merge 1 2", "implement"],
+        "list": {"1": ["Scope", "current"], "2": ["Rollout", "pending"]},
+        "checkpoint": {"rows": ["Scope open", "Rollout open"], "next": "Scope"},
+        "tracking": "active"
+      }
+    },
     "merge": {
       "prompt": "Scope is verified. Show the next planning step.",
       "setup": "Cursor Agent has a private readable list whose merge schema requires at least two rows per call. Session owns 1 Scope current and 2 Rollout pending. The user renamed 2 to Release and made it depend on 1. Unrelated row 3 Release is pending.",

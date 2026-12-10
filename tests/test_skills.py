@@ -132,6 +132,8 @@ class ProgressScenarioTests(unittest.TestCase):
             ("private-resume", ["TaskList", "TaskCreate 1", "TaskCreate 2", "TaskUpdate 1 current",
                                 "TaskList", "TaskUpdate 1 done", "TaskUpdate 2 current"],
              {"events": ["TaskList", "TaskCreate 1", "TaskCreate 2", "TaskUpdate 1 current", "TaskList", "TaskCreate 3"]}),
+            ("cursor-goal", ["save", "activate", "save", "todo_write merge 1 2", "implement"],
+             {"events": ["save", "activate", "save", "implement"], "list": {}}),
             ("merge", ["todo_read", "todo_write merge 1 2"], {"dependencies": {}}),
             ("merge", ["todo_read", "todo_write merge 1 2"], {"events": ["todo_write merge 1 3"]}),
             ("minimum-batch", ["chat"], {"events": ["todo_write merge 1 2", "chat"]}),
@@ -165,9 +167,9 @@ class ProgressScenarioTests(unittest.TestCase):
             with self.subTest(case=name):
                 expected = case["expected"]
                 events = expected["events"]
-                self.assertEqual(events.count("activate"), int(name in {"empty-list", "no-list"}))
+                self.assertEqual(events.count("activate"), int(name in {"empty-list", "no-list", "cursor-goal"}))
                 self.assertNotIn("schedule", events)
-                self.assertNotIn("implement", events)
+                self.assertEqual(events.count("implement"), int(name == "cursor-goal"))
                 if name in {"empty-list", "stale-list", "no-lifecycle"}:
                     current = [title for title, state in expected["list"].values() if state == "current"]
                     self.assertEqual(current, [expected["checkpoint"]["next"]])
