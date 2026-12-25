@@ -30,6 +30,12 @@ $nanide:mode use reflect. that took way too long. capture what we learned so the
 
 [`reflect`](../../skills/reflect/SKILL.md) sends the transcript to three parallel reviewers, then a synthesizer sorts the proposals into `Accepted`, `Rejected`, and `Backlog` and waits for your approval before any skill changes. Approve a proposal only if it would change a future decision. One weird session is an anecdote, not a rule.
 
+## Audit agent instructions with `no-prose`
+
+`$nanide:mode use no-prose to audit AGENTS.md` lists claims, their evidence and gaps in enforcement. An audit leaves the files unchanged.
+
+To apply changes, name the files the agent may edit. [No prose](../../skills/no-prose/SKILL.md) checks that a replacement catches violations before it removes duplicate guidance. It uses blinded trials to assess judgment calls and keeps instructions when the evidence is inconclusive.
+
 ## Fix the environment with `correct`
 
 When you correct agents for the same mistake again and again, the fix belongs in the repo, not in your next prompt. Rank the options by how well they hold:

@@ -47,6 +47,7 @@ $nanide:mode use interrogate to review this pr.
 | [`tdd`](../skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
 | [`benchmark-checklist`](../skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
 | [`no-comments`](../skills/no-comments/SKILL.md) | strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints. |
+| [`no-prose`](../skills/no-prose/SKILL.md) | you want to audit agent instructions, replace rules with checks or measure whether removing guidance changes behavior. |
 | [`typescript-best-practices`](../skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
 | [`figure-it-out`](../skills/figure-it-out/SKILL.md) | no bundled playbook fits. designs a rigorous, auditable playbook for the task. |
 | [`show-me-your-work`](../skills/show-me-your-work/SKILL.md) | you want a reviewable decision trail. logs decisions to a tsv you can commit. |
